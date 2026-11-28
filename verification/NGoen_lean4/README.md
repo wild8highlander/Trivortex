@@ -8,28 +8,32 @@
 
 <img src="assets/banner-lean4-hero.svg" width="100%" alt="LEAN 4 VERIFICATION — TRIVORTEX-N NGON: file 1/5, the regular N-gon of point vortices, forced rate ω = Γ(N−1)/(4πR²), 27 statements sealed, 0 sorry, 0 axiom"/>
 
-### Lean 4 — TRIVORTEX-N: the five-file program, machine-checked end to end
+### Lean 4 — TRIVORTEX-N: the six-file program, machine-checked end to end
 
-**All five files of TRIVORTEX-N are landed (files 1/5..5/5).** File 1/5 — `NGon.lean`, the flagship 660-line file — proves the classical
+**All six files of TRIVORTEX-N are landed (files 1/5..5/5 + the stability capstone).** File 1/5 — `NGon.lean`, the flagship 660-line file — proves the classical
 Aref (1979) polygon theorem *with the value of the rotation rate forced*: `N` identical point
 vortices at the vertices of a regular `N`-gon of circumradius `R` rotate rigidly about the
 centroid with angular velocity **`ω = Γ(N−1)/(4πR²)`**, and **any** frequency `ν` under which
 the polygon is a steady rotating solution must equal that value. Files 2/5-5/5 add the side-length law (`NSide.lean`), the ring with a core
 (`NCore.lean`), the roots-of-unity engine (`NRoots.lean`) and the rotational flow
-(`NFlow.lean`): **139 sealed theorems across five self-contained files**, each proving
+(`NFlow.lean`); **file 6 — `Ring.lean` — is the Havelock stability capstone**: the Fourier
+mode coupling `B(m) = (N−m)(2−m)/2`, the Floquet-block dispersion `σ² + ω² = (c·B(m))²`,
+and the classical threshold — **the regular `N`-gon ring is linearly stable iff `N ≤ 7`**.
+**176 sealed theorems across six self-contained files**, each proving
 its payload *with the value forced*. The proof of file 1/5 runs through the
 roots-of-unity pairing identity `ker(1−u_m) + ker(1−u_{N−m}) = 1` and the exact finite sum
 **`Σ_{m≠0} 1/(1−u_m) = (N−1)/2`** — zero quadrature, zero `sorry`, zero `axiom` — and the
 `N = 3` special case reproduces the equilateral-triangle frequency of the parent Trivortex
-module in side-length form. **139 statements sealed by sha256 across five files, every `#print axioms`
+module in side-length form. **176 statements sealed by sha256 across six files, every `#print axioms`
 directive reporting exactly the classical trio, 100% docstring coverage on every file.**
 
 **Machine check:** the five-gate CI contract runs green **end to end in the sandbox,
-including the full compile of all five files against real Mathlib v4.6.0** (2026-11-28).
-The independent numeric laboratory verifies **all 139 theorems of the five files to exact
+including the full compile of all six files against real Mathlib v4.6.0** (2026-11-28).
+The independent numeric laboratory verifies **all 176 theorems of the six files to exact
 formulas — worst residual 4.0e-12, tolerance 1e-9**. Evidence log:
-[`docs/evidence/ci_gate_2026-11-28_five_files.log`](docs/evidence/ci_gate_2026-11-28_five_files.log).
+[`docs/evidence/ci_gate_2026-11-28_six_files.log`](docs/evidence/ci_gate_2026-11-28_six_files.log).
 Reports: [program completion](docs/PROGRAM_COMPLETION.md) ·
+[Ring completion](docs/RING_COMPLETION.md) ·
 [file 1/5 completion](docs/NGON_COMPLETION.md) ·
 [verification](docs/VERIFICATION_NGON.md).
 
@@ -47,9 +51,9 @@ Reports: [program completion](docs/PROGRAM_COMPLETION.md) ·
 [![axiom](https://img.shields.io/badge/axiom-0-critical?style=for-the-badge&logo=lean)](NGon.lean)
 
 <!-- ROW 2 — PROJECT VITALS -->
-[![Status](https://img.shields.io/badge/status-5%2F5%20landed-2EA043?style=for-the-badge&label=Release)](#11-milestone-timeline--the-five-file-program)
-[![Artifact](https://img.shields.io/badge/artifact-5%20files%20%C2%B7%20139%20theorems-1284BA?style=for-the-badge)](NGon.lean)
-[![Declarations](https://img.shields.io/badge/declarations-184%20%28139%20thm%20%2B%2045%20def%29-9558B2?style=for-the-badge)](#appendix-a--declaration-census)
+[![Status](https://img.shields.io/badge/status-6%2F6%20landed-2EA043?style=for-the-badge&label=Release)](#11-milestone-timeline--the-five-file-program)
+[![Artifact](https://img.shields.io/badge/artifact-6%20files%20%C2%B7%20176%20theorems-1284BA?style=for-the-badge)](NGon.lean)
+[![Declarations](https://img.shields.io/badge/declarations-227%20%28176%20thm%20%2B%2051%20def%29-9558B2?style=for-the-badge)](#appendix-a--declaration-census)
 [![Docstrings](https://img.shields.io/badge/docstrings-100%25-2EA043?style=for-the-badge)](seal/docstring_baseline.json)
 [![Gates](https://img.shields.io/badge/gates-1--5%20PASS%20%C2%B7%20full%20sandbox%20compile-2EA043?style=for-the-badge)](#9-build-run-ci)
 [![REUSE](https://img.shields.io/badge/license-IPL--RP--1.0-red?style=for-the-badge)](https://github.com/wild8highlander/Trivortex/blob/main/LICENSE.md)
@@ -93,7 +97,7 @@ Reports: [program completion](docs/PROGRAM_COMPLETION.md) ·
 ## 1. TL;DR — what lives in this folder
 
 `verification/NGoen_lean4/` of the **TRIVORTEX-N** program holds the **complete
-five-file Lean 4 formalization**: five self-contained artifacts, everything imported
+six-file Lean 4 formalization**: six self-contained artifacts, everything imported
 from Mathlib only, nothing from the root module. File 1/5's certified layers:
 
 | layer | statement | status |
@@ -106,12 +110,13 @@ from Mathlib only, nothing from the root module. File 1/5's certified layers:
 | **§3 N = 3 bridge** | `nGon_side3_sq` (`a² = 3R²`) and `nGon_omega_three` (`ω_3 = 3Γ/(2πa²)`) reproduce the parent module's triangle | **proven, sealed** |
 
 **Machine-check status — read this first (2026-11-28).** The five-gate CI contract is
-green **end to end, including the full compile of all five files against the pinned
-Mathlib v4.6.0 in the sandbox**: 139 `#print axioms` directives, every one reporting
+green **end to end, including the full compile of all six files against the pinned
+Mathlib v4.6.0 in the sandbox**: 176 `#print axioms` directives, every one reporting
 exactly `{propext, Classical.choice, Quot.sound}`; 0 `sorry`, 0 `axiom`, 0
 `native_decide`, 0 `unsafe` markers. The numeric laboratory independently verifies
-**all 139 theorems to exact formulas** — worst residual **4.0e-12**, tolerance 1e-9
+**all 176 theorems to exact formulas** — worst residual **4.0e-12**, tolerance 1e-9
 ([program report](docs/PROGRAM_COMPLETION.md),
+[Ring report](docs/RING_COMPLETION.md),
 [report of file 1/5](docs/VERIFICATION_NGON.md)).
 
 ---
@@ -259,7 +264,7 @@ flowchart LR
   end
   G1 --> G2 --> G3 --> G4 --> G5
   G3 --> SEAL["seal/manifest.json\n27 statements sealed"]
-  G5 --> LAB["verification/trivortex_n/data/\nverified_params.json · ngon_numeric_check.json"]
+  G5 --> LAB["data/ (in-package)\nverified_params_*.json · *_numeric_check.json — 6 files"]
   G5 --> LOG["docs/evidence/\nci_gate_2026-11-28.log"]
 ```
 
@@ -357,6 +362,7 @@ the 27 prints reports exactly the allowed trio — see
 | [`NCore.lean`](NCore.lean) | 765 | file 3/5: the ring with a core — forced rate with the central vortex, zero force at the center, static condition, equal-circulation bridge; 45 declarations |
 | [`NRoots.lean`](NRoots.lean) | 481 | file 4/5: the roots-of-unity engine — geometric dichotomy, partial fractions, cross-ring kernels; 27 declarations |
 | [`NFlow.lean`](NFlow.lean) | 662 | file 5/5: the rotational flow — covariance, the Kirchhoff flow, absolute and relative periods; 33 declarations |
+| [`Ring.lean`](Ring.lean) | 1103 | **file 6 — the stability capstone**: Fourier-mode coupling `B(m) = (N−m)(2−m)/2`, Floquet dispersion `σ² + ω² = (c·B(m))²`, **the Havelock threshold `N ≤ 7`**; 6 defs, 37 theorems |
 | [`lakefile.lean`](lakefile.lean) | 26 | Lake package `trivortexn`, `autoImplicit := false` (the strict parent-package hygiene), `lean_lib «NGon»` as default target, Mathlib pinned by exact tag |
 | [`lean-toolchain`](lean-toolchain) | 1 | `leanprover/lean4:v4.6.0` |
 | [`lake-manifest.json`](lake-manifest.json) | — | exact revisions of mathlib v4.6.0 and all transitive dependencies |
@@ -365,8 +371,9 @@ the 27 prints reports exactly the allowed trio — see
 | [`docs/DECLARATIONS.md`](docs/DECLARATIONS.md) | — | declaration reference: 33 rows, sections, docstring coverage, seal hashes |
 | [`docs/NGON_COMPLETION.md`](docs/NGON_COMPLETION.md) | — | completion report of file 1/5: the 9 release normalizations, gate table |
 | [`docs/PROGRAM_COMPLETION.md`](docs/PROGRAM_COMPLETION.md) | — | **completion report of the whole five-file program**: the five gates, the labs, the discipline |
+| [`docs/RING_COMPLETION.md`](docs/RING_COMPLETION.md) | — | completion report of file 6: the stability capstone, the Havelock threshold, the Ring lab |
 | [`docs/VERIFICATION_NGON.md`](docs/VERIFICATION_NGON.md) | — | the numeric verification report: residual table, certified constants, cross-checks |
-| [`docs/evidence/ci_gate_2026-11-28.log`](docs/evidence/ci_gate_2026-11-28.log) | — | the committed CI log (gates 1/3/4/5 + static gate 2, sandbox run) |
+| [`docs/evidence/ci_gate_2026-11-28_six_files.log`](docs/evidence/ci_gate_2026-11-28_six_files.log) | — | the committed CI log of the **full six-file run** — all five gates green in the sandbox, real compile included |
 | [`seal/manifest.json`](seal/manifest.json) | — | **the seal**: sha256 of all 27 normalized statements |
 | [`seal/docstring_baseline.json`](seal/docstring_baseline.json) | — | the docstring ratchet baseline (33/33) — coverage may only grow |
 | [`seal/naming_exceptions.json`](seal/naming_exceptions.json) | — | grandfather list of names outside conventions — empty here |
@@ -377,7 +384,7 @@ the 27 prints reports exactly the allowed trio — see
 | [`tools/export_verified_params.py`](tools/export_verified_params.py) | — | gate 5: exports the certified constants bound to seal hashes |
 | [`tools/ci_gate.sh`](tools/ci_gate.sh) | — | runs all five gates in order |
 | [`assets/charts/`](assets/charts) · [`assets/gif/`](assets/gif) · SVGs | — | 6 charts, 3 animations, banner + logo (house navy-and-gold) |
-| `../../verification/trivortex_n/data/*.json` | — | the laboratory's accepted parameters: `verified_params.json` + `ngon_numeric_check.json` |
+| [`data/`](data) | — | the laboratory's accepted parameters: `verified_params*.json` + `*_numeric_check.json` (one pair per file, six pairs) |
 
 ---
 
@@ -388,7 +395,7 @@ the 27 prints reports exactly the allowed trio — see
 curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y
 
 # the five-gate contract (downloads Mathlib v4.6.0 cache first time)
-cd trivortex_n/trivortex_n_lean4
+cd verification/NGoen_lean4
 bash tools/ci_gate.sh
 
 # or step by step
@@ -401,11 +408,11 @@ python3 tools/export_verified_params.py --check   # 5/5 bridge
 
 | gate | scope | status 2026-11-28 |
 |---|:-:|---|
-| 1/5 imports | five-file contract | **PASS** |
-| 2/5 axioms | **full compile of all five files** (sandbox) + `#print axioms` census | **PASS** (27+22+36+21+33 = 139 prints) |
-| 3/5 seal | all five manifests | **PASS** (27/22/36/21/33) |
-| 4/5 conventions | all five files | **PASS** (100% docstrings) |
-| 5/5 bridge | five numeric labs | **PASS** (139 theorems, worst residual 4.0e-12) |
+| 1/5 imports | six-file contract | **PASS** |
+| 2/5 axioms | **full compile of all six files** (sandbox) + `#print axioms` census | **PASS** (27+22+36+21+33+37 = 176 prints) |
+| 3/5 seal | all six manifests | **PASS** (27/22/36/21/33/37) |
+| 4/5 conventions | all six files | **PASS** (100% docstrings) |
+| 5/5 bridge | six numeric labs | **PASS** (176 theorems, worst residual 4.0e-12) |
 
 The first real compile needs the Mathlib v4.6.0 olean cache
 (`lake exe cache get`, ≈2 GB) — everything else is a single-file build.
@@ -425,11 +432,11 @@ The first real compile needs the Mathlib v4.6.0 olean cache
 
 ---
 
-## 11. Milestone timeline — the five-file program
+## 11. Milestone timeline — the five-file program + the stability capstone
 
 ```mermaid
 gantt
-  title TRIVORTEX-N — the five-file program
+  title TRIVORTEX-N — the five-file program + file 6
   dateFormat YYYY-MM-DD
   section files
   1/5 NGon.lean — the regular N-gon, forced rate      :done, f1, 2026-11-28, 1d
@@ -437,6 +444,7 @@ gantt
   3/5 NCore.lean — the ring with a core               :done, f3, 2026-11-28, 1d
   4/5 NRoots.lean — the roots-of-unity engine         :done, f4, 2026-11-28, 1d
   5/5 NFlow.lean — the rotational flow                :done, f5, 2026-11-28, 1d
+  6   Ring.lean — the Havelock stability capstone     :done, f6, 2026-11-28, 1d
 ```
 
 | file | object | status |
@@ -446,11 +454,13 @@ gantt
 | **3/5 `NCore.lean`** | the ring with a core: `ω = Γ(N−1)/(4πR²) + Γ₀/(2πR²)` forced; the center feels nothing; static at `Γ₀ = −Γ(N−1)/2` | **landed** |
 | **4/5 `NRoots.lean`** | the engine: geometric dichotomy `Σ u_r^m = N·[N∣r]`, partial fractions, cross-ring kernels | **landed** |
 | **5/5 `NFlow.lean`** | the rotational flow: the polygon satisfies Kirchhoff at every instant; periods `T = 2π/ω`, `T_rel = 2π/(Nω)` | **landed** |
+| **6 `Ring.lean`** | linear stability (Havelock 1931): coupling `B(m) = (N−m)(2−m)/2`, Floquet dispersion `σ² + ω² = (c·B(m))²`, **stable ⟺ N ≤ 7** | **landed** |
 
-The discipline held for all five files: each seal (`seal_check.py --update`) was created
+The discipline held for all six files: each seal (`seal_check.py --update`) was created
 *before* the proofs were finalized — statement revision is a visible diff, never a silent
 edit. The per-file seals: `seal/manifest.json`, `seal/manifest_nside.json`,
-`seal/manifest_ncore.json`, `seal/manifest_nroots.json`, `seal/manifest_nflow.json`.
+`seal/manifest_ncore.json`, `seal/manifest_nroots.json`, `seal/manifest_nflow.json`, `seal/manifest_ring.json`,
+`seal/manifest_ring.json`.
 
 ---
 
@@ -485,7 +495,7 @@ Three independent layers, all committed:
 | **total** | **27** | — | **8.0e-14** |
 
 Certified constants (Γ = 1, R = 1) live in
-[`verification/trivortex_n/data/verified_params.json`](../../verification/trivortex_n/data/verified_params.json):
+[`data/verified_params.json`](data/verified_params.json):
 `ω₂ = 0.079577472`, `ω₃ = 1/(2π) = 0.159154943`, `ω₅ = 1/π = 0.318309886`,
 `ω₇ = 3/(2π) = 0.477464829`, `ω₈ = 7/(4π) = 0.557042301` (the Havelock edge of the parent
 project), `Σ_{N=8} = 3.5`, `a² = 3R² = 3`, `ω₃(a=1) = 3/(2π) = 0.477464829`.
@@ -549,7 +559,7 @@ this artifact is its regular-ring statement in forced-rotation (Kirchhoff) form,
 | symptom | cause | fix |
 |---|---|---|
 | `lake: unknown command` / wrong toolchain | elan not on PATH or another default toolchain | `elan default leanprover/lean4:v4.6.0` inside the package dir |
-| `error: no toolchain associated` | running `lake` outside the package | `cd trivortex_n/trivortex_n_lean4` first |
+| `error: no toolchain associated` | running `lake` outside the package | `cd verification/NGoen_lean4` first |
 | seal check fails after editing a statement | intentional — the seal froze the statement | if the change is deliberate: `python3 tools/seal_check.py --update` (visible in review) |
 | docstring ratchet fails | coverage dropped below 33/33 | restore the docstring, or raise the baseline explicitly (`--update-baseline`) |
 | bridge fails with *«расходится с печатью»* | a sealed statement changed | re-run `export_verified_params.py` without `--check` after consciously accepting the new statement |
@@ -584,7 +594,7 @@ new theorem must join the `#print axioms` census. Keep imports Mathlib-only.
   title  = {TRIVORTEX-N, file 1/5: the regular N-gon of point vortices
             with the forced rotation rate — a Lean 4 formalization},
   year   = {2026},
-  url    = {https://github.com/wild8highlander/Trivortex/tree/main/trivortex_n/trivortex_n_lean4}
+  url    = {https://github.com/wild8highlander/Trivortex/tree/main/verification/NGoen_lean4}
 }
 ```
 

@@ -1,6 +1,6 @@
-# The statement layer — all sealed theorems of the five-file program
+# The statement layer — all sealed theorems of the six-file program
 
-> Machine-checkable source of truth: the per-file seals (`seal/manifest.json`, `seal/manifest_nside.json`, `seal/manifest_ncore.json`, `seal/manifest_nroots.json`, `seal/manifest_nflow.json` — sha256 of every normalized statement). This page is *generated* from the source — nothing here is hand-written prose about the statements. The payload-carrying statements are marked ★.
+> Machine-checkable source of truth: the per-file seals (`seal/manifest.json`, `seal/manifest_nside.json`, `seal/manifest_ncore.json`, `seal/manifest_nroots.json`, `seal/manifest_nflow.json`, `seal/manifest_ring.json` — sha256 of every normalized statement). This page is *generated* from the source — nothing here is hand-written prose about the statements. The payload-carrying statements are marked ★.
 
 ## `NGon.lean` — file 1/5 — the regular `N`-gon of identical vortices, rate forced
 
@@ -1309,3 +1309,406 @@ sealed at sha256 `980e1fe2e4ff…` · [source, line 606](../NFlow.lean#L606)
 
 
 **Total: 139 sealed theorems across the five files; 0 `sorry`, 0 `axiom`; every `#print axioms` reports exactly `propext, Classical.choice, Quot.sound` (machine-checked — see the evidence log).**
+
+## `Ring.lean` — file 6 — linear stability of the ring: the Havelock threshold
+
+37 sealed theorems, 100% docstring coverage.
+
+
+### Section 2 — Roots of unity toolkit
+
+Section 2 — roots-of-unity toolkit (11 theorems).
+
+#### `exp_two_pi_I`
+
+The fundamental identity `exp(2*pi*I) = 1`.
+
+```lean
+theorem exp_two_pi_I : Complex.exp (Complex.ofReal' (2 * Real.pi) * Complex.I) = 1
+```
+
+sealed at sha256 `980f656a6982f452…` · [source, line 97](../Ring.lean#L97)
+
+#### `normSq_unity`
+
+Every root of unity lies on the unit circle: `|unity N m| = 1`.
+
+```lean
+theorem normSq_unity (N m : ℕ) : Complex.normSq (unity N m) = 1
+```
+
+sealed at sha256 `e5a951d77912b86e…` · [source, line 104](../Ring.lean#L104)
+
+#### `unity_mod`
+
+The root of unity only depends on the residue class: `unity N (a % N) = unity N a`.
+
+```lean
+theorem unity_mod {N : ℕ} (hN : 0 < N) (a : ℕ) : unity N (a % N) = unity N a
+```
+
+sealed at sha256 `5d7f1d5fcc718b21…` · [source, line 110](../Ring.lean#L110)
+
+#### `unity_congr`
+
+Equal residues give equal roots of unity.
+
+```lean
+theorem unity_congr {N : ℕ} (hN : 0 < N) {a b : ℕ} (h : a % N = b % N) : unity N a = unity N b
+```
+
+sealed at sha256 `2160b2e030685cf8…` · [source, line 127](../Ring.lean#L127)
+
+#### `unity_zero`
+
+Zeroth root of unity: `unity N 0 = 1`.
+
+```lean
+theorem unity_zero (N : ℕ) : unity N 0 = 1
+```
+
+sealed at sha256 `c6cccbebf64621e5…` · [source, line 132](../Ring.lean#L132)
+
+#### `unity_mul`
+
+Multiplicativity: `unity N a * unity N b = unity N (a + b)`.
+
+```lean
+theorem unity_mul (N a b : ℕ) : unity N a * unity N b = unity N (a + b)
+```
+
+sealed at sha256 `3e350e47bb83dad4…` · [source, line 136](../Ring.lean#L136)
+
+#### `unity_pow`
+
+Powers: `unity N (j*d) = (unity N j)^d`.
+
+```lean
+theorem unity_pow (N j d : ℕ) : unity N (j * d) = (unity N j) ^ d
+```
+
+sealed at sha256 `aa8d364eab00bcd3…` · [source, line 144](../Ring.lean#L144)
+
+#### `unity_inv`
+
+The index-`N-m` root is the inverse of the index-`m` root: `unity N (N-m) = (unity N m)^(-1)` for `0 < m < N`.
+
+```lean
+theorem unity_inv {N : ℕ} (hN : 0 < N) {m : ℕ} (h2 : m < N) : unity N (N - m) = (unity N m)⁻¹
+```
+
+sealed at sha256 `a2edbce586b47cae…` · [source, line 151](../Ring.lean#L151)
+
+#### `unity_ne_one`
+
+Nontriviality: for `1 <= m < N` the root `unity N m` is not `1`.
+
+```lean
+theorem unity_ne_one {N : ℕ} (hN : 0 < N) {m : ℕ} (h1 : 1 ≤ m) (h2 : m < N) : unity N m ≠ 1
+```
+
+sealed at sha256 `4801000d8acf57c8…` · [source, line 165](../Ring.lean#L165)
+
+#### `unity_conj_inv`
+
+The conjugate of a root of unity is its inverse.
+
+```lean
+theorem unity_conj_inv (N m : ℕ) : conj (unity N m) = (unity N m)⁻¹
+```
+
+sealed at sha256 `428214c14da08f5b…` · [source, line 200](../Ring.lean#L200)
+
+#### `unity_inj`
+
+Injectivity of `m ↦ unity N m` on the index range `0..N-1`.
+
+```lean
+theorem unity_inj {N : ℕ} (hN : 0 < N) {a b : ℕ} (ha : a < N) (hb : b < N) (h : unity N a = unity N b) : a = b
+```
+
+sealed at sha256 `a7637ea3ad85224c…` · [source, line 210](../Ring.lean#L210)
+
+#### `nGonAngle_add`
+
+Angle bookkeeping: going `j + N - k` steps around the polygon equals `j` steps minus `k` steps plus a full turn.
+
+```lean
+theorem nGonAngle_add {N : ℕ} (hN : 0 < N) (j k : ℕ) (hk : k < N) : nGonAngle N k + nGonAngle N (j + N - k) = nGonAngle N j + 2 * Real.pi
+```
+
+sealed at sha256 `46f309b9e6bacefb…` · [source, line 236](../Ring.lean#L236)
+
+#### `unity_shift`
+
+The shifted root `unity N (j + N - k)` factors as `unity N j * (unity N k)^(-1)`.
+
+```lean
+theorem unity_shift {N : ℕ} (hN : 0 < N) (j k : ℕ) (hk : k < N) : unity N (j + N - k) = unity N j * (unity N k)⁻¹
+```
+
+sealed at sha256 `dfacd5a7808f0b03…` · [source, line 249](../Ring.lean#L249)
+
+#### `mod_shift_left`
+
+Modular re-indexing, left half: `((j + N - k) % N + k) % N = j` for `j, k < N`.
+
+```lean
+theorem mod_shift_left {N k : ℕ} (hk : k < N) {j : ℕ} (hj : j < N) : ((j + N - k) % N + k) % N = j
+```
+
+sealed at sha256 `f5fd1303b3976b0d…` · [source, line 260](../Ring.lean#L260)
+
+#### `mod_shift_right`
+
+Modular re-indexing, right half: `((m + k) % N + N - k) % N = m` for `m, k < N`.
+
+```lean
+theorem mod_shift_right {N k : ℕ} (hN : 0 < N) (hk : k < N) {m : ℕ} (hm : m < N) : (((m + k) % N + N - k) % N) = m
+```
+
+sealed at sha256 `2a3dd603492fef16…` · [source, line 268](../Ring.lean#L268)
+
+#### `mod_shift_ne_zero`
+
+The re-index `(j + N - k) % N` never lands on `0` when `j != k < N`.
+
+```lean
+theorem mod_shift_ne_zero {N k : ℕ} (hN : 0 < N) (hk : k < N) {j : ℕ} (hj : j < N) (hne : (j : ℕ) ≠ k) : (j + N - k) % N ≠ 0
+```
+
+sealed at sha256 `e99178fd0e28b954…` · [source, line 284](../Ring.lean#L284)
+
+### Section 3 — Finite sums of roots of unity
+
+Section 3 — finite sums: geometric, pairing, shifted (6 theorems).
+
+#### `factor_geom`
+
+The finite geometric factorization `(1 - u) * sum_(i<m) u^i = 1 - u^m`.
+
+```lean
+theorem factor_geom (u : ℂ) (m : ℕ) : (1 - u) * ∑ i in Finset.range m, u ^ i = 1 - u ^ m
+```
+
+sealed at sha256 `b68ed89825e667c6…` · [source, line 298](../Ring.lean#L298)
+
+#### `sum_unity_range_zero`
+
+The full geometric sum of a nontrivial root of unity vanishes: `sum_(d<N) u^(j*d) = 0` for `1 <= j < N`.
+
+```lean
+theorem sum_unity_range_zero {N : ℕ} (hN : 0 < N) {j : ℕ} (hj : 1 ≤ j) (hjN : j < N) : ∑ d in Finset.range N, unity N (j * d) = 0
+```
+
+sealed at sha256 `cb4c02e4272c1257…` · [source, line 308](../Ring.lean#L308)
+
+#### `sum_unity_icc`
+
+The nonzero-residue geometric sum: `sum_(d=1)^(N-1) u^(j*d) = -1` for `1 <= j < N`.
+
+```lean
+theorem sum_unity_icc {N : ℕ} (hN : 0 < N) {j : ℕ} (hj : 1 ≤ j) (hjN : j < N) : ∑ d in Finset.Icc 1 (N - 1), unity N (j * d) = -1
+```
+
+sealed at sha256 `e92b69294817ec5c…` · [source, line 322](../Ring.lean#L322)
+
+#### `pair_inv_add`
+
+The pairing identity `1/(1-u^d) + 1/(1-u^(N-d)) = 1` for `1 <= d < N`.
+
+```lean
+theorem pair_inv_add {N : ℕ} (hN : 0 < N) {d : ℕ} (h1 : 1 ≤ d) (h2 : d ≤ N - 1) : 1 / (1 - unity N d) + 1 / (1 - unity N (N - d)) = 1
+```
+
+sealed at sha256 `50693bf32dd07d70…` · [source, line 335](../Ring.lean#L335)
+
+#### `sum_inv_one` ★
+
+The paired sum: `sum_(d=1)^(N-1) 1/(1-u^d) = (N-1)/2`.
+
+```lean
+theorem sum_inv_one {N : ℕ} (hN : 0 < N) : ∑ d in Finset.Icc 1 (N - 1), 1 / (1 - unity N d) = ((N - 1 : ℕ) : ℂ) / 2
+```
+
+sealed at sha256 `f71be7f80971234a…` · [source, line 355](../Ring.lean#L355)
+
+#### `sum_shift`
+
+The shifted sum: `sum_(d=1)^(N-1) u^(m*d)/(1-u^d) = m - (N+1)/2` for `1 <= m <= N-1`.
+
+```lean
+theorem sum_shift {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) : ∑ d in Finset.Icc 1 (N - 1), unity N (m * d) / (1 - unity N d) = (((m : ℝ) - ((N + 1 : ℕ) : ℝ) / 2 : ℝ) : ℂ)
+```
+
+sealed at sha256 `d92b3d3541912f78…` · [source, line 424](../Ring.lean#L424)
+
+### Section 4 — The closed form of the coupling coefficient
+
+Section 4 — the closed form of the coupling coefficient B(m) (6 theorems).
+
+#### `ringCoup_zero`
+
+Vanishing at the zero mode: `B(0) = 0`.
+
+```lean
+theorem ringCoup_zero (N : ℕ) : ringCoup N 0 = 0
+```
+
+sealed at sha256 `36b445497389aab2…` · [source, line 496](../Ring.lean#L496)
+
+#### `ringCoup_one`
+
+The first coupling coefficient: `B(1) = (N-1)/2`.
+
+```lean
+theorem ringCoup_one {N : ℕ} (hN : 0 < N) : ringCoup N 1 = ((N - 1 : ℕ) : ℂ) / 2
+```
+
+sealed at sha256 `280eea7b3457dacb…` · [source, line 502](../Ring.lean#L502)
+
+#### `ringCoup_succ`
+
+Recursion step: `B(m+1) = B(m) + m - (N+1)/2` for `1 <= m <= N-1`.
+
+```lean
+theorem ringCoup_succ {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) : ringCoup N (m + 1) = ringCoup N m + (((m : ℝ) - ((N + 1 : ℕ) : ℝ) / 2 : ℝ) : ℂ)
+```
+
+sealed at sha256 `ba3f8685aab34ac7…` · [source, line 519](../Ring.lean#L519)
+
+#### `ringCoup_eq` ★
+
+MAIN THEOREM: the closed form of the coupling coefficient, `B(m) = (N-m)*(2-m)/2` for `1 <= m <= N-1`.
+
+```lean
+theorem ringCoup_eq {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) : ringCoup N m = (((N - m : ℝ) * (2 - m : ℝ) / 2 : ℝ) : ℂ)
+```
+
+sealed at sha256 `b057bc902a5e0c40…` · [source, line 560](../Ring.lean#L560)
+
+#### `ringCoup_two`
+
+The second coupling coefficient vanishes: `B(2) = 0` for `N >= 3`.
+
+```lean
+theorem ringCoup_two {N : ℕ} (hN : 3 ≤ N) : ringCoup N 2 = 0
+```
+
+sealed at sha256 `2c2e1b97cae5399a…` · [source, line 579](../Ring.lean#L579)
+
+#### `ringCoup_pair`
+
+The mode-pairing symmetry: `B(m) = B((N+2-m) mod N)` for `1 <= m <= N-1`.
+
+```lean
+theorem ringCoup_pair {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) : ringCoup N m = ringCoup N ((N + 2 - m) % N)
+```
+
+sealed at sha256 `7419e29fada1f7e7…` · [source, line 585](../Ring.lean#L585)
+
+### Section 5 — The mode action of the linearized dynamics
+
+Section 5 — the mode action of the linearized dynamics (4 theorems).
+
+#### `unity_sub_ne_zero`
+
+Injectivity factor: `w_k - w_j != 0` for distinct vertices of the ring.
+
+```lean
+theorem unity_sub_ne_zero {N : ℕ} (hN : 0 < N) {k j : ℕ} (hk : k < N) (hj : j < N) (hne : j ≠ k) : unity N k - unity N j ≠ 0
+```
+
+sealed at sha256 `887b8df788cd3e0b…` · [source, line 609](../Ring.lean#L609)
+
+#### `lin_term`
+
+Per-term shape of the linearized pair coupling: the factor `(w_k-w_j)^2/|w_k-w_j|^4` turns `conj(v*(u^(m*k) - u^(m*j)))` into `conj((v*(u^(m*k) - u^(m*j)))/(w_k-w_j)^2)`.
+
+```lean
+theorem lin_term {N : ℕ} (hN : 0 < N) {m k j : ℕ} (hk : k < N) (hj : j < N) (hne : j ≠ k) (v : ℂ) : (unity N k - unity N j) ^ 2 / ((Complex.normSq (unity N k - unity N j)) ^ 2 : ℂ) * conj (v * unity N (m * k) - v * unity N (m * j)) = conj ((v * unity N (m * k) - v * unity N (m * j)) / (unity N k - unity N j) ^ 2)
+```
+
+sealed at sha256 `eea62a422b4bfbec…` · [source, line 618](../Ring.lean#L618)
+
+#### `ratio_sum`
+
+Core re-indexing: the mode-`m` coupling sum over the ring equals `(u^(m*k)/u^(2*k)) * B(m)`.
+
+```lean
+theorem ratio_sum {N : ℕ} (hN : 0 < N) (k : ℕ) (hk : k < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) : ∑ j in (Finset.range N).erase k, (unity N (m * k) - unity N (m * j)) / (unity N k - unity N j) ^ 2 = (unity N (m * k) / unity N (2 * k)) * ringCoup N m
+```
+
+sealed at sha256 `aa841bfd719aae5b…` · [source, line 638](../Ring.lean#L638)
+
+#### `ringLin_mode` ★
+
+MAIN THEOREM (mode action): the linearized ring dynamics maps the Fourier mode `m` to `-i*omega*E_m(v) - i*c*B(m)*conj(v)*u^(-m*k)*u^(2*k)`, i.e. mode `m` couples to mode `2-m` with strength `c*B(m)`.
+
+```lean
+theorem ringLin_mode {N : ℕ} (hN : 0 < N) (c : ℝ) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) (v : ℂ) (k : ℕ) (hk : k < N) : ringLin c N (fun j => v * unity N (m * j)) k = -Complex.I * (ringOmega c N : ℂ) * (v * unity N (m * k)) - Complex.I * (c : ℂ) * (ringCoup N m * conj (v * unity N (m * k) / unity N (2 * k)))
+```
+
+sealed at sha256 `b2839b037d4d1a0d…` · [source, line 714](../Ring.lean#L714)
+
+### Section 6 — The Floquet-block spectrum
+
+Section 6 — the Floquet-block spectrum (2 theorems).
+
+#### `ringBlock_eig_iff` ★
+
+The spectral values of the Floquet block of the mode pair `{m, 2-m}` are exactly the solutions of `sigma^2 + omega^2 = (c*B(m))^2`.
+
+```lean
+theorem ringBlock_eig_iff (c : ℝ) (N m : ℕ) (sigma : ℂ) : ringBlockEig c N m sigma ↔ sigma ^ 2 + ((ringOmega c N : ℝ) : ℂ) ^ 2 = ((c : ℂ) * ringCoup N m) ^ 2
+```
+
+sealed at sha256 `228389f0f5c15ae5…` · [source, line 747](../Ring.lean#L747)
+
+#### `ringBlock_eig_iff'`
+
+Packaged dispersion relation: the Floquet block of the mode pair `{m, 2-m}` has spectral values `sigma` satisfying `sigma^2 + omega^2 = (c*(N-m)*(2-m)/2)^2`.
+
+```lean
+theorem ringBlock_eig_iff' {N : ℕ} (hN : 2 ≤ N) (c : ℝ) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) (sigma : ℂ) : ringBlockEig c N m sigma ↔ sigma ^ 2 + ((ringOmega c N : ℝ) : ℂ) ^ 2 = ((c : ℂ) * (((N - m : ℝ) * (2 - m : ℝ) / 2 : ℝ) : ℂ)) ^ 2
+```
+
+sealed at sha256 `ca5503f30038326c…` · [source, line 851](../Ring.lean#L851)
+
+### Section 7 — The Havelock stability threshold
+
+Section 7 — the Havelock stability threshold N ≤ 7 (3 theorems).
+
+#### `unstable_mode`
+
+For `N >= 8` the mode `m = N/2 + 1` is unstable: it lies in `[3, N-1]` and its growth factor `(N-m)*(m-2)` exceeds `N-1`.
+
+```lean
+theorem unstable_mode (N : ℕ) (hN : 8 ≤ N) : 3 ≤ N / 2 + 1 ∧ N / 2 + 1 ≤ N - 1 ∧ ((N : ℝ) - ((N / 2 + 1 : ℕ) : ℝ)) * (((N / 2 + 1 : ℕ) : ℝ) - 2) > ((N : ℝ) - 1)
+```
+
+sealed at sha256 `6e047bdb821d954d…` · [source, line 862](../Ring.lean#L862)
+
+#### `coupling_bound_iff`
+
+Havelock threshold (arithmetic form): the growth factors `(N-m)*(m-2)` of all modes `m in [3, N-1]` are bounded by `N-1` iff `N <= 7`.
+
+```lean
+theorem coupling_bound_iff (hN : 2 ≤ N) : (∀ m : ℕ, 3 ≤ m → m ≤ N - 1 → ((N : ℤ) - (m : ℤ)) * ((m : ℤ) - 2) ≤ ((N : ℤ) - 1)) ↔ N ≤ 7
+```
+
+sealed at sha256 `0ec79cbcb543dd81…` · [source, line 884](../Ring.lean#L884)
+
+#### `ring_stable_iff` ★
+
+Havelock stability theorem: every spectral value of every Floquet block of the regular `N`-gon ring is purely imaginary iff `N <= 7`.
+
+```lean
+theorem ring_stable_iff (hN : 2 ≤ N) (c : ℝ) (hc : 0 < c) : (∀ m : ℕ, 1 ≤ m → m ≤ N - 1 → ∀ sigma : ℂ, ringBlockEig c N m sigma → sigma.re = 0) ↔ N ≤ 7
+```
+
+sealed at sha256 `7067408e4c2eb329…` · [source, line 905](../Ring.lean#L905)
+
+---
+
+*Generated from `Ring.lean` + `seal/manifest_ring.json`; do not edit by hand — rerun the generator instead.*

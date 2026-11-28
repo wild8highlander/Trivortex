@@ -28,7 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_ROOTS = ["NGon.lean", "NSide.lean", "NCore.lean", "NRoots.lean", "NFlow.lean"]
+EXPECTED_ROOTS = ["NGon.lean", "NSide.lean", "NCore.lean", "NRoots.lean", "NFlow.lean", "Ring.lean"]
 EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.6.0"
 EXPECTED_MATHLIB_TAG = "v4.6.0"
 
@@ -36,8 +36,8 @@ EXPECTED_MATHLIB_TAG = "v4.6.0"
 def main() -> int:
     problems: list[str] = []
 
-    # 1. ровно пять корневых lean-модулей (lakefile.lean — конфиг Lake, не модуль):
-    #    пятифайловая программа TRIVORTEX-N приземлена целиком.
+    # 1. ровно шесть корневых lean-модулей (lakefile.lean — конфиг Lake, не модуль):
+    #    пятифайловая программа TRIVORTEX-N + капстоун устойчивости Ring.lean.
     lean_files = sorted(
         f
         for f in os.listdir(ROOT)
@@ -46,12 +46,12 @@ def main() -> int:
     if lean_files != sorted(EXPECTED_ROOTS):
         problems.append(f"ожидались {EXPECTED_ROOTS}, найдено: {lean_files}")
 
-    # 2. lakefile: пять корней + default-таргет + пин Mathlib
+    # 2. lakefile: шесть корней + default-таргет + пин Mathlib
     lakefile = open(os.path.join(ROOT, "lakefile.lean"), encoding="utf-8").read()
     if "roots := #[" not in lakefile:
         problems.append("lakefile.lean: roots := #[...] не объявлен")
     else:
-        for stem in ("NGon", "NSide", "NCore", "NRoots", "NFlow"):
+        for stem in ("NGon", "NSide", "NCore", "NRoots", "NFlow", "Ring"):
             if f"`{stem}" not in lakefile:
                 problems.append(f"lakefile.lean: корень `{stem} не объявлен")
     if "@[default_target]" not in lakefile:
@@ -66,7 +66,7 @@ def main() -> int:
     if "autoImplicit, false" not in lakefile:
         problems.append("lakefile.lean: autoImplicit false не включён (гигиена подписей)")
 
-    # 3. самособлюдение импортов (все пять файлов импортируют только Mathlib)
+    # 3. самособлюдение импортов (все шесть файлов импортируют только Mathlib)
     total_imports = 0
     for root_file in EXPECTED_ROOTS:
         src = open(os.path.join(ROOT, root_file), encoding="utf-8").read()

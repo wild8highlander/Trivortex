@@ -88,7 +88,7 @@ def digest(stmt: str) -> str:
 
 def manifest_path(seal_dir: str, file_arg: str | None = None) -> str:
     """Per-file seal manifests: seal/manifest.json for NGon.lean,
-    seal/manifest_<stem>.json for the other files of the five-file program."""
+    seal/manifest_<stem>.json for the other files of the six-file program."""
     if file_arg:
         stem = os.path.splitext(os.path.basename(file_arg))[0]
         if stem.lower() != "ngon":

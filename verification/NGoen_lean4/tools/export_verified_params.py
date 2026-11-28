@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """TRIVORTEX-N Lean 4 — мост в числовую лабораторию (гейт 5/5, пятифайловый контракт).
 
-Для КАЖДОГО из пяти файлов программы (NGon, NSide, NCore, NRoots, NFlow):
+Для КАЖДОГО из шести файлов программы (NGon, NSide, NCore, NRoots, NFlow, Ring):
   1. data/verified_params_<stem>.json — сертифицированные константы; каждая запись
      связана statement_sha256 с печатью seal/manifest[_<stem>].json — гейт ва́лит
      проверку, если константа ссылается на несуществующее утверждение или если
@@ -24,7 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FILES = ["NGon", "NSide", "NCore", "NRoots", "NFlow"]
+FILES = ["NGon", "NSide", "NCore", "NRoots", "NFlow", "Ring"]
 TOLERANCE = 1e-9
 
 
@@ -63,7 +63,7 @@ def check_file(stem: str) -> tuple[bool, list[str]]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Мост в числовую лабораторию (пять файлов)")
+    ap = argparse.ArgumentParser(description="Мост в числовую лабораторию (шесть файлов)")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()

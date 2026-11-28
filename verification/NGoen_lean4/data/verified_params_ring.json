@@ -1,0 +1,53 @@
+{
+ "note": "\u0441\u0435\u0440\u0442\u0438\u0444\u0438\u0446\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043a\u043e\u043d\u0441\u0442\u0430\u043d\u0442\u044b Ring.lean (TRIVORTEX-N, \u0444\u0430\u0439\u043b 6); \u043d\u043e\u0440\u043c\u0438\u0440\u043e\u0432\u043a\u0430 c=1, R=1 (\u0435\u0441\u043b\u0438 \u043d\u0435 \u0443\u043a\u0430\u0437\u0430\u043d\u043e \u0438\u043d\u043e\u0435); statement_sha256 \u0441\u0432\u044f\u0437\u044b\u0432\u0430\u0435\u0442 \u0437\u0430\u043f\u0438\u0441\u044c \u0441 \u043f\u0435\u0447\u0430\u0442\u044c\u044e",
+ "params": [
+  {
+   "id": "ringOmega_N8",
+   "symbol": "\u03c9(N=8)",
+   "value": 3.5,
+   "formula": "c(N\u22121)/2, N=8, c=1 = 7/2",
+   "source": "ringOmega",
+   "statement_sha256": "b2839b037d4d1a0dc210313bd9f26f63c38c3e92b306a5365b9be48733e78c76"
+  },
+  {
+   "id": "ringCoup_N8_m3",
+   "symbol": "B(3,N=8)",
+   "value": -2.4999999999999982,
+   "formula": "(N\u2212m)(2\u2212m)/2 = 5\u00b7(\u22121)/2 = \u22122.5 (ringCoup_eq)",
+   "source": "ringCoup_eq",
+   "statement_sha256": "b057bc902a5e0c4044c806501b9979143313fe875beb9068b53b108c5773198e"
+  },
+  {
+   "id": "ringCoup_N8_m7",
+   "symbol": "B(7,N=8)",
+   "value": -2.499999999999994,
+   "formula": "(N\u2212m)(2\u2212m)/2 = 1\u00b7(\u22125)/2 = \u22122.5; |B(7)|=|B(1)| \u2014 \u043f\u0430\u0440\u043d\u0430\u044f \u043c\u043e\u0434\u0430",
+   "source": "ringCoup_pair",
+   "statement_sha256": "7419e29fada1f7e79efba29ba111e62d6e37e39261a495da84ccc6a20fadfec3"
+  },
+  {
+   "id": "havelock_edge_N7",
+   "symbol": "max_m (N\u2212m)(m\u22122), N=7",
+   "value": 6.0,
+   "formula": "= 6 = N\u22121 \u2014 \u0440\u043e\u0432\u043d\u043e \u043d\u0430 \u043f\u043e\u0440\u043e\u0433\u0435 (coupling_bound_iff)",
+   "source": "coupling_bound_iff",
+   "statement_sha256": "0ec79cbcb543dd81ba93acea495f892209c14a5d713f845c8642e237aeae69dc"
+  },
+  {
+   "id": "havelock_N8_unstable",
+   "symbol": "max_m (N\u2212m)(m\u22122), N=8",
+   "value": 9.0,
+   "formula": "= 9 > N\u22121 = 7 \u2014 \u043d\u0435\u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u0430\u044f \u043c\u043e\u0434\u0430 m=5 (unstable_mode)",
+   "source": "unstable_mode",
+   "statement_sha256": "6e047bdb821d954d93766a04b17fb78ebcebae0010071f490dd5489ef4a30390"
+  },
+  {
+   "id": "ring_stable_threshold",
+   "symbol": "N* (\u043f\u043e\u0440\u043e\u0433)",
+   "value": 7.0,
+   "formula": "\u043a\u043e\u043b\u044c\u0446\u043e \u0443\u0441\u0442\u043e\u0439\u0447\u0438\u0432\u043e \u0432 co-rotating \u0441\u0438\u0441\u0442\u0435\u043c\u0435 \u27fa N \u2264 7 (ring_stable_iff)",
+   "source": "ring_stable_iff",
+   "statement_sha256": "7067408e4c2eb3298879642c8122cdba8cd0c65600066f4a76152c9cc870ac42"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# Declaration reference — the five-file program
+# Declaration reference — the six-file program
 
 **139 sealed theorems + the definitions of five files**, 100% docstring coverage on every file (ratchets: `seal/docstring_baseline*.json`), every theorem sealed and printed.
 
@@ -195,3 +195,73 @@
 | 38 | 591 | `theorem` | [`nGon_flow_returns`](../NFlow.lean#L591) | §4 | ✓ | [`a0612f0b…`](../seal/manifest_nflow.json) |
 | 39 | 606 | `theorem` | [`nGon_flow_shift`](../NFlow.lean#L606) | §4 | ✓ | [`980e1fe2…`](../seal/manifest_nflow.json) |
 
+
+## `Ring.lean` — 43 declarations: **6 definitions**, **37 theorems**, 100% docstrings
+
+| # | line | kind | name | section | doc | seal |
+|---:|---:|---|---|---|:-:|:-:|
+| 1 | 56 | `def` | [`nGonAngle`](../Ring.lean#L56) | §1 | ✓ | — |
+| 2 | 60 | `def` | [`unity`](../Ring.lean#L60) | §1 | ✓ | — |
+| 3 | 65 | `def` | [`ringCoup`](../Ring.lean#L65) | §1 | ✓ | — |
+| 4 | 70 | `def` | [`ringOmega`](../Ring.lean#L70) | §1 | ✓ | — |
+| 5 | 78 | `def` | [`ringLin`](../Ring.lean#L78) | §1 | ✓ | — |
+| 6 | 87 | `def` | [`ringBlockEig`](../Ring.lean#L87) | §1 | ✓ | — |
+| 7 | 97 | `theorem` | [`exp_two_pi_I`](../Ring.lean#L97) | §2 | ✓ | [`980f656a…`](../seal/manifest_ring.json) |
+| 8 | 104 | `theorem` | [`normSq_unity`](../Ring.lean#L104) | §2 | ✓ | [`e5a951d7…`](../seal/manifest_ring.json) |
+| 9 | 110 | `theorem` | [`unity_mod`](../Ring.lean#L110) | §2 | ✓ | [`5d7f1d5f…`](../seal/manifest_ring.json) |
+| 10 | 127 | `theorem` | [`unity_congr`](../Ring.lean#L127) | §2 | ✓ | [`2160b2e0…`](../seal/manifest_ring.json) |
+| 11 | 132 | `theorem` | [`unity_zero`](../Ring.lean#L132) | §2 | ✓ | [`c6cccbeb…`](../seal/manifest_ring.json) |
+| 12 | 136 | `theorem` | [`unity_mul`](../Ring.lean#L136) | §2 | ✓ | [`3e350e47…`](../seal/manifest_ring.json) |
+| 13 | 144 | `theorem` | [`unity_pow`](../Ring.lean#L144) | §2 | ✓ | [`aa8d364e…`](../seal/manifest_ring.json) |
+| 14 | 151 | `theorem` | [`unity_inv`](../Ring.lean#L151) | §2 | ✓ | [`a2edbce5…`](../seal/manifest_ring.json) |
+| 15 | 165 | `theorem` | [`unity_ne_one`](../Ring.lean#L165) | §2 | ✓ | [`4801000d…`](../seal/manifest_ring.json) |
+| 16 | 200 | `theorem` | [`unity_conj_inv`](../Ring.lean#L200) | §2 | ✓ | [`428214c1…`](../seal/manifest_ring.json) |
+| 17 | 210 | `theorem` | [`unity_inj`](../Ring.lean#L210) | §2 | ✓ | [`a7637ea3…`](../seal/manifest_ring.json) |
+| 18 | 236 | `theorem` | [`nGonAngle_add`](../Ring.lean#L236) | §2 | ✓ | [`46f309b9…`](../seal/manifest_ring.json) |
+| 19 | 249 | `theorem` | [`unity_shift`](../Ring.lean#L249) | §2 | ✓ | [`dfacd5a7…`](../seal/manifest_ring.json) |
+| 20 | 260 | `theorem` | [`mod_shift_left`](../Ring.lean#L260) | §2 | ✓ | [`f5fd1303…`](../seal/manifest_ring.json) |
+| 21 | 268 | `theorem` | [`mod_shift_right`](../Ring.lean#L268) | §2 | ✓ | [`2a3dd603…`](../seal/manifest_ring.json) |
+| 22 | 284 | `theorem` | [`mod_shift_ne_zero`](../Ring.lean#L284) | §2 | ✓ | [`e99178fd…`](../seal/manifest_ring.json) |
+| 23 | 298 | `theorem` | [`factor_geom`](../Ring.lean#L298) | §3 | ✓ | [`b68ed898…`](../seal/manifest_ring.json) |
+| 24 | 308 | `theorem` | [`sum_unity_range_zero`](../Ring.lean#L308) | §3 | ✓ | [`cb4c02e4…`](../seal/manifest_ring.json) |
+| 25 | 322 | `theorem` | [`sum_unity_icc`](../Ring.lean#L322) | §3 | ✓ | [`e92b6929…`](../seal/manifest_ring.json) |
+| 26 | 335 | `theorem` | [`pair_inv_add`](../Ring.lean#L335) | §3 | ✓ | [`50693bf3…`](../seal/manifest_ring.json) |
+| 27 | 355 | `theorem` | [`sum_inv_one`](../Ring.lean#L355) | §3 | ✓ | [`f71be7f8…`](../seal/manifest_ring.json) |
+| 28 | 424 | `theorem` | [`sum_shift`](../Ring.lean#L424) | §3 | ✓ | [`d92b3d35…`](../seal/manifest_ring.json) |
+| 29 | 496 | `theorem` | [`ringCoup_zero`](../Ring.lean#L496) | §4 | ✓ | [`36b44549…`](../seal/manifest_ring.json) |
+| 30 | 502 | `theorem` | [`ringCoup_one`](../Ring.lean#L502) | §4 | ✓ | [`280eea7b…`](../seal/manifest_ring.json) |
+| 31 | 519 | `theorem` | [`ringCoup_succ`](../Ring.lean#L519) | §4 | ✓ | [`ba3f8685…`](../seal/manifest_ring.json) |
+| 32 | 560 | `theorem` | [`ringCoup_eq`](../Ring.lean#L560) | §4 | ✓ | [`b057bc90…`](../seal/manifest_ring.json) |
+| 33 | 579 | `theorem` | [`ringCoup_two`](../Ring.lean#L579) | §4 | ✓ | [`2c2e1b97…`](../seal/manifest_ring.json) |
+| 34 | 585 | `theorem` | [`ringCoup_pair`](../Ring.lean#L585) | §4 | ✓ | [`7419e29f…`](../seal/manifest_ring.json) |
+| 35 | 609 | `theorem` | [`unity_sub_ne_zero`](../Ring.lean#L609) | §5 | ✓ | [`887b8df7…`](../seal/manifest_ring.json) |
+| 36 | 618 | `theorem` | [`lin_term`](../Ring.lean#L618) | §5 | ✓ | [`eea62a42…`](../seal/manifest_ring.json) |
+| 37 | 638 | `theorem` | [`ratio_sum`](../Ring.lean#L638) | §5 | ✓ | [`aa841bfd…`](../seal/manifest_ring.json) |
+| 38 | 714 | `theorem` | [`ringLin_mode`](../Ring.lean#L714) | §5 | ✓ | [`b2839b03…`](../seal/manifest_ring.json) |
+| 39 | 747 | `theorem` | [`ringBlock_eig_iff`](../Ring.lean#L747) | §6 | ✓ | [`228389f0…`](../seal/manifest_ring.json) |
+| 40 | 851 | `theorem` | [`ringBlock_eig_iff'`](../Ring.lean#L851) | §6 | ✓ | [`ca5503f3…`](../seal/manifest_ring.json) |
+| 41 | 862 | `theorem` | [`unstable_mode`](../Ring.lean#L862) | §7 | ✓ | [`6e047bdb…`](../seal/manifest_ring.json) |
+| 42 | 884 | `theorem` | [`coupling_bound_iff`](../Ring.lean#L884) | §7 | ✓ | [`0ec79cbc…`](../seal/manifest_ring.json) |
+| 43 | 905 | `theorem` | [`ring_stable_iff`](../Ring.lean#L905) | §7 | ✓ | [`7067408e…`](../seal/manifest_ring.json) |
+
+### The six definitions (the object layer of file 6)
+
+| name | type | meaning |
+|---|---|---|
+| [`nGonAngle`](../Ring.lean#L56) | `ℝ` | `θ_k = 2πk/N` — the angular position of vertex `k` |
+| [`unity`](../Ring.lean#L60) | `ℂ` | `u_m = exp(2πi·m/N)` — the `m`-th root of unity |
+| [`ringCoup`](../Ring.lean#L65) | `ℂ` | `B(m) = Σ_{d=1}^{N−1} (1−u^{md})/(1−u^d)²` — the coupling coefficient of Fourier mode `m` |
+| [`ringOmega`](../Ring.lean#L70) | `ℝ` | `ω = c(N−1)/2` — the co-rotating frame rate (scaled form) |
+| [`ringLin`](../Ring.lean#L78) | `ℂ` | the linearized ring dynamics: drift term + anti-holomorphic pair coupling |
+| [`ringBlockEig`](../Ring.lean#L87) | `Prop` | the Floquet-block spectral predicate of the mode pair `{m, 2−m}` |
+
+### Section narrative
+
+* **§1 (6 definitions).** The object layer of the stability file: the coupling coefficient `ringCoup`, the scaled rate `ringOmega`, the linearization `ringLin` and the Floquet predicate `ringBlockEig`.
+* **§2–§3 (17 theorems).** The roots-of-unity toolkit and the three finite sums — the geometric sum `sum_unity_icc = −1`, the pairing sum `sum_inv_one = (N−1)/2` and the shifted sum `sum_shift = m − (N+1)/2` — the engine of everything that follows.
+* **§4 (6 theorems).** The closed form **`ringCoup_eq`: B(m) = (N−m)(2−m)/2** — by induction through `ringCoup_succ` — and the mode-pairing symmetry `ringCoup_pair`.
+* **§5 (4 theorems).** The mode action: mode `m` maps to a drift term plus the anti-holomorphic coupling to mode `2−m` with strength `c·B(m)` (`ringLin_mode`).
+* **§6 (2 theorems).** The Floquet block of `{m, 2−m}` has spectral values exactly solving `σ² + ω² = (c·B(m))²` (`ringBlock_eig_iff`).
+* **§7 (3 theorems).** The Havelock threshold: all spectral values purely imaginary ⟺ **N ≤ 7** (`ring_stable_iff`), with the explicit unstable mode `m = N/2 + 1` for `N ≥ 8` (`unstable_mode`).
+
+*Generated from the source; do not edit by hand.*

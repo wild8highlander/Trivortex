@@ -10,27 +10,31 @@
 
 ### Lean 4 — правильный `N`-угольник точечных вихрей, проверено машиной
 
-**Все пять файлов программы TRIVORTEX-N приземлены (файлы 1/5..5/5).** Файл 1/5 — `NGon.lean`, флагманский файл на 660 строк —
+**Все шесть файлов программы TRIVORTEX-N приземлены (файлы 1/5..5/5 + капстоун устойчивости).** Файл 1/5 — `NGon.lean`, флагманский файл на 660 строк —
 доказывает классическую теорему Арефа (1979) о многоугольнике *с вынужденным значением
 частоты*: `N` одинаковых точечных вихрей в вершинах правильного `N`-угольника радиуса `R`
 вращаются как целое вокруг центра с угловой скоростью **`ω = Γ(N−1)/(4πR²)`**, и **любая**
 частота `ν`, при которой многоугольник — стационарное вращающееся решение, обязана равняться
 именно этой. Файлы 2/5–5/5 добавляют закон длины стороны (`NSide.lean`), кольцо с сердцевиной
-(`NCore.lean`), движок корней единства (`NRoots.lean`) и вращательный поток (`NFlow.lean`):
-**139 запечатанных теорем в пяти самодостаточных файлах**, каждый доказывает свой результат
+(`NCore.lean`), движок корней единства (`NRoots.lean`) и вращательный поток (`NFlow.lean`);
+**файл 6 — `Ring.lean` — капстоун устойчивости Хавелока**: связь фурье-мод
+`B(m) = (N−m)(2−m)/2`, дисперсия блока Флоке `σ² + ω² = (c·B(m))²` и классический порог —
+**кольцо линейно устойчиво ⟺ `N ≤ 7`**.
+**176 запечатанных теорем в шести самодостаточных файлах**, каждый доказывает свой результат
 *с вынужденным значением*. Доказательство файла 1/5 идёт через парную тождественность корней единства
 `ker(1−u_m) + ker(1−u_{N−m}) = 1` и точную конечную сумму **`Σ_{m≠0} 1/(1−u_m) = (N−1)/2`** —
 без квадратур, без `sorry`, без `axiom`; случай `N = 3` воспроизводит частоту
 равностороннего треугольника корневого модуля Trivortex в форме длины стороны.
-**27 утверждений запечатаны sha256, 27 директив `#print axioms`, 33 декларации со 100%
-покрытием докстрингами.**
+**176 утверждений запечатаны sha256 по шести файлам, каждая директива `#print axioms`
+отпечатывает ровно классическую тройку, 100% покрытие докстрингами в каждом файле.**
 
 **Машинная проверка:** пятигейт-конвейер зелёный **от и до в песочнице, включая полную
-компиляцию всех пяти файлов против Mathlib v4.6.0** (2026-11-28). Независимая числовая
-лаборатория проверяет **все 139 теорем пяти файлов по точным формулам — худшая невязка
+компиляцию всех шести файлов против Mathlib v4.6.0** (2026-11-28). Независимая числовая
+лаборатория проверяет **все 176 теорем шести файлов по точным формулам — худшая невязка
 4.0e-12, допуск 1e-9**. Лог:
-[`docs/evidence/ci_gate_2026-11-28_five_files.log`](docs/evidence/ci_gate_2026-11-28_five_files.log).
+[`docs/evidence/ci_gate_2026-11-28_six_files.log`](docs/evidence/ci_gate_2026-11-28_six_files.log).
 Отчёты: [завершение программы](docs/PROGRAM_COMPLETION.md) ·
+[завершение Ring](docs/RING_COMPLETION.md) ·
 [завершение файла 1/5](docs/NGON_COMPLETION.md) · [верификация](docs/VERIFICATION_NGON.md).
 
 </div>
@@ -47,9 +51,9 @@
 [![axiom](https://img.shields.io/badge/axiom-0-critical?style=for-the-badge&logo=lean)](NGon.lean)
 
 <!-- ROW 2 — PROJECT VITALS -->
-[![Status](https://img.shields.io/badge/status-5%2F5%20landed-2EA043?style=for-the-badge&label=Release)](#11-дорожная-карта--пятифайловая-программа)
-[![Artifact](https://img.shields.io/badge/artifact-5%20файлов%20%C2%B7%20139%20теорем-1284BA?style=for-the-badge)](NGon.lean)
-[![Declarations](https://img.shields.io/badge/declarations-184%20%28139%20thm%20%2B%2045%20def%29-9558B2?style=for-the-badge)](#приложение-a--реестр-деклараций)
+[![Status](https://img.shields.io/badge/status-6%2F6%20landed-2EA043?style=for-the-badge&label=Release)](#11-дорожная-карта--пятифайловая-программа)
+[![Artifact](https://img.shields.io/badge/artifact-6%20файлов%20%C2%B7%20176%20теорем-1284BA?style=for-the-badge)](NGon.lean)
+[![Declarations](https://img.shields.io/badge/declarations-227%20%28176%20thm%20%2B%2051%20def%29-9558B2?style=for-the-badge)](#приложение-a--реестр-деклараций)
 [![Docstrings](https://img.shields.io/badge/docstrings-100%25-2EA043?style=for-the-badge)](seal/docstring_baseline.json)
 [![Gates](https://img.shields.io/badge/gates-1--5%20PASS%20%C2%B7%20полная%20компиляция-2EA043?style=for-the-badge)](#9-сборка-запуск-ci)
 [![REUSE](https://img.shields.io/badge/license-IPL--RP--1.0-red?style=for-the-badge)](https://github.com/wild8highlander/Trivortex/blob/main/LICENSE.md)
@@ -92,7 +96,7 @@
 
 ## 1. TL;DR — что живёт в этой папке
 
-`trivortex_n/trivortex_n_lean4/` программы **TRIVORTEX-N** держит файл **1/5** Lean 4
+`verification/NGoen_lean4/` программы **TRIVORTEX-N** держит файл **1/5** Lean 4
 формализации: один самодостаточный артефакт `NGon.lean` — импортируется только Mathlib,
 ничего из корневого модуля. Сертифицированные слои:
 
@@ -106,12 +110,13 @@
 | **§3 мост N = 3** | `nGon_side3_sq` (`a² = 3R²`) и `nGon_omega_three` (`ω_3 = 3Γ/(2πa²)`) — треугольник родительского модуля | **доказано, запечатано** |
 
 **Статус машинной проверки — прочтите это первым (2026-11-28).** Пятигейт-конвейер зелёный
-**от и до, включая полную компиляцию всех пяти файлов против пиннованного Mathlib v4.6.0
-в песочнице**: 139 директив `#print axioms`, каждая отпечатывает точно
+**от и до, включая полную компиляцию всех шести файлов против пиннованного Mathlib v4.6.0
+в песочнице**: 176 директив `#print axioms`, каждая отпечатывает точно
 `{propext, Classical.choice, Quot.sound}`; 0 `sorry`, 0 `axiom`, 0 `native_decide`,
-0 `unsafe`-маркеров. Числовая лаборатория независимо проверяет **все 139 теорем по точным
+0 `unsafe`-маркеров. Числовая лаборатория независимо проверяет **все 176 теорем по точным
 формулам** — худшая невязка **4.0e-12**, допуск 1e-9
 ([отчёт программы](docs/PROGRAM_COMPLETION.md),
+[отчёт Ring](docs/RING_COMPLETION.md),
 [отчёт файла 1/5](docs/VERIFICATION_NGON.md)).
 
 ---
@@ -259,7 +264,7 @@ flowchart LR
   end
   G1 --> G2 --> G3 --> G4 --> G5
   G3 --> SEAL["seal/manifest.json\n27 утверждений запечатаны"]
-  G5 --> LAB["verification/trivortex_n/data/\nverified_params.json · ngon_numeric_check.json"]
+  G5 --> LAB["data/ (в пакете)\nverified_params_*.json · *_numeric_check.json — 6 пар"]
   G5 --> LOG["docs/evidence/\nci_gate_2026-11-28.log"]
 ```
 
@@ -357,6 +362,7 @@ CI): объявления `axiom`, `sorry`, `native_decide`, `unsafe`, `@[implem
 | [`NCore.lean`](NCore.lean) | 765 | файл 3/5: кольцо с сердцевиной — вынужденная частота с центральным вихрем, нулевая сила в центре, условие статики, мост равных циркуляций; 45 деклараций |
 | [`NRoots.lean`](NRoots.lean) | 481 | файл 4/5: движок корней единства — геометрическая дихотомия, частичные дроби, межкольцевые ядра; 27 деклараций |
 | [`NFlow.lean`](NFlow.lean) | 662 | файл 5/5: вращательный поток — ковариантность, поток Кирхгофа, абсолютный и относительный периоды; 33 декларации |
+| [`Ring.lean`](Ring.lean) | 1103 | **файл 6 — капстоун устойчивости**: связь мод `B(m) = (N−m)(2−m)/2`, дисперсия Флоке `σ² + ω² = (c·B(m))²`, **порог Хавелока `N ≤ 7`**; 6 def, 37 теорем |
 | [`lakefile.lean`](lakefile.lean) | 26 | пакет Lake `trivortexn`, `autoImplicit := false` (строгая гигиена родительского пакета), `lean_lib «NGon»` — default-таргет, Mathlib пиннован точным тегом |
 | [`lean-toolchain`](lean-toolchain) | 1 | `leanprover/lean4:v4.6.0` |
 | [`lake-manifest.json`](lake-manifest.json) | — | точные ревизии mathlib v4.6.0 и всех транзитивных зависимостей |
@@ -365,6 +371,7 @@ CI): объявления `axiom`, `sorry`, `native_decide`, `unsafe`, `@[implem
 | [`docs/DECLARATIONS.md`](docs/DECLARATIONS.md) | — | реестр деклараций: 33 строки, секции, покрытие докстрингами, хеши печати |
 | [`docs/NGON_COMPLETION.md`](docs/NGON_COMPLETION.md) | — | отчёт о завершении файла 1/5: 9 нормализаций релиза, таблица гейтов |
 | [`docs/PROGRAM_COMPLETION.md`](docs/PROGRAM_COMPLETION.md) | — | **отчёт о завершении всей пятифайловой программы**: пять гейтов, лаборатории, дисциплина |
+| [`docs/RING_COMPLETION.md`](docs/RING_COMPLETION.md) | — | отчёт о завершении файла 6: капстоун устойчивости, порог Хавелока, лаборатория Ring |
 | [`docs/VERIFICATION_NGON.md`](docs/VERIFICATION_NGON.md) | — | отчёт о числовой верификации: таблица невязок, сертифицированные константы, кросс-проверки |
 | [`docs/evidence/ci_gate_2026-11-28.log`](docs/evidence/ci_gate_2026-11-28.log) | — | коммитимый лог CI (гейты 1/3/4/5 + статический гейт 2, прогон в песочнице) |
 | [`seal/manifest.json`](seal/manifest.json) | — | **печать**: sha256 всех 27 нормализованных утверждений |
@@ -377,7 +384,7 @@ CI): объявления `axiom`, `sorry`, `native_decide`, `unsafe`, `@[implem
 | [`tools/export_verified_params.py`](tools/export_verified_params.py) | — | гейт 5: выгрузка сертифицированных констант, привязанных к хешам печати |
 | [`tools/ci_gate.sh`](tools/ci_gate.sh) | — | прогоняет все пять гейтов по порядку |
 | [`assets/charts/`](assets/charts) · [`assets/gif/`](assets/gif) · SVG | — | 6 графиков, 3 анимации, banner + logo (фирменный сине-золотой) |
-| `../../verification/trivortex_n/data/*.json` | — | принятые лабораторией параметры: `verified_params.json` + `ngon_numeric_check.json` |
+| [`data/`](data) | — | принятые лабораторией параметры: `verified_params*.json` + `*_numeric_check.json` (пара на файл, шесть пар) |
 
 ---
 
@@ -388,7 +395,7 @@ CI): объявления `axiom`, `sorry`, `native_decide`, `unsafe`, `@[implem
 curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y
 
 # пятигейт-контракт (при первом прогоне скачает кэш Mathlib v4.6.0)
-cd trivortex_n/trivortex_n_lean4
+cd verification/NGoen_lean4
 bash tools/ci_gate.sh
 
 # или пошагово
@@ -401,11 +408,11 @@ python3 tools/export_verified_params.py --check   # 5/5 bridge
 
 | гейт | охват | статус 2026-11-28 |
 |---|:-:|---|
-| 1/5 imports | пятифайловый контракт | **PASS** |
-| 2/5 axioms | **полная компиляция всех пяти файлов** (песочница) + цензус `#print axioms` | **PASS** (27+22+36+21+33 = 139 отпечатков) |
-| 3/5 seal | все пять манифестов | **PASS** (27/22/36/21/33) |
-| 4/5 conventions | все пять файлов | **PASS** (100% докстрингов) |
-| 5/5 bridge | пять числовых лабораторий | **PASS** (139 теорем, худшая невязка 4.0e-12) |
+| 1/5 imports | шестифайловый контракт | **PASS** |
+| 2/5 axioms | **полная компиляция всех шести файлов** (песочница) + цензус `#print axioms` | **PASS** (27+22+36+21+33+37 = 176 отпечатков) |
+| 3/5 seal | все шесть манифестов | **PASS** (27/22/36/21/33/37) |
+| 4/5 conventions | все шесть файлов | **PASS** (100% докстрингов) |
+| 5/5 bridge | шесть числовых лабораторий | **PASS** (176 теорем, худшая невязка 4.0e-12) |
 
 Первая настоящая компиляция требует olean-кэш Mathlib v4.6.0
 (`lake exe cache get`, ≈2 ГБ) — всё прочее это сборка одного файла.
@@ -425,11 +432,11 @@ python3 tools/export_verified_params.py --check   # 5/5 bridge
 
 ---
 
-## 11. Дорожная карта — пятифайловая программа
+## 11. Дорожная карта — пятифайловая программа + капстоун устойчивости
 
 ```mermaid
 gantt
-  title TRIVORTEX-N — пятифайловая программа
+  title TRIVORTEX-N — пятифайловая программа + файл 6
   dateFormat YYYY-MM-DD
   section files
   1/5 NGon.lean — правильный N-угольник, вынужденная частота :done, f1, 2026-11-28, 1d
@@ -437,6 +444,7 @@ gantt
   3/5 NCore.lean — кольцо с сердцевиной                      :done, f3, 2026-11-28, 1d
   4/5 NRoots.lean — движок корней единства                   :done, f4, 2026-11-28, 1d
   5/5 NFlow.lean — вращательный поток                        :done, f5, 2026-11-28, 1d
+  6   Ring.lean — капстоун устойчивости Хавелока             :done, f6, 2026-11-28, 1d
 ```
 
 | файл | объект | статус |
@@ -446,11 +454,12 @@ gantt
 | **3/5 `NCore.lean`** | кольцо с сердцевиной: `ω = Γ(N−1)/(4πR²) + Γ₀/(2πR²)` вынуждена; центр не чувствует кольца; статика при `Γ₀ = −Γ(N−1)/2` | **приземлён** |
 | **4/5 `NRoots.lean`** | движок: геометрическая дихотомия `Σ u_r^m = N·[N∣r]`, частичные дроби, межкольцевые ядра | **приземлён** |
 | **5/5 `NFlow.lean`** | вращательный поток: многоугольник удовлетворяет Кирхгофу в каждый момент; периоды `T = 2π/ω`, `T_rel = 2π/(Nω)` | **приземлён** |
+| **6 `Ring.lean`** | линейная устойчивость (Хавелок 1931): `B(m) = (N−m)(2−m)/2`, `σ² + ω² = (c·B(m))²`, **устойчиво ⟺ N ≤ 7** | **приземлён** |
 
 Дисциплина выдержана на всех пяти файлах: печать каждого файла создавалась *до*
 финализации доказательств — пересмотр утверждения видимый diff, а не тихая правка.
 Печати по файлам: `seal/manifest.json`, `seal/manifest_nside.json`,
-`seal/manifest_ncore.json`, `seal/manifest_nroots.json`, `seal/manifest_nflow.json`.
+`seal/manifest_ncore.json`, `seal/manifest_nroots.json`, `seal/manifest_nflow.json`, `seal/manifest_ring.json`.
 
 ---
 
@@ -484,7 +493,7 @@ gantt
 | **итого** | **27** | — | **8.0e-14** |
 
 Сертифицированные константы (Γ = 1, R = 1) лежат в
-[`verification/trivortex_n/data/verified_params.json`](../../verification/trivortex_n/data/verified_params.json):
+[`data/verified_params.json`](data/verified_params.json):
 `ω₂ = 0.079577472`, `ω₃ = 1/(2π) = 0.159154943`, `ω₅ = 1/π = 0.318309886`,
 `ω₇ = 3/(2π) = 0.477464829`, `ω₈ = 7/(4π) = 0.557042301` (хавелоковский край родительского
 проекта), `Σ_{N=8} = 3.5`, `a² = 3R² = 3`, `ω₃(a=1) = 3/(2π) = 0.477464829`.
@@ -550,7 +559,7 @@ CI — один лог на веху, названный датой.
 | симптом | причина | лечение |
 |---|---|---|
 | `lake: unknown command` / чужой тулчейн | elan не в PATH или другой default | `elan default leanprover/lean4:v4.6.0` внутри каталога пакета |
-| `error: no toolchain associated` | запуск `lake` вне пакета | сначала `cd trivortex_n/trivortex_n_lean4` |
+| `error: no toolchain associated` | запуск `lake` вне пакета | сначала `cd verification/NGoen_lean4` |
 | seal падает после правки утверждения | намеренно — печать заморозила утверждение | если правка осознанная: `python3 tools/seal_check.py --update` (видно в ревью) |
 | ракет докстрингов падает | покрытие упало ниже 33/33 | вернуть докстринг или явно поднять базу (`--update-baseline`) |
 | bridge падает с «расходится с печатью» | запечатанное утверждение изменилось | перезапустить `export_verified_params.py` без `--check` после осознанного принятия нового утверждения |
