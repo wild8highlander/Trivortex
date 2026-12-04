@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0A1730"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#D4AF37"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#FFFFFF"/>
+  <text x="30" y="40" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="bold" fill="#0A1730">TRX-13 &#8212; Scheme: the breathing convective cell and the anti-hail decision chain</text>
+  <text x="30" y="63" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3A4A66">Three Kirchhoff vortices carry the cell; the phase-lagged buoyancy breathing drives chaotic tracer advection; radar, seeding and acoustic modules close the forecast chain</text>
+
+  <rect x="40" y="90" width="420" height="330" rx="10" fill="#FBF6E8" stroke="#0A1730" stroke-width="2"/>
+  <text x="250" y="112" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0A1730" text-anchor="middle">Layer 1 &#8212; the breathing vortex cell (x, y) plane</text>
+  <circle cx="215" cy="255" r="86" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="5 4" opacity="0.9"/>
+  <line x1="215" y1="180" x2="151" y2="300" stroke="#0A1730" stroke-width="1.6"/>
+  <line x1="151" y1="300" x2="285" y2="300" stroke="#0A1730" stroke-width="1.6"/>
+  <line x1="285" y1="300" x2="215" y2="180" stroke="#0A1730" stroke-width="1.6"/>
+  <circle cx="215" cy="180" r="11" fill="#D4AF37" stroke="#0A1730" stroke-width="1.6"/>
+  <text x="228" y="172" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0A1730">&#915;1 = +1 (updraft)</text>
+  <circle cx="151" cy="300" r="11" fill="#D4AF37" stroke="#0A1730" stroke-width="1.6"/>
+  <text x="92" y="322" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0A1730">&#915;2 = +1 (updraft)</text>
+  <circle cx="285" cy="300" r="11" fill="#C44E52" stroke="#0A1730" stroke-width="1.6"/>
+  <text x="258" y="322" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0A1730">&#915;3 = &#8722;0.6 (downdraft)</text>
+  <text x="205" y="255" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0A1730" text-anchor="end">&#969; = &#915;tot/(2&#960;a&#178;) = 0.222817</text>
+  <path d="M 330 200 A 122 122 0 0 1 300 320" fill="none" stroke="#0A1730" stroke-width="1.6" marker-end="url(#arrN)"/>
+  <text x="352" y="258" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3A4A66">rigid Lagrange</text>
+  <text x="352" y="272" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3A4A66">rotation (anchor)</text>
+  <path d="M 80 130 Q 130 110 180 130 T 280 130" fill="none" stroke="#D4AF37" stroke-width="1.8" marker-end="url(#arrG)"/>
+  <text x="180" y="98" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#0A1730" text-anchor="middle">breathing: &#915;(t) = &#915;(1 + &#949;b cos(2&#960;t/Tb)), downdraft lagged by Tb/4</text>
+  <rect x="62" y="352" width="378" height="52" rx="8" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1.5"/>
+  <text x="251" y="372" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0A1730" text-anchor="middle">hail embryos = passive tracers in the unsteady field</text>
+  <text x="251" y="391" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3A4A66" text-anchor="middle">soft core rc = a/3 &#183; co-moving frame &#183; exact invariants I, H, P, Q</text>
+
+  <rect x="500" y="90" width="420" height="155" rx="10" fill="#FFFFFF" stroke="#0A1730" stroke-width="2"/>
+  <text x="710" y="112" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0A1730" text-anchor="middle">Register 1 &#8212; decorrelation of radar-scale errors</text>
+  <text x="518" y="136" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">300 m pairs (radar &#963;0): &#963;(60 min) = 0.617a &#8594; 1.090a</text>
+  <text x="518" y="156" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">gain 1.77 at the decision mark; &#963;(90 min) = 1.10a &#8805; L = a</text>
+  <text x="518" y="176" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">control saturates: 0.61a &lt; L (integrable cell stays readable)</text>
+  <text x="518" y="196" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">T_half = 10.3 min &#8594; radar refresh cadence of the network</text>
+  <text x="518" y="216" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">cell propagation 2.1 m/s from the lagged downdraft pumping</text>
+  <text x="518" y="234" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3A4A66">checks: gain &#8805; 1.5, &#963;90 &#8805; 1.0a, &#963;90(control) &#8804; 0.8a, band 8&#8211;20 min</text>
+
+  <rect x="500" y="262" width="420" height="115" rx="10" fill="#FFFFFF" stroke="#0A1730" stroke-width="2"/>
+  <text x="710" y="284" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0A1730" text-anchor="middle">Register 2 &#8212; chaos by tangent FTLE</text>
+  <text x="518" y="308" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">&#955;b = 0.02114 1/t.u. vs control floor 0.00892</text>
+  <text x="518" y="328" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">gap +0.0122 1/t.u. over the 20-rotation window</text>
+  <text x="518" y="348" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">chaos-limited horizon ln(L/&#963;0)/&#955;b = 86 min &gt; 60-min window</text>
+  <text x="518" y="366" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3A4A66">the decision problem is decorrelation-limited, not chaos-limited</text>
+
+  <rect x="40" y="440" width="420" height="82" rx="10" fill="#FBF6E8" stroke="#0A1730" stroke-width="2"/>
+  <text x="250" y="462" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0A1730" text-anchor="middle">Register 3 &#8212; the installation response</text>
+  <text x="58" y="484" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">rockets (AgI): D &#8594; D&#183;&#954;s^(&#8722;1/3);  35.8 mm &#8594; 8.95 mm at &#954;s = 64</text>
+  <text x="58" y="503" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">acoustic: fragmentation above d_f = 5 mm, &#951;(I) = 1 &#8722; e^(&#8722;I/I0)</text>
+  <text x="58" y="518" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">impact KE ~ D^4 &#8594; exact &#954;s^(&#8722;4/3) = 1/256 of the unseeded energy</text>
+
+  <rect x="500" y="394" width="420" height="128" rx="10" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/>
+  <text x="710" y="416" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0A1730" text-anchor="middle">Bayesian radar layer (decision chain)</text>
+  <text x="518" y="440" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">prior f0 = 0.3125 (severe-hail ensemble fraction)</text>
+  <text x="518" y="460" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">12 VIL scans, 5-min cadence: odds &#215; LR per scan</text>
+  <text x="518" y="480" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">posterior 0.999999998 (hail truth) / 4.3e-07 (clean truth)</text>
+  <text x="518" y="500" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#0A1730">entropy drop 0.621 nat &#8212; the launch decision is certified</text>
+  <text x="518" y="515" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3A4A66">all 22 registered checks PASS &#183; protocol trx13_results.json</text>
+</svg>
