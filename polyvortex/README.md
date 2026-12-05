@@ -25,11 +25,11 @@ dynamics (Layer K) and the topological closed form with its gauge law
 <!-- ROW 1 — STATUS -->
 [![TRIVORTEX CI](https://img.shields.io/github/actions/workflow/status/wild8highlander/Trivortex/ci.yml?branch=main&style=for-the-badge&logo=github&label=CI)](https://github.com/wild8highlander/Trivortex/actions/workflows/ci.yml)
 [![Lint](https://img.shields.io/github/actions/workflow/status/wild8highlander/Trivortex/lint.yml?branch=main&style=for-the-badge&logo=github&label=Lint)](https://github.com/wild8highlander/Trivortex/actions/workflows/lint.yml)
-[![pytest](https://img.shields.io/badge/pytest-26%20passed-2EA043?style=for-the-badge&logo=pytest&label=Guard)](tests/)
-[![Ladder](https://img.shields.io/badge/ladder-W1%E2%80%93W7%20%E2%9C%93%207%2F7-2EA043?style=for-the-badge&label=W-ladder)](results/protocols/)
+[![pytest](https://img.shields.io/badge/pytest-37%20passed-2EA043?style=for-the-badge&logo=pytest&label=Guard)](tests/)
+[![Ladder](https://img.shields.io/badge/ladder-W1%E2%80%93W9%20%E2%9C%93%209%2F9-2EA043?style=for-the-badge&label=W-ladder)](results/protocols/)
 
 <!-- ROW 2 — IDENTITY -->
-[![Version](https://img.shields.io/badge/version-1.1.0-1284BA?style=for-the-badge&label=Polyvortex)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.0-1284BA?style=for-the-badge&label=Polyvortex)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=for-the-badge&logo=github)](../LICENSE.md)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](../pyproject.toml)
 [![numpy](https://img.shields.io/badge/numpy-%E2%89%A51.24-013243?style=for-the-badge&logo=numpy)](../pyproject.toml)
@@ -39,7 +39,7 @@ dynamics (Layer K) and the topological closed form with its gauge law
 [![Monograph](https://img.shields.io/badge/monograph-6%20renditions%20RU%2BEN-9558B2?style=for-the-badge&label=Big%20book)](docs/monograph/)
 [![Theorems](https://img.shields.io/badge/theorem%20edition-5%20%C3%97%202%20languages%20%C3%97%202%20formats-8A2BE2?style=for-the-badge&label=Theorems)](docs/monographs/)
 [![Figures](https://img.shields.io/badge/figures-4%20%C3%97%20300%20dpi%20%2B%20scheme-1284BA?style=for-the-badge&label=Figures)](figures/)
-[![Protocols](https://img.shields.io/badge/protocols-7%20committed%20JSON-2EA043?style=for-the-badge&label=Protocols)](results/protocols/)
+[![Protocols](https://img.shields.io/badge/protocols-9%20committed%20JSON-2EA043?style=for-the-badge&label=Protocols)](results/protocols/)
 
 </div>
 
@@ -48,15 +48,15 @@ dynamics (Layer K) and the topological closed form with its gauge law
 ## Table of contents
 
 1. [What this is](#1-what-this-is)
-2. [The mathematics — the three statements and the two lemmas](#2-the-mathematics--the-three-statements-and-the-two-lemmas)
-3. [The W-ladder — seven registered stages](#3-the-w-ladder--seven-registered-stages)
+2. [The mathematics — the five statements and the two lemmas](#2-the-mathematics--the-five-statements-and-the-two-lemmas)
+3. [The W-ladder — nine registered stages](#3-the-w-ladder--nine-registered-stages)
 4. [The stability scan and the admissibility boundary](#4-the-stability-scan-and-the-admissibility-boundary)
 5. [The figure gallery](#5-the-figure-gallery)
 6. [The publication stack](#6-the-publication-stack)
 7. [Quickstart](#7-quickstart)
 8. [Repository layout](#8-repository-layout)
 9. [The module guide](#9-the-module-guide)
-10. [The test guard — 26 tests](#10-the-test-guard--26-tests)
+10. [The test guard — 37 tests](#10-the-test-guard--37-tests)
 11. [Relation to the parent framework](#11-relation-to-the-parent-framework)
 12. [The reproduction protocol](#12-the-reproduction-protocol)
 13. [Honesty notes](#13-honesty-notes)
@@ -97,7 +97,7 @@ applies to its language ports.
 
 ---
 
-## 2. The mathematics — the three statements and the two lemmas
+## 2. The mathematics — the five statements and the two lemmas
 
 ### 2.1 Theorem A — the rigid rotation of the N-gon (the classical register)
 
@@ -171,9 +171,76 @@ margin, visible in [`fig03`](figures/fig03_stability_scan.png). This is
 the prototype of the parent roadmap item **T3** (spectral stability of
 the choreography).
 
+### 2.6 The master formula v2: Hypothesis H2 and the B2 threshold family
+
+The second generation of the master formula lifts the H1 radial
+modulation to a full multi-harmonic profile $\rho = (\rho_1, \dots,
+\rho_M)$ while keeping the uniform phase choreography:
+
+$$
+r_k(t) = \sqrt{C_{Ch}}\,\Bigl(1 + \sum_{m=1}^{M} \rho_m\,\varepsilon
+\cos\bigl(m\omega t + \varphi_m + \tfrac{2\pi k m}{N}\bigr)\Bigr),
+\qquad
+\theta_k(t) = \omega t + \tfrac{2\pi k}{N},
+$$
+
+with the same gauge laws $\omega = (2\pi/T)e^{C_{Ch}/\pi}$ and
+$\varepsilon = 1/(e^{C_{Ch}/\pi} - 1)$. The profile $\rho = (1)$ is
+exactly H1, and the nesting is certified **bit-for-bit** (stage W8,
+state and velocity error $0.0$). The key generalization of Theorem B is
+the **B2 threshold family**: the profile excursion
+$E(\rho) = -\min_x \sum_m \rho_m \cos(mx)$ sets the exact degeneracy
+boundary of the canonical vortex
+
+$$
+\boxed{\ C_{Ch}^{*} = \pi \ln\bigl(1 + E(\rho)\bigr)\ }
+$$
+
+— for $\rho = (1)$ this is exactly $\pi\ln 2$. The registered $M \le 3$
+profiles carry exact algebraic excursions: $E(1) = 1$, $E(1,1) = 9/8$,
+$E(1,\tfrac12) = 3/4$, $E(1,1,1) = (17 + 7\sqrt{7})/27$ — all certified
+by the scan to $4.8\times10^{-12}$ (grid-resolution bound
+$5.0\times10^{-10}$). The sufficient all-phase admissibility envelope is
+$C_{Ch} > \pi\ln(1 + \sum_m \rho_m)$. The D2 bridge generalizes Lemma D:
+the cycle-averaged factor $(2\pi)^{-1}\int (1+f)^{-2} d\phi$ agrees
+between two independent quadrature methods to $3.1\times10^{-15}$, and
+for $\rho = (1)$ it equals the exact $(1-\varepsilon^2)^{-3/2}$. Lemma C
+transfers verbatim: the symmetric multi-harmonic pulsation keeps the
+pair cancellation ($1.3\times10^{-16}$), and the **obstruction spectrum**
+of the $k$-dependent form records the mode-by-mode distance from a
+Kirchhoff orbit.
+
+### 2.7 Theorem F — the circulation domain of the N-gon fixture
+
+For **arbitrary** circulations $\{\Gamma_k\}$ at the vertices of a
+regular $N$-gon of radius $R$ the induced velocities have exact closed
+forms:
+
+$$
+v_{t,k} = \frac{\Gamma_{tot} - \Gamma_k}{4\pi R},
+\qquad
+v_{r,k} = \frac{1}{4\pi R} \sum_{j \ne k} \Gamma_j
+\cot\frac{\pi (j-k)}{N},
+$$
+
+with four consequences: **(i)** equal $\Gamma$ — the cot antisymmetry
+kills the radial part ($1.1\times10^{-16}$) and the tangential law
+returns the Kirchhoff $\omega_N$; **(ii)** $N = 3$: the equilateral
+triangle is a relative equilibrium for **arbitrary** circulations,
+$v_k = \Omega(z_k - c)_\perp$ with $\Omega = \Gamma_{tot}/(6\pi R^2)$
+about the circulation center ($3.6\times10^{-16}$); **(iii)** $N \ge 4$
+with a circulation contrast: rigidity fails — the pairwise residual
+$(z_k - z_l)\cdot(v_k - v_l)$ is nonzero and exactly linear in the
+contrast (ratio $10.0$ at contrasts $0.005/0.05$, error
+$4.7\times10^{-13}$); **(iv)** $N = 2$: the pair is rigid for any
+$\Gamma$, rotating about the circulation center with
+$\Omega = \Gamma_{tot}/(8\pi R^2)$. Stage W9 pins the closed forms to
+the Kirchhoff RHS at $5.1\times10^{-14}$ over a seeded scan of
+$N = 2..8$.
+
 ---
 
-## 3. The W-ladder — seven registered stages
+## 3. The W-ladder — nine registered stages
 
 Every stage carries a registered tolerance committed **before** the
 recorded run, and every run writes a deterministic JSON protocol into
@@ -189,9 +256,12 @@ snapshot. The committed protocols of the default preset:
 | **W5** | the admissibility: $\varepsilon < 1 \iff C_{Ch} > \pi\ln 2$ | 0 violations / 200 pts | 0 violations | PASS |
 | **W6** | the kinematic obstruction (Lemma C + the H1 shape register) | $\le 10^{-12}$ | $1.3\times10^{-16}$ | PASS |
 | **W7** | the averaged-frequency bridge + the $T_{comp}$ table (D1) | $\le 10^{-12}$ rel. | $3.5\times10^{-15}$ | PASS |
+| **W8** | the master formula v2: H1 nesting, the B2 family, the D2 bridge, the obstruction spectrum | nesting `0.0`; excursions within the grid bound | $0.0$ / $4.8\times10^{-12}$ / $3.1\times10^{-15}$ | PASS |
+| **W9** | Theorem F: closed forms, the arbitrary-$\Gamma$ triangle, the $N\ge4$ non-rigidity | $\le 10^{-12}$ | $5.1\times10^{-14}$ / $3.6\times10^{-16}$ | PASS |
 
 Stages W1–W3 generalize the parent registers V1–V3; stages W4–W7 are the
-new research content. Every protocol is a deterministic JSON file bound to
+first research block; stages W8–W9 are the master-formula-v2 block. Every
+protocol is a deterministic JSON file bound to
 a run; the test suite re-derives the preset-independent numbers and pins
 the rest to the committed protocols.
 
@@ -288,25 +358,25 @@ Requirements: Python ≥ 3.10 with `numpy` (+ `mpmath`, `matplotlib`,
 ```bash
 cd polyvortex
 
-make ladder   # run W1..W7 (default preset), refresh the JSON protocols
-make quick    # 1.3 s smoke of the whole ladder
+make ladder   # run W1..W9 (default preset), refresh the JSON protocols
+make quick    # 2 s smoke of the whole ladder
 make full     # long integration (full preset)
 make figures  # regenerate figures/ (300 dpi PNG + the scheme SVG)
-make test     # the pytest guard (26 tests, ~2 s)
+make test     # the pytest guard (37 tests, ~2 s)
 make lint     # black --check + ruff + mypy (scoped to this mini-repo)
 ```
 
 The runner can also address a single stage:
 
 ```bash
-PYTHONPATH=python python3 python/polyvortex/runner.py --stage W4 --preset default
+PYTHONPATH=python python3 python/polyvortex/runner.py --stage W8 --preset default
 ```
 
 The presets trade integration effort for wall time:
 
 | preset | what it does | typical wall | used by |
 |--------|--------------|--------------|---------|
-| `quick` | coarse smoke of all seven stages | ≈ 1.3 s | CI, iteration |
+| `quick` | coarse smoke of all nine stages | ≈ 2 s | CI, iteration |
 | `default` | the committed protocol preset | ≈ 7 s | protocols, tests |
 | `full` | long integration, tight tolerances | ≈ 30 s | release validation |
 
@@ -348,11 +418,12 @@ polyvortex/
 ├── python/polyvortex/
 │   ├── model.py         ← Layer K: Kirchhoff RHS, RK4, invariants, Jacobian
 │   ├── ansatz.py        ← Layer G: the H1 closed form, threshold, diagnostic
+│   ├── master.py        ← Layer G v2: master form H2, B2 thresholds, D2, Theorem F
 │   ├── classical.py     ← the N-gon relative equilibria, chords, unwrap
-│   ├── ladder.py        ← the W1..W7 checks
+│   ├── ladder.py        ← the W1..W9 checks
 │   ├── runner.py        ← the JSON protocol CLI
 │   └── figures.py       ← the figure factory (300 dpi, protocol-bound)
-├── tests/               ← 26 tests incl. cross-validation vs the parent ladder
+├── tests/               ← 37 tests incl. cross-validation vs the parent ladder
 └── results/protocols/   ← the committed JSON protocols (default preset)
 ```
 
@@ -364,27 +435,28 @@ regeneration instructions — start with
 
 ## 9. The module guide
 
-Seven modules, ≈ 1.8 kLOC, zero dependencies beyond `numpy` (+ `mpmath`
+Eight modules, ≈ 2.4 kLOC, zero dependencies beyond `numpy` (+ `mpmath`
 in the analytic registers):
 
 | module | lines | role | key entry points |
 |--------|------:|------|------------------|
 | [`model.py`](python/polyvortex/model.py) | 176 | Layer K: the Kirchhoff dynamics | `rhs`, `rk4_step`, `invariants`, `jacobian` |
 | [`ansatz.py`](python/polyvortex/ansatz.py) | 151 | Layer G: the H1 closed form | `h1_radius`, `gauge_frequency`, `amplitude`, `admissibility_threshold` |
+| [`master.py`](python/polyvortex/master.py) | 470 | Layer G v2: the master form H2 + Theorem F | `master_state`, `master_threshold`, `excursion`, `polygon_induced_closed`, `compatibility_period_h2` |
 | [`classical.py`](python/polyvortex/classical.py) | 90 | the N-gon relative equilibria | `ring_rotation`, `polygon_positions`, `chord_pairs`, `unwrap` |
-| [`ladder.py`](python/polyvortex/ladder.py) | 540 | the W1–W7 registered checks | `run_stage`, `run_ladder` |
+| [`ladder.py`](python/polyvortex/ladder.py) | 830 | the W1–W9 registered checks | `run_stage`, `run_ladder` |
 | [`runner.py`](python/polyvortex/runner.py) | 125 | the JSON protocol CLI | `--stage`, `--preset` |
 | [`figures.py`](python/polyvortex/figures.py) | 533 | the figure factory | `main` |
-| [`__init__.py`](python/polyvortex/__init__.py) | 19 | the package surface | re-exports the public API |
+| [`__init__.py`](python/polyvortex/__init__.py) | 20 | the package surface | re-exports the public API |
 
-The dependency direction is strict: `classical → model/ansatz → ladder →
-runner/figures`. Nothing in the package imports the parent framework at
+The dependency direction is strict: `classical → model/ansatz → master →
+ladder → runner/figures`. Nothing in the package imports the parent framework at
 runtime — the parent appears only in tests, as the reference oracle (see
 [§11](#11-relation-to-the-parent-framework)).
 
 ---
 
-## 10. The test guard — 26 tests
+## 10. The test guard — 37 tests
 
 The pytest guard re-derives every preset-independent number of the ladder
 and cross-pins the anchor values against the parent framework's own
@@ -396,6 +468,7 @@ ladder:
 | `test_ansatz.py` | 9 | the H1 radius, the $\pi\ln 2$ threshold, the amplitude-at-threshold identity |
 | `test_model.py` | 6 | the Kirchhoff RHS, the invariants, the Jacobian spectrum at $N = 3$ |
 | `test_ladder.py` | 6 | the ladder rungs themselves + the parent-ladder cross-pins + protocol shape |
+| `test_master.py` | 11 | the H2→H1 bit-exact nesting, the B2 family vs the exact algebraic excursions, the D2 two-method bridge, the obstruction spectrum, the Theorem F closed forms, the arbitrary-$\Gamma$ triangle, the $N\ge4$ non-rigidity |
 
 Run them with `make test` or `python3 -m pytest tests/ -v`. The guard
 needs only `numpy` and `pytest` — the same dependency floor the CI uses,
@@ -413,7 +486,8 @@ so a green guard on your laptop is the same green guard CI sees.
 | roadmap **T1** (N-gon ring) | Theorem A + W2 | numerical shadow of the roots-of-unity identity |
 | roadmap **T3** (spectral stability) | W4 | the prototype of the spectrum computation |
 | roadmap **T5** (admissible region) | Theorem B + W5 | the exact boundary $\pi\ln 2$ |
-| roadmap §18 theorem queue | monograph §8 | the TB1→TW5 formalization queue |
+| roadmap **P4** (unequal circulations) | Theorem F + W9 | the closed forms, the arbitrary-$\Gamma$ triangle, the $N\ge4$ non-rigidity |
+| roadmap §18 theorem queue | monograph §10 | the TB1→TW5 formalization queue + TW6/TW7 |
 
 The mini-repository never imports the parent at runtime; the parent is
 imported only by tests, as the reference oracle — the same pinning
@@ -426,15 +500,15 @@ discipline the parent applies to its language ports.
 To reproduce every number in this README from scratch:
 
 1. **clone and enter** — `git clone https://github.com/wild8highlander/Trivortex.git && cd Trivortex/polyvortex`;
-2. **run the ladder** — `make ladder`; the seven JSON protocols in
+2. **run the ladder** — `make ladder`; the nine JSON protocols in
    `results/protocols/` are regenerated with identical numbers
    (deterministic integration, fixed grids);
 3. **regenerate the figures** — `make figures`; the factory reads the
    committed protocols and rebuilds the figure set;
-4. **run the guard** — `make test`; 26 tests re-derive the
+4. **run the guard** — `make test`; 37 tests re-derive the
    preset-independent registers and cross-pin the anchor against the
    parent ladder;
-5. **compare** — every number quoted in [§3](#3-the-w-ladder--seven-registered-stages)
+5. **compare** — every number quoted in [§3](#3-the-w-ladder--nine-registered-stages)
    and [§4](#4-the-stability-scan-and-the-admissibility-boundary) must
    match your run to the printed precision; a mismatch is a bug — open an
    issue with your protocol JSON attached.
@@ -492,12 +566,28 @@ that the bench's W1 anchor reproduces the same $\omega$, $\varepsilon$ and
 residual literals bit-for-bit. The two ladders share no code — only the
 committed numbers bind them, exactly like a language port.
 
+**Q: What is "the master formula v2" (Hypothesis H2)?**
+The second generation of the master formula: the radial modulation is
+widened from the single H1 harmonic to a full profile
+$\rho = (\rho_1, \dots, \rho_M)$ under the same gauge frequency and
+amplitude laws. H1 nests as the $\rho = (1)$ special case bit-for-bit;
+the admissibility threshold generalizes to the family
+$C_{Ch}^* = \pi\ln(1 + E(\rho))$ (Theorem B2), the Lemma D bridge
+generalizes to the multi-harmonic D2 factor, and the obstruction
+spectrum records the mode-by-mode distance from a Kirchhoff orbit. The
+honesty rule is preserved: H2 is a kinematics hypothesis, not a
+Kirchhoff solution.
+
 **Q: Can I add unequal circulations?**
-That is roadmap item **P4**: a deformed ring with $\{\Gamma_k\}$ unequal
-is a relative equilibrium only under specific conditions. The `model.py`
-layer already accepts a circulation vector; the ladder does not yet
-register a claim about it. Nothing in the current protocols covers
-unequal $\Gamma$ — see [§13](#13-honesty-notes) and the monograph §8.
+That is roadmap item **P4**, and Theorem F now fixes its foundation: at
+the regular N-gon the induced velocities have the exact closed forms
+$v_{t,k} = (\Gamma_{tot} - \Gamma_k)/(4\pi R)$ and
+$v_{r,k} \propto \sum_{j\ne k} \Gamma_j \cot(\pi(j-k)/N)$ — equal
+$\Gamma$ returns the Kirchhoff rigid rotation, $N = 3$ carries
+**arbitrary** circulations as a relative equilibrium about the
+circulation center, and $N \ge 4$ with a circulation contrast is not
+rigid. Deformed rings (unequal radii) remain open — see
+[§13](#13-honesty-notes) and the monograph §10.
 
 ---
 
@@ -509,9 +599,14 @@ unequal $\Gamma$ — see [§13](#13-honesty-notes) and the monograph §8.
    Mathlib; the chord pair-cancellation in Coq.
 3. **P3 — TB3** (Lemma D): the differentiated Poisson integral, or an
    interval-arithmetic certificate on $[-0.9, 0.9]$.
-4. **P4 — widening**: unequal circulations $\{\Gamma_k\}$ (when does a
-   regular ring remain a relative equilibrium?), rings of rings, and the
-   stability map over the $\Gamma$-ratio grid (feeds parent R4).
+4. **P4 — widening**: unequal circulations $\{\Gamma_k\}$ — the
+   foundation is fixed by Theorem F (stage W9): the closed forms, the
+   arbitrary-$\Gamma$ triangle, the $N\ge4$ non-rigidity; the next step
+   is deformed rings and the stability map over the $\Gamma$-ratio grid
+   (feeds parent R4).
+5. **P5 — formalize TW6** (Theorem B2) and **TW7** (Theorem F): the
+   $M \le 3$ excursions are algebraic facts for Mathlib/Coq; the Theorem
+   F closed forms are a direct roots-of-unity sum computation.
 
 ---
 
@@ -519,7 +614,7 @@ unequal $\Gamma$ — see [§13](#13-honesty-notes) and the monograph §8.
 
 <img src="../docs/assets/divider-gold.svg" width="35%" alt="divider"/>
 
-**POLYVORTEX** · The N-Vortex Extension Bench · **Version 1.1.0** ·
+**POLYVORTEX** · The N-Vortex Extension Bench · **Version 1.2.0** ·
 part of the [TRIVORTEX](../README.md) research program ·
 [DOI 10.5281/zenodo.21825394](https://doi.org/10.5281/zenodo.21825394) ·
 [ORCID 0009-0003-7299-0701](https://orcid.org/0009-0003-7299-0701) ·

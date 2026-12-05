@@ -4,6 +4,68 @@ All notable changes to the polyvortex mini-repository are documented here.
 The format follows Keep a Changelog; this file is excluded from the
 markdownlint contract of the parent repository.
 
+## [1.2.0] — 2026-12-05
+
+### Added
+
+- `python/polyvortex/master.py` — the master formula of the second
+  generation: the multi-harmonic master form H2 (uniform phase
+  choreography, the harmonic profile rho, the shared gauge laws), the
+  Theorem B2 threshold family C_Ch* = pi*ln(1 + E(rho)) with the exact
+  algebraic excursions E(1) = 1, E(1,1) = 9/8, E(1,1/2) = 3/4,
+  E(1,1,1) = (17 + 7*sqrt(7))/27, the sufficient all-phase envelope
+  pi*ln(1 + sum rho_m), the Lemma D2 averaged-frequency factor with two
+  independent quadrature methods and the H2 compatibility period, the
+  k-dependent obstruction spectrum, and the Theorem F closed forms of
+  the polygon circulation domain:
+  v_t,k = (Gamma_tot - Gamma_k)/(4*pi*R),
+  v_r,k = (1/(4*pi*R)) * sum_{j!=k} Gamma_j * cot(pi*(j-k)/N).
+- Ladder stages **W8** (master form v2: H1 nesting bit-for-bit, the B2
+  family vs the algebraic excursions, the D2 two-method bridge, the
+  symmetric-H2 obstruction, the obstruction spectrum register) and
+  **W9** (Theorem F: closed forms vs the Kirchhoff RHS at 5.1e-14, the
+  equal-Gamma reduction, the arbitrary-Gamma equilateral-triangle
+  relative equilibrium Omega = Gamma_tot/(6*pi*R^2) at 3.6e-16, the
+  N = 2 pair exception, the N >= 4 non-rigidity exactly linear in the
+  circulation contrast, ratio 10.0 at 4.7e-13) — the ladder is now
+  W1..W9, all nine stages PASS on the default preset (7.6 s).
+- `tests/test_master.py` — 11 new tests (the H2->H1 bit-exact nesting,
+  the B2 family against the exact algebraic excursions, the D2 bridge
+  and its Lemma-D nesting, the obstruction spectrum shape, the Theorem F
+  closed forms, the triangle/pair/non-rigidity registers): the guard is
+  now 37 tests.
+- `results/protocols/W8_master_form_default.json`,
+  `results/protocols/W9_circulation_domain_default.json` — the two new
+  committed protocols (suite version 1.2.0).
+
+### Changed
+
+- Version bumped to 1.2.0 across the package; all nine protocols
+  regenerated with the new suite version.
+- README/README_RU: the master-formula-v2 sections (2.6, 2.7), the
+  nine-stage ladder table, the module guide, the 37-test guard table,
+  the P4/P5 roadmap update.
+- Monograph (RU + EN): new sections 8 (master formula v2: H2, B2, D2)
+  and 9 (Theorem F, the circulation domain), the formalization queue
+  extended with TW6 and TW7, the protocol summary extended with W8/W9.
+- Makefile/python/tests/results READMEs: the W1..W9 and 37-test counts.
+
+### Findings
+
+- The H1 ansatz nests into the master form bit-for-bit (state and
+  velocity error 0.0) — the floating-point associativity of the
+  single-harmonic reduction is preserved deliberately.
+- The multi-harmonic threshold family is exact algebra for M <= 3: the
+  B2 boundary flips the sign of the minimum radial factor exactly at
+  C_Ch* = pi*ln(1 + E(rho)) for every registered profile.
+- The equilateral triangle carries ARBITRARY circulations as a relative
+  equilibrium rotating about the circulation center with
+  Omega = Gamma_tot/(6*pi*R^2) — certified against the raw Kirchhoff
+  RHS, not only the closed forms.
+- For N >= 4 the polygon fixture loses rigidity under any circulation
+  contrast, and the pairwise residual is exactly linear in the contrast
+  (the Kirchhoff RHS is linear in Gamma).
+
 ## [1.0.0] — 2026-10-08
 
 ### Added

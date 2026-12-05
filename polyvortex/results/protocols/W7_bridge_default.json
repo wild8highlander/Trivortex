@@ -1,9 +1,9 @@
 {
   "suite": "polyvortex-ladder",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "stage": "W7",
   "preset": "default",
-  "date_utc": "2026-10-08T09:09:56.490663+00:00",
+  "date_utc": "2026-12-05T08:25:35.281783+00:00",
   "check": {
     "check": "W7 averaged-frequency bridge: <omega_kin> = omega_N (1-eps^2)^(-3/2); compatibility periods T_comp(N, C_Ch) for the D1 design rule",
     "integral_identity_max_relative_error": 2.9113739407737147e-15,

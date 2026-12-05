@@ -1,4 +1,4 @@
-# POLYVORTEX — the pytest guard (26 tests)
+# POLYVORTEX — the pytest guard (37 tests)
 
 The test suite of the bench. It re-derives every preset-independent
 number of the W-ladder and cross-pins the Theorem-3.1 anchor against the
@@ -25,6 +25,7 @@ same suite on every push — see
 | [`test_ansatz.py`](test_ansatz.py) | 9 | the H1 radius and velocity fields, the $\pi\ln 2$ admissibility threshold, the amplitude-at-threshold identity, the min-radius polar register |
 | [`test_model.py`](test_model.py) | 6 | the Kirchhoff RHS against finite differences, the invariants `H, P, Q, I` (including the parent-ladder cross-pin), conservation at $N = 4$, the neutral mode of the co-rotating spectrum |
 | [`test_ladder.py`](test_ladder.py) | 6 | the ladder rungs themselves (quick in-process runs), the committed protocol shape and `passed` flags |
+| [`test_master.py`](test_master.py) | 11 | the master formula v2: the H2 → H1 bit-exact nesting, the multi-harmonic velocity vs finite differences, the B2 threshold family against the exact algebraic excursions, the D2 two-method bridge and its Lemma-D nesting, the symmetric-H2 obstruction, the obstruction spectrum shape, the Theorem F closed forms vs the Kirchhoff RHS, the equal-Γ reduction, the arbitrary-Γ triangle rigidity, the N = 2 exception and the N ≥ 4 non-rigidity linearity |
 
 Plus [`conftest.py`](conftest.py): the package-path bootstrap, the
 committed-protocol loader and the shared tolerance constants.
@@ -48,7 +49,7 @@ The same registration discipline as everywhere in the program:
   [`results/protocols/`](../results/protocols/) and fails loudly on any
   disagreement;
 - **self-contained by design** — no network, no figures, no document
-  toolchain; the same 26 tests locally and in CI.
+  toolchain; the same 37 tests locally and in CI.
 
 ## Adding a test
 

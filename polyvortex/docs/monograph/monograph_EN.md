@@ -1,8 +1,8 @@
 # POLYVORTEX — A Research Monograph
 
-## The N-vortex generalization of Theorem 3.1: the classical layer, the admissibility threshold, the kinematic obstruction and the averaged-frequency bridge
+## The N-vortex generalization of Theorem 3.1: the classical layer, the admissibility threshold, the kinematic obstruction, the averaged-frequency bridge, the master formula v2 and the circulation domain
 
-*Mini-repository `polyvortex/` of the TRIVORTEX framework — version 1.0.0.
+*Mini-repository `polyvortex/` of the TRIVORTEX framework — version 1.2.0.
 Every number quoted below is bound to a run: see `results/protocols/` and
 `make ladder`.*
 
@@ -12,8 +12,10 @@ Every number quoted below is bound to a run: see `results/protocols/` and
 
 This monograph extends the parent TRIVORTEX framework from the three-vortex
 Lagrange setting to an arbitrary number $N$ of equal point vortices. The study
-is organized as a seven-stage ladder **W1–W7** that mirrors the parent ladder
-V1–V4 and adds four research registers of its own. Three rigorous statements
+is organized as a nine-stage ladder **W1–W9** that mirrors the parent ladder
+V1–V4: stages W1–W3 generalize the parent registers, stages W4–W7 form the
+first research block, and stages W8–W9 (version 1.2.0) form the
+master-formula-v2 block. Five rigorous statements
 emerge, each with a proof or a decidable formalization path: **Theorem B**
 (the closed form of Theorem 3.1 is non-degenerate exactly when
 $C_{Ch} > \pi \ln 2$, where its modulation amplitude equals $\varepsilon = 1$
@@ -22,10 +24,26 @@ symmetrically pulsating polygon: the induced radial velocity vanishes by pair
 cancellation, so pulsation is dynamically impossible for any $N \ge 2$), and
 **Lemma D** (the cycle-averaged kinematic frequency of a pulsating regular
 polygon equals $\omega_N (1-\varepsilon^2)^{-3/2}$, an integral identity
-certified numerically to $3 \cdot 10^{-15}$). Together they yield the
+certified numerically to $3 \cdot 10^{-15}$), complemented in version 1.2.0
+by two new statements: **Theorem B2** (the master formula of the second
+generation H2 — the multi-harmonic generalization of the closed form —
+degenerates exactly at $C_{Ch}^{*} = \pi\ln(1 + E(\rho))$, where $E(\rho)$ is
+the excursion of the harmonic profile; for the registered $M \le 3$ profiles
+the excursions are exact algebra: $E(1) = 1$, $E(1,1) = 9/8$,
+$E(1,\tfrac12) = 3/4$, $E(1,1,1) = (17 + 7\sqrt{7})/27$) and **Theorem F**
+(for arbitrary circulations $\{\Gamma_k\}$ at the vertices of a regular
+$N$-gon the induced velocities carry the exact closed forms
+$v_{t,k} = (\Gamma_{tot} - \Gamma_k)/(4\pi R)$ and
+$v_{r,k} = (4\pi R)^{-1}\sum_{j\ne k} \Gamma_j \cot(\pi(j-k)/N)$; hence:
+equal circulations give the Kirchhoff rigid rotation, $N = 3$ is a relative
+equilibrium for arbitrary circulations with
+$\Omega = \Gamma_{tot}/(6\pi R^2)$ about the circulation center, $N \ge 4$
+with a circulation contrast loses rigidity linearly in the contrast, $N = 2$
+is a rigid pair for any circulations). Together they yield the
 compatibility table **D1** — the periods $T_{comp}(N, C_{Ch})$ at which the
 gauge frequency law of Theorem 3.1 meets the averaged Kirchhoff kinematics —
-and they surface one registered fact about the parent default: the pair
+its multi-harmonic generalization **D2** — and they surface one registered
+fact about the parent default: the pair
 $(C_{Ch}, T) = (1, 2\pi)$ lies below the admissibility threshold
 $\pi \ln 2 \approx 2.177586$. All stages pass; the classical Havelock
 stability threshold (stable for $N \le 7$, unstable for $N \ge 8$) is
@@ -59,7 +77,7 @@ Three design rules separate this mini-repository from the parent ladder:
    Kirchhoff dynamics (Layer K, numerical) and the topological closed form
    (Layer G, analytic). Conflating them is the single most common source of
    false claims around Theorem 3.1; this monograph keeps them separated
-   explicitly and measures precisely where they touch (Sections 6–7).
+   explicitly and measures precisely where they touch (Sections 6–9).
 3. **Every number is bound to a run.** Each ladder stage writes a
    deterministic JSON protocol into `results/protocols/`; the test suite
    re-derives the preset-independent registers and compares.
@@ -439,7 +457,184 @@ selects the period $T_{comp}$ exactly. D1 is *not* a claim that Layer K
 admits pulsating free orbits (Lemma C forbids that); the driven reading is
 the only consistent one, and it is flagged as such in the protocol metadata.
 
-## 8. From observations to theorems: the formalization queue
+## 8. The master formula of the second generation: Hypothesis H2, Theorem B2 and the D2 bridge
+
+The master formula is the central analytic object of the bench: the closed
+form of Theorem 3.1 generalized to $N$ vortices. Version 1.2.0 lifts it to
+a second generation: the radial modulation widens from the single H1
+harmonic to a full multi-harmonic profile $\rho = (\rho_1, \dots, \rho_M)$
+under the unchanged uniform phase choreography and the same gauge laws:
+
+$$
+r_k(t) = \sqrt{C_{Ch}}\,\Bigl(1 + \sum_{m=1}^{M} \rho_m\,\varepsilon
+\cos\bigl(m\omega t + \varphi_m + \tfrac{2\pi k m}{N}\bigr)\Bigr),
+\qquad
+\theta_k(t) = \omega t + \tfrac{2\pi k}{N},
+$$
+
+$$
+\omega = \frac{2\pi}{T}\,e^{C_{Ch}/\pi}, \qquad
+\varepsilon = \frac{1}{e^{C_{Ch}/\pi} - 1}.
+$$
+
+The profile $\rho = (1)$ at zero phases is exactly Hypothesis H1 of
+Section 4; the nesting is certified by stage W8 **bit-for-bit**: the state
+and velocity error between `master.py` and `ansatz.py` over a grid of
+probe times equals $0.0$ — the floating-point multiplication order is
+preserved deliberately, so the generation reduction is exact rather than
+"almost exact".
+
+### 8.1 Theorem B2 — the threshold family of admissibility
+
+**Theorem B2.** *Let $\rho$ be a non-negative harmonic profile. The
+excursion of the profile*
+
+$$
+E(\rho) = -\min_{x \in [0, 2\pi]} \sum_{m=1}^{M} \rho_m \cos(m x)
+$$
+
+*sets the exact degeneracy boundary of the canonical vortex $k = 0$ under
+the zero phase convention: the minimum radial factor equals
+$1 - \varepsilon E(\rho)$, and the form touches zero exactly at*
+
+$$
+\boxed{\ C_{Ch}^{*} = \pi \ln\bigl(1 + E(\rho)\bigr)\ }
+$$
+
+*For $\rho = (1)$ this is exactly the Theorem B threshold: $\pi\ln 2$. The
+sufficient admissibility envelope for every vortex and every phase
+convention is $C_{Ch} > \pi\ln(1 + \sum_m \rho_m)$.*
+
+For the registered $M \le 3$ profiles the excursions are exact algebra
+(stationary points of the cosine polynomial):
+
+| profile $\rho$ | $E(\rho)$ exact | threshold $C_{Ch}^{*}$ | sufficient bound |
+|----------------|-----------------|------------------------|------------------|
+| $(1)$ | $1$ | $\pi\ln 2 = 2.177586090303602$ | $2.177586090303602$ |
+| $(1, 1)$ | $9/8$ | $\pi\ln(9/4) = 2.368043956825$ | $\pi\ln 3 = 3.451392295223$ |
+| $(1, \tfrac12)$ | $3/4$ | $\pi\ln(7/4) = 1.758084848205$ | $2.878612231808$ |
+| $(1, 1, 1)$ | $(17 + 7\sqrt{7})/27$ | $2.637850162675$ | $4.355172180607$ |
+
+Stage W8 certifies the scan to $4.8\cdot10^{-12}$ (grid-resolution bound
+$5.0\cdot10^{-10}$ — the same "resolution bound" discipline as the W5
+min-radius register), and the sign of the sampled minimum radial factor
+flips exactly at the threshold for every profile of the family.
+
+### 8.2 The D2 bridge and the obstruction spectrum
+
+Lemma D generalizes to the multi-harmonic symmetric pulsation
+$r(t) = \sqrt{C_{Ch}}(1 + f(t))$, $f(t) = \varepsilon\sum_m \rho_m
+\cos(m\omega t + \varphi_m)$: the instantaneous kinematic rate stays
+Kirchhoff at the current radius (a geometric chord identity — it is blind
+to the harmonic content), so the cycle-averaged factor is
+
+$$
+\langle\omega_{kin}\rangle = \omega_N \cdot \frac{1}{2\pi}
+\int_0^{2\pi} \frac{d\varphi}{\bigl(1 + f(\varphi)\bigr)^2}
+$$
+
+— and for $\rho = (1)$ the integral equals Lemma D exactly:
+$(1-\varepsilon^2)^{-3/2}$. For $M \ge 2$ there is no closed form (the
+integral is of elliptic type), and the D2 register is certified by **two
+independent methods** — Gauss–Legendre and the periodic trapezoid
+(exponential convergence on periodic functions) — to $3.1\cdot10^{-15}$.
+The compatibility of the gauge law with the averaged kinematics yields the
+**D2** design rule: $T_{comp}^{H2}(N, C_{Ch}, \rho)$, reducing to the D1
+curve at $\rho = (1)$.
+
+Lemma C transfers to H2 verbatim: the mirror symmetry is a property of the
+geometry, not of the harmonic content, so the induced radial velocity of
+the symmetric multi-harmonic pulsation vanishes identically (W8:
+$1.3\cdot10^{-16}$). For the $k$-dependent form (phases $2\pi k m/N$),
+stage W8 registers the **obstruction spectrum** — the Fourier
+decomposition of the residual $v_r(t) - \dot r(t)$ over one modulation
+cycle: the registered spectrum head $[\sim 0,\ 1.0,\ 0.998,\ 0.001,
+\dots]$ shows that the incompatibility with a Kirchhoff orbit rides the
+prescribed modulations (modes 1 and 2 of the profile $\rho = (1, 0.5)$),
+while the DC channel is empty. The spectrum is a diagnostic register: it
+measures the mode-by-mode distance to the orbit and is ready to compare
+any future profiles.
+
+### 8.3 Stage W8
+
+| register | value | verdict |
+|----------|-------|---------|
+| H2→H1 nesting (state + velocity) | $0.0$ (bit-for-bit) | PASS |
+| excursions vs the algebraic values | $4.8\cdot10^{-12}$ (bound $5.0\cdot10^{-10}$) | PASS |
+| threshold nesting $\rho = (1)$: $|C_{Ch}^* - \pi\ln 2|$ | $0.0$ | PASS |
+| min-factor sign at the threshold (4 profiles) | flips at every point | PASS |
+| D2 bridge: two methods | $3.1\cdot10^{-15}$ | PASS |
+| D2→D nesting (Lemma D) | $3.3\cdot10^{-15}$ | PASS |
+| symmetric H2 pulsation: induced $\|v_r\|$ | $1.3\cdot10^{-16}$ | PASS |
+| obstruction spectrum (head) | $[\sim 0,\ 1.0,\ 0.998,\ 0.001]$ | recorded |
+
+(Protocol `W8_master_form_default.json`.)
+
+## 9. The circulation domain: Theorem F
+
+The classical layer has so far lived on equal circulations. Theorem F
+fixes the exact admissibility domain of that fixture and delivers closed
+forms for arbitrary circulations — the foundation of roadmap item **P4**.
+
+### 9.1 Theorem F — the closed forms of the induced velocities
+
+**Theorem F.** *Let $N$ vortices with arbitrary circulations
+$\{\Gamma_k\}$ sit at the vertices of a regular $N$-gon of radius $R$.
+Then the induced velocity of vortex $k$ decomposes in the local basis
+$(e_r, e_t)$ into the exact closed forms*
+
+$$
+v_{t,k} = \frac{\Gamma_{tot} - \Gamma_k}{4\pi R},
+\qquad
+v_{r,k} = \frac{1}{4\pi R} \sum_{j \ne k} \Gamma_j
+\cot\frac{\pi (j-k)}{N}.
+$$
+
+*Proof sketch. The chord from vertex $j$ to vertex $k$ makes the angle
+$\pi(j-k)/N$ with the tangential direction at vertex $k$, and its length
+is $2R\sin(\pi(j-k)/N)$. The tangential projection of the induced velocity
+$\Gamma_j/(2\pi) \cdot R(1 - \cos\theta)/r^2$ reduces to
+$\Gamma_j/(4\pi R)$ — independent of $j$; summing gives the first law. The
+radial projection reduces to $\Gamma_j \cot(\pi(j-k)/N)/(4\pi R)$ — the
+second law. $\square$*
+
+Four consequences, each certified by stage W9:
+
+1. **Equal circulations (reduction).** The cot antisymmetry
+   $\sum_{j=1}^{N-1} \cot(\pi j/N) = 0$ kills the radial part
+   ($1.1\cdot10^{-16}$), and the tangential law returns
+   $v_t = \Gamma(N-1)/(4\pi R)$ — Theorem A. The pair cancellation of
+   Lemma C is the same cot antisymmetry: the closed-form face of Lemma C.
+2. **$N = 3$: arbitrary circulations.** The equilateral triangle is a
+   relative equilibrium for **any** $\{\Gamma_k\}$:
+   $v_k = \Omega (z_k - c)_\perp$ with $\Omega = \Gamma_{tot}/(6\pi R^2)$
+   about the circulation center $c$. The identity is certified against
+   the raw Kirchhoff RHS to $3.6\cdot10^{-16}$ (not only against the
+   closed forms). At equal $\Gamma$ this is exactly Theorem A's
+   $\omega_3$.
+3. **$N \ge 4$: a contrast breaks the rigidity.** The pairwise rigidity
+   residual $(z_k - z_l)\cdot(v_k - v_l)$ is nonzero at non-constant
+   circulations and **exactly linear** in the contrast (the RHS is linear
+   in $\Gamma$): the residual ratio at contrasts $0.005/0.05$ equals
+   $10.0$ with error $4.7\cdot10^{-13}$.
+4. **$N = 2$: the exception.** The pair is rigid for any circulations,
+   rotating about the circulation center with
+   $\Omega = \Gamma_{tot}/(8\pi R^2)$ (at equal $\Gamma$ — the Kirchhoff
+   $\omega_2$).
+
+### 9.2 Stage W9
+
+| register | value | verdict |
+|----------|-------|---------|
+| closed forms vs the RHS ($N = 2..8$, seeded scan) | $5.1\cdot10^{-14}$ | PASS |
+| equal-circulation reduction | $1.1\cdot10^{-16}$ | PASS |
+| triangle with arbitrary circulations | $3.6\cdot10^{-16}$ | PASS |
+| the $N = 2$ pair with arbitrary circulations | $2.1\cdot10^{-16}$ | PASS |
+| $N \ge 4$ non-rigidity: contrast linearity | ratio $10.0$, error $4.7\cdot10^{-13}$ | PASS |
+
+(Protocol `W9_circulation_domain_default.json`.)
+
+## 10. From observations to theorems: the formalization queue
 
 The ladder was built so that each stage maps onto a formalizable statement.
 The mini-repository maintains its own queue, aligned with the parent
@@ -452,23 +647,30 @@ roadmap's theorem table (root README, Section 18.2):
 | **TB3** | Lemma D: $\langle\omega_{kin}\rangle = \omega_N (1-\varepsilon^2)^{-3/2}$ | proven (Section 7), certified by W7 | the differentiated Poisson integral — a standard Mathlib-style computation; or an interval-arithmetic certificate of the integral on $[-0.9, 0.9]$ | new, enables T5's region |
 | **TW4** | Theorem A: rigid rotation at $\omega_N = \Gamma(N-1)/(4\pi R^2)$ | classical; measured to $2.9 \cdot 10^{-12}$ for $N = 2..8$ | the same roots-of-unity identity as TB2, then the rigid-rotation lemma | is **T1** |
 | **TW5** | Havelock threshold: stable $N \le 7$, unstable $N \ge 8$ | reproduced spectrally (W4), margin $10^3$ | characteristic polynomial per mode family; Routh–Hurwitz-type criterion — decidable, hard | feeds **T3** |
+| **TW6** | Theorem B2: $C_{Ch}^{*} = \pi\ln(1 + E(\rho))$; the $M \le 3$ excursions are exact algebra | proven (Section 8.1), certified by W8 | stationary points of the cosine polynomial in Mathlib/Coq — algebraic facts about roots-of-unity sums | feeds **T5** |
+| **TW7** | Theorem F: closed forms of the induced velocities at the N-gon fixture for arbitrary circulations | proven (Section 9.1), certified by W9 | the direct chord-sum computation in Coq; roots of unity in Mathlib for the cot antisymmetry | feeds **P4** |
 
-The dependency order is TB1 → TB2 → TW4 → TB3 → TW5: the admissibility
+The dependency order is TB1 → TB2 → TW4 → TB3 → TW5, then TW6 and TW7:
+the admissibility
 theorem is the cheapest and should be formalized first; TW4 shares its
 algebraic core with TB2; TB3 is an integral statement with a clean numeric
-fallback (interval arithmetic); TW5 is the long-term target. Each statement
+fallback (interval arithmetic); TW5 is the long-term target; TW6 — the
+algebraic excursions and the logarithmic boundary — is the cheapest new
+item; TW7 is a direct chord computation. Each statement
 above is already phrased so that a Coq or Lean 4 port can be opened as a
 stub with the numeric protocol as the reference oracle — the same
 double-formalization discipline the parent roadmap prescribes for M5.
 
-## 9. Numerical protocol summary
+## 11. Numerical protocol summary
 
 All protocols live in `results/protocols/` (preset `default` unless noted),
 produced by `make ladder` (one command, deterministic file names). The
 registered tolerances: separation and periodicity $10^{-12}$; shape and
 invariant drift $10^{-10}$; measured-rate band $10^{-6}$ (parent's band);
 stability classifier $10^{-7}$; algebraic identities $10^{-12}$; the W5
-minimum-radius register $10^{-6}$ absolute (uniform-grid sampling bound).
+minimum-radius register $10^{-6}$ absolute (uniform-grid sampling bound);
+the W9 closed forms $10^{-12}$ relative; the machine-zero symmetric
+cancellation band $10^{-13}$.
 
 | stage | register | value | verdict |
 |-------|----------|-------|---------|
@@ -487,11 +689,22 @@ minimum-radius register $10^{-6}$ absolute (uniform-grid sampling bound).
 | W7 | integral identity (160 GL nodes) | $2.9 \cdot 10^{-15}$ | PASS |
 | W7 | bridge $(N, \varepsilon)$ grid | $3.5 \cdot 10^{-15}$ | PASS |
 | W7 | $T_{comp}$ self-consistency | $3.5 \cdot 10^{-16}$ | PASS |
+| W8 | H2→H1 nesting (state + velocity) | $0.0$ (bit-for-bit) | PASS |
+| W8 | excursions vs the algebraic values | $4.8 \cdot 10^{-12}$ (bound $5.0 \cdot 10^{-10}$) | PASS |
+| W8 | threshold nesting $\rho = (1)$ to $\pi\ln 2$ | $0.0$ | PASS |
+| W8 | D2 bridge: two methods / Lemma-D nesting | $3.1 \cdot 10^{-15}$ / $3.3 \cdot 10^{-15}$ | PASS |
+| W8 | symmetric H2 pulsation: induced $\|v_r\|$ | $1.3 \cdot 10^{-16}$ | PASS |
+| W8 | obstruction spectrum (modes 1, 2 dominate) | $[\sim 0,\ 1.0,\ 0.998,\ 0.001]$ | recorded |
+| W9 | closed forms vs the RHS ($N = 2..8$, seeded scan) | $5.1 \cdot 10^{-14}$ | PASS |
+| W9 | equal-circulation reduction | $1.1 \cdot 10^{-16}$ | PASS |
+| W9 | triangle with arbitrary circulations | $3.6 \cdot 10^{-16}$ | PASS |
+| W9 | the $N = 2$ pair with arbitrary circulations | $2.1 \cdot 10^{-16}$ | PASS |
+| W9 | $N \ge 4$ non-rigidity: contrast linearity | ratio $10.0$, error $4.7 \cdot 10^{-13}$ | PASS |
 
-Runtime: `quick` 1.3 s, `default` 7.3 s, `full` $\approx$ 60 s (whole
+Runtime: `quick` ≈ 2 s, `default` ≈ 7.6 s, `full` $\approx$ 60 s (whole
 ladder, one core of the reference laptop class).
 
-## 10. Honesty notes
+## 12. Honesty notes
 
 1. **Hypothesis H1 is not a Layer-K solution.** The central finding of this
    mini-repository is a *negative* result with a positive structure: the
@@ -512,11 +725,24 @@ ladder, one core of the reference laptop class).
 4. **The averaged-frequency lemma is an identity about a prescribed
    kinematics**, not a statement about attractors or effective dynamics of
    free Layer-K flows.
-5. **Every protocol is reproducible.** `make ladder` regenerates all seven
+5. **Every protocol is reproducible.** `make ladder` regenerates all nine
    JSON files byte-identically up to the UTC timestamp; the test suite
    re-derives the preset-independent registers from scratch.
+6. **The master formula v2 is a kinematics hypothesis.** H2 is not a
+   Kirchhoff solution — neither for $M = 1$ (Lemma C) nor for $M \ge 2$;
+   the W8 obstruction spectrum is a diagnostic register, not a
+   pass/fail criterion. Theorem B2 is a statement about the geometric
+   admissibility of the shape, not about the dynamics. No W8 register
+   reads H2 as a Layer-K orbit.
+7. **Theorem F is a statement about the fixture, not a classification.**
+   The closed forms describe the induced velocities at the regular
+   N-gon; deformed rings with unequal radii and the stability map over
+   the $\Gamma$-ratio grid remain open (roadmap P4). The linearity of
+   the residual in the contrast follows from the linearity of the RHS in
+   $\Gamma$ and does not transfer to nonlinear quantities (energies,
+   spectra).
 
-## 11. Резюме (RU)
+## 13. Резюме (RU)
 
 Мини-репозиторий `polyvortex/` обобщает родительскую лестницу Trivortex
 с трёх вихрей на произвольное $N$. Главные результаты: (1) теорема B —
@@ -532,9 +758,23 @@ $N$-угольник: наведённая радиальная скорость
 $\omega_N(1-\varepsilon^2)^{-3/2}$, что даёт точную кривую совместимости
 D1 между частотным законом Теоремы 3.1 и кирхгофовской кинематикой;
 (4) порог Хэвелока (устойчивость при $N \le 7$, неустойчивость при
-$N \ge 8$) воспроизведён спектрально с запасом в три порядка. Все
+$N \ge 8$) воспроизведён спектрально с запасом в три порядка; (5) теорема
+B2 — мастер-форма второго поколения (многогармоническая форма H2 с
+равномерной фазовой хореографией) вырождается в точности при
+$C_{Ch}^{*} = \pi\ln(1 + E(\rho))$ с точными алгебраическими экскурсиями
+$E(1) = 1$, $E(1,1) = 9/8$, $E(1,\tfrac12) = 3/4$,
+$E(1,1,1) = (17+7\sqrt{7})/27$; анзац H1 вложен в мастер-форму
+бит-в-бит, мост D2 обобщает лемму D; (6) теорема F — при произвольных
+циркуляциях на правильном N-угольнике наведённые скорости несут точные
+замкнутые формы $v_{t,k} = (\Gamma_{tot} - \Gamma_k)/(4\pi R)$,
+$v_{r,k} = (4\pi R)^{-1}\sum_{j\ne k} \Gamma_j \cot(\pi(j-k)/N)$: равные
+циркуляции возвращают кирхгофовское жёсткое вращение, равносторонний
+треугольник $N = 3$ — относительное равновесие при любых циркуляциях с
+$\Omega = \Gamma_{tot}/(6\pi R^2)$ вокруг центра циркуляции, $N \ge 4$
+теряет жёсткость линейно по контрасту циркуляций, пара $N = 2$ жёстка при
+любых циркуляциях. Все
 утверждения либо доказаны, либо сертифицированы JSON-протоколами; очередь
-формализации TB1–TW5 согласована с теоремной очередью корневого роадмапа.
+формализации TB1–TW7 согласована с теоремной очередью корневого роадмапа.
 
 ## References
 

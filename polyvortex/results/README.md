@@ -5,7 +5,7 @@ nothing hand-written.
 
 ```text
 results/
-└── protocols/   ← the committed W1–W7 JSON protocols (default preset)
+└── protocols/   ← the committed W1–W9 JSON protocols (default preset)
 ```
 
 ## What belongs here
@@ -28,7 +28,7 @@ results/
 ## How the protocols flow
 
 ```bash
-make ladder      # regenerate all seven protocols (default preset)
+make ladder      # regenerate all nine protocols (default preset)
 make test        # the pytest guard re-derives the preset-independent numbers
 make figures     # the figure factory READS these protocols
 ```

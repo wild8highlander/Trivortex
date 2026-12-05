@@ -1,0 +1,49 @@
+{
+  "suite": "polyvortex-ladder",
+  "version": "1.2.0",
+  "stage": "W9",
+  "preset": "default",
+  "date_utc": "2026-12-05T08:25:35.671406+00:00",
+  "check": {
+    "check": "W9 circulation domain (Theorem F): closed-form induced velocities, arbitrary-Gamma triangle rigidity, N>=4 non-rigidity, N=2 exception",
+    "closed_form_vs_rhs_max_relative_error": 5.139118297581291e-14,
+    "equal_gamma_reduction_max_abs_error": 1.0601848938211722e-16,
+    "triangle_arbitrary_gamma_max_relative_error": 3.628893454148635e-16,
+    "triangle_rotation_rates": [
+      0.18635637122419565,
+      0.18841650058069467,
+      0.22221158892600051,
+      0.18162919984776452,
+      0.16274458547355727
+    ],
+    "pair_arbitrary_gamma_max_relative_error": 2.1431591695238474e-16,
+    "nonrigidity": [
+      {
+        "N": 4,
+        "residual_at_contrast_0.005": 0.0007957747154594395,
+        "residual_at_contrast_0.05": 0.007957747154594767,
+        "linearity_ratio": 10.000000000000467
+      },
+      {
+        "N": 5,
+        "residual_at_contrast_0.005": 0.0015136534572813187,
+        "residual_at_contrast_0.05": 0.015136534572813148,
+        "linearity_ratio": 9.999999999999973
+      },
+      {
+        "N": 8,
+        "residual_at_contrast_0.005": 0.0028639236451612317,
+        "residual_at_contrast_0.05": 0.028639236451611833,
+        "linearity_ratio": 9.999999999999831
+      }
+    ],
+    "nonrigidity_linearity_max_abs_error": 4.671818487622659e-13,
+    "params": {
+      "R": 1.0,
+      "seed": 7,
+      "trials_per_N": 3,
+      "contrast_pattern": "linspace(1, -1, N)"
+    },
+    "passed": true
+  }
+}

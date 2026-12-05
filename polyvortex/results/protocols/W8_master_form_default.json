@@ -1,0 +1,96 @@
+{
+  "suite": "polyvortex-ladder",
+  "version": "1.2.0",
+  "stage": "W8",
+  "preset": "default",
+  "date_utc": "2026-12-05T08:25:35.660580+00:00",
+  "check": {
+    "check": "W8 master formula v2: H1 nesting, the B2 threshold family, the D2 bridge, the symmetric-H2 obstruction, the spectrum register",
+    "h1_nesting_max_abs_error": 0.0,
+    "b2_family": [
+      {
+        "rho": [
+          1.0
+        ],
+        "E_numeric": 1.0,
+        "E_exact": 1.0,
+        "excursion_abs_error": 0.0,
+        "threshold_C_Ch_star": 2.177586090303602,
+        "sufficient_threshold": 2.177586090303602,
+        "min_factor_below": -6.366200762109031e-07,
+        "min_factor_above": 6.366194689189086e-07,
+        "sign_flip": true
+      },
+      {
+        "rho": [
+          1.0,
+          1.0
+        ],
+        "E_numeric": 1.124999999997585,
+        "E_exact": 1.125,
+        "excursion_abs_error": 2.4149571231646405e-12,
+        "threshold_C_Ch_star": 2.3680439568252027,
+        "sufficient_threshold": 3.451392295223202,
+        "min_factor_below": -6.012150985945652e-07,
+        "min_factor_above": 6.012889159912049e-07,
+        "sign_flip": true
+      },
+      {
+        "rho": [
+          1.0,
+          0.5
+        ],
+        "E_numeric": 0.749999999997008,
+        "E_exact": 0.75,
+        "excursion_abs_error": 2.992051051364797e-12,
+        "threshold_C_Ch_star": 1.758084848205416,
+        "sufficient_threshold": 2.8786122318082605,
+        "min_factor_below": -7.426636583485191e-07,
+        "min_factor_above": 7.427824769701274e-07,
+        "sign_flip": true
+      },
+      {
+        "rho": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "E_numeric": 1.3155651547156912,
+        "E_exact": 1.3155651547204494,
+        "excursion_abs_error": 4.758193838938496e-12,
+        "threshold_C_Ch_star": 2.637850162674989,
+        "sufficient_threshold": 4.355172180607204,
+        "min_factor_below": -5.598205767842757e-07,
+        "min_factor_above": 5.60712721364709e-07,
+        "sign_flip": true
+      }
+    ],
+    "excursion_max_abs_error": 4.758193838938496e-12,
+    "excursion_grid_resolution_bound": 5.026757630375905e-10,
+    "h1_threshold_nesting_error": 0.0,
+    "d2_two_method_max_relative_error": 3.1228055567513004e-15,
+    "d2_lemma_d_max_relative_error": 3.261391157138858e-15,
+    "symmetric_h2_max_abs_induced_radial_velocity": 1.3002287379138314e-16,
+    "obstruction_spectrum_head": [
+      7.436407587578953e-18,
+      1.0,
+      0.9975677565661834,
+      0.001217755196729731,
+      5.721553762498687e-05,
+      6.936820334853527e-05
+    ],
+    "params": {
+      "excursion_grid": 1048576,
+      "spectrum_grid": 400,
+      "quad_nodes": 160,
+      "C_Ch_nesting": 3.0,
+      "spectrum_rho": [
+        1.0,
+        0.5
+      ],
+      "spectrum_N": 5,
+      "spectrum_C_Ch": 5.0
+    },
+    "passed": true
+  }
+}

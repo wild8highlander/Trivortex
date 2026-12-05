@@ -43,7 +43,7 @@ master-regression: ## MASTER: 14 регрессий против констан�
 test: ## Run the pytest guard (27 tests)
 	$(PYTHON) -m pytest verification/tests/ -v --tb=short
 
-mini-test: ## Run all three mini-program guards (37 cycloring + 26 polyvortex + 80 planetvortex tests)
+mini-test: ## Run all three mini-program guards (37 cycloring + 37 polyvortex + 80 planetvortex tests)
 	$(PYTHON) -m pytest cycloring/tests/ polyvortex/tests/ planetvortex/tests/ -v --tb=short
 
 mini-ladders: ## Run all mini-program ladders W+P+X+V (default preset, refresh protocols)

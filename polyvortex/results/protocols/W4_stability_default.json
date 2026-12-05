@@ -1,9 +1,9 @@
 {
   "suite": "polyvortex-ladder",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "stage": "W4",
   "preset": "default",
-  "date_utc": "2026-10-08T09:09:56.225414+00:00",
+  "date_utc": "2026-12-05T08:25:35.060485+00:00",
   "check": {
     "check": "W4 Havelock threshold: N-gon stable for N<=7, unstable for N>=8",
     "per_N": [

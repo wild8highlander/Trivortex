@@ -2,11 +2,12 @@
 # -*- coding: utf-8 -*-
 """
 ============================================================================
-POLYVORTEX — THE W-LADDER: SEVEN VERIFICATION/RESEARCH STAGES
+POLYVORTEX — THE W-LADDER: NINE VERIFICATION/RESEARCH STAGES
 ============================================================================
 The verification-and-research ladder of the mini-repository. Stages
 W1–W3 generalize the parent ladder's V1–V3 registers from N = 3 to
-arbitrary N; stages W4–W7 are the new research content:
+arbitrary N; stages W4–W7 are the first research block; stages W8–W9
+are the master-formula-v2 block:
 
     W1  Theorem 3.1 anchor at N = 3 (cross-ladder compatibility)
     W2  Rigid rotation of the regular N-gon, N = 2..8 (omega_N formula)
@@ -15,6 +16,10 @@ arbitrary N; stages W4–W7 are the new research content:
     W5  Admissibility of the closed form: eps < 1 <=> C_Ch > pi*ln(2)
     W6  The kinematic obstruction for the pulsating ansatz (Lemma C)
     W7  The averaged-frequency bridge + the compatibility table (D1)
+    W8  The master form H2: nesting, the B2 threshold family, the D2
+        bridge and the obstruction spectrum
+    W9  The circulation domain (Theorem F): closed-form induced
+        velocities, the arbitrary-Gamma triangle, the N >= 4 non-rigidity
 
 Every stage returns the parent ladder's check-dictionary discipline:
 {"check": ..., numeric registers..., "passed": bool, "params": {...}}.
@@ -33,6 +38,7 @@ import numpy as np
 
 from . import ansatz as an
 from . import classical as cl
+from . import master as ms
 from . import model as md
 
 N_VALUES = (2, 3, 4, 5, 6, 7, 8)
@@ -46,6 +52,8 @@ TOLERANCES = {
     "invariant_drift": 1e-10,  # W3: relative drifts of H, P, Q, I
     "stability_tol": 1e-7,  # W4: max Re(lambda) classifier
     "identity": 1e-12,  # W5/W6/W7: algebraic identities on grids
+    "closed_form": 1e-12,  # W9: closed forms vs the Kirchhoff RHS
+    "machine_zero": 1e-13,  # W8/W9: symmetric cancellation registers
 }
 
 PRESETS = {
@@ -55,6 +63,8 @@ PRESETS = {
         "n_points": 120,
         "cch_grid": 40,
         "quad_nodes": 80,
+        "excursion_grid": 1 << 14,
+        "h2_grid": 120,
     },
     "default": {
         "rotations": 2,
@@ -62,6 +72,8 @@ PRESETS = {
         "n_points": 400,
         "cch_grid": 200,
         "quad_nodes": 160,
+        "excursion_grid": 1 << 20,
+        "h2_grid": 400,
     },
     "full": {
         "rotations": 5,
@@ -69,6 +81,8 @@ PRESETS = {
         "n_points": 1200,
         "cch_grid": 500,
         "quad_nodes": 240,
+        "excursion_grid": 1 << 22,
+        "h2_grid": 1200,
     },
 }
 
@@ -520,12 +534,302 @@ def check_w7_bridge(
 
 
 # ---------------------------------------------------------------------------
+# W8 — the master formula v2 (Hypothesis H2, Theorem B2, Lemma D2)
+# ---------------------------------------------------------------------------
+
+
+def check_w8_master_form(
+    excursion_grid: int = 1 << 20,
+    n_grid: int = 400,
+    quad_nodes: int = 160,
+    c_ch: float = 3.0,
+) -> dict:
+    """W8 — the master formula of the second generation, certified.
+
+    (a) H1 nesting: the master form with rho = (1,), phases = (0,) must
+        reproduce the H1 ansatz state and velocity bit-for-bit at probe
+        times (the reduction register of the master formula v2);
+    (b) Theorem B2 family: for each registered harmonic profile the
+        excursion E(rho) converges to its exact algebraic value (for the
+        registered M <= 3 profiles), the threshold C_Ch* = pi*ln(1+E)
+        flips the sign of the sampled minimum radial factor exactly at
+        the boundary, and rho = (1,) reproduces pi*ln(2) (Theorem B);
+    (c) Lemma D2: the cycle-averaged frequency factor of the symmetric
+        master form agrees between Gauss-Legendre and the periodic
+        trapezoid to machine precision, and for rho = (1,) it equals the
+        Lemma D identity (1-eps^2)^(-3/2);
+    (d) the symmetric multi-harmonic pulsation keeps the Lemma C pair
+        cancellation (induced radial velocity machine-zero at every
+        harmonic content);
+    (e) the obstruction spectrum of the k-dependent master form is
+        registered (the mode-by-mode distance from a Kirchhoff orbit).
+    """
+    # (a) H1 nesting — bit-for-bit
+    n_nest = 5
+    nesting_err = 0.0
+    for t in (0.0, 0.317, 1.041, 2.219):
+        nesting_err = max(
+            nesting_err,
+            float(
+                np.max(
+                    np.abs(
+                        ms.master_state(t, c_ch, 2.0 * math.pi, n_nest)
+                        - an.ansatz_state(t, c_ch, 2.0 * math.pi, n_nest)
+                    )
+                )
+            ),
+            float(
+                np.max(
+                    np.abs(
+                        ms.master_velocity(t, c_ch, 2.0 * math.pi, n_nest)
+                        - an.ansatz_velocity(t, c_ch, 2.0 * math.pi, n_nest)
+                    )
+                )
+            ),
+        )
+
+    # (b) Theorem B2 family
+    family = []
+    excursion_err = 0.0
+    threshold_flip_ok = True
+    # worst-case sampling bound of the dense scan: (dx)^2 * max |f''| with
+    # dx = 2*pi/n_grid and max |f''| = sum_m rho_m*m^2 = 14 over the
+    # registered profiles (the same "grid-resolution bound" discipline as
+    # the W5 min-radius register)
+    grid_res_bound = 14.0 * (2.0 * math.pi / excursion_grid) ** 2
+    h1_threshold_err = math.inf
+    for rho in ms.REGISTERED_PROFILES:
+        e_num = ms.excursion(rho, excursion_grid)
+        thr = math.pi * math.log1p(e_num)
+        exact = ms.EXACT_EXCURSIONS.get(tuple(rho))
+        e_exact_err = abs(e_num - exact) if exact is not None else None
+        if e_exact_err is not None:
+            excursion_err = max(excursion_err, e_exact_err)
+        if tuple(rho) == (1.0,):
+            h1_threshold_err = abs(thr - an.C_CH_STAR)
+        # the min-factor sign must flip exactly at the threshold
+        min_below = ms.min_factor(
+            thr - 1e-6, 2.0 * math.pi, rho, n_grid=max(1 << 16, excursion_grid // 4)
+        )
+        min_above = ms.min_factor(
+            thr + 1e-6, 2.0 * math.pi, rho, n_grid=max(1 << 16, excursion_grid // 4)
+        )
+        flip_ok = min_below < 0.0 < min_above
+        threshold_flip_ok = threshold_flip_ok and flip_ok
+        family.append(
+            {
+                "rho": list(rho),
+                "E_numeric": e_num,
+                "E_exact": exact,
+                "excursion_abs_error": e_exact_err,
+                "threshold_C_Ch_star": thr,
+                "sufficient_threshold": ms.sufficient_threshold(rho),
+                "min_factor_below": min_below,
+                "min_factor_above": min_above,
+                "sign_flip": flip_ok,
+            }
+        )
+
+    # (c) Lemma D2 — two quadrature methods + the Lemma D nesting
+    d2_two_method_err = 0.0
+    d2_lemma_d_err = 0.0
+    rho_d2 = (1.0, 0.5)
+    for eps in (0.2, 0.5, 0.8):
+        gl = ms.averaged_frequency_factor_gl(eps, rho_d2, quad_nodes)
+        tr = ms.averaged_frequency_factor_trap(eps, rho_d2, 8192)
+        d2_two_method_err = max(d2_two_method_err, abs(gl - tr) / gl)
+        gl1 = ms.averaged_frequency_factor_gl(eps, (1.0,), quad_nodes)
+        exact1 = (1.0 - eps * eps) ** (-1.5)
+        d2_lemma_d_err = max(d2_lemma_d_err, abs(gl1 - exact1) / exact1)
+
+    # (d) the symmetric H2 pulsation keeps the Lemma C cancellation
+    eps_probe = an.ansatz_amplitude(5.0)
+    if eps_probe >= 1.0:
+        eps_probe = 0.3
+    omega_probe = 1.0
+    t_cycle = 2.0 * math.pi / omega_probe
+    t_vals = np.linspace(0.0, t_cycle, min(n_grid, 200), endpoint=False)
+    sym_h2_worst = 0.0
+    gamma_vec = np.ones(3)
+    for t in t_vals:
+        r = 1.0 + eps_probe * ms.symmetric_modulation(float(t), 5.0, 2.0 * math.pi, (1.0, 0.5))
+        state = cl.ngon_initial(3, r, phase=omega_probe * float(t))
+        vel = md.vortex_rhs(state, gamma_vec).reshape(3, 2)
+        for k in range(3):
+            th = omega_probe * float(t) + 2.0 * math.pi * k / 3
+            e_r = np.array([math.cos(th), math.sin(th)])
+            sym_h2_worst = max(sym_h2_worst, abs(float(vel[k] @ e_r)))
+
+    # (e) the obstruction spectrum of the k-dependent master form
+    spectrum = ms.h2_radial_residual_spectrum(
+        5.0,
+        2.0 * math.pi,
+        5,
+        rho=(1.0, 0.5),
+        n_grid=n_grid,
+    )
+    spectrum_head = [float(x) for x in spectrum[:6]]
+
+    passed = (
+        nesting_err == 0.0
+        and excursion_err <= grid_res_bound
+        and threshold_flip_ok
+        and h1_threshold_err <= grid_res_bound
+        and d2_two_method_err <= 1e-12
+        and d2_lemma_d_err <= 1e-12
+        and sym_h2_worst <= TOLERANCES["machine_zero"]
+    )
+    return {
+        "check": (
+            "W8 master formula v2: H1 nesting, the B2 threshold family, "
+            "the D2 bridge, the symmetric-H2 obstruction, the spectrum register"
+        ),
+        "h1_nesting_max_abs_error": nesting_err,
+        "b2_family": family,
+        "excursion_max_abs_error": excursion_err,
+        "excursion_grid_resolution_bound": grid_res_bound,
+        "h1_threshold_nesting_error": h1_threshold_err,
+        "d2_two_method_max_relative_error": d2_two_method_err,
+        "d2_lemma_d_max_relative_error": d2_lemma_d_err,
+        "symmetric_h2_max_abs_induced_radial_velocity": sym_h2_worst,
+        "obstruction_spectrum_head": spectrum_head,
+        "params": {
+            "excursion_grid": int(excursion_grid),
+            "spectrum_grid": int(n_grid),
+            "quad_nodes": int(quad_nodes),
+            "C_Ch_nesting": c_ch,
+            "spectrum_rho": [1.0, 0.5],
+            "spectrum_N": 5,
+            "spectrum_C_Ch": 5.0,
+        },
+        "passed": passed,
+    }
+
+
+# ---------------------------------------------------------------------------
+# W9 — the circulation domain of the polygon fixture (Theorem F)
+# ---------------------------------------------------------------------------
+
+
+def check_w9_circulation_domain(n_trials: int = 3, seed: int = 7) -> dict:
+    """W9 — Theorem F, numerically certified.
+
+    (a) the closed-form induced velocities (tangential and radial) agree
+        with the Kirchhoff RHS to machine precision for N = 2..8 over
+        seeded random circulation vectors;
+    (b) the equal-Gamma reduction: v_r == 0 (cot antisymmetry) and the
+        tangential law reproduces omega_N = Gamma*(N-1)/(4*pi*R^2);
+    (c) the N = 3 part: the equilateral triangle is a relative equilibrium
+        for ARBITRARY Gamma — v_k = Omega*(z_k - c)_perp with
+        Omega = Gamma_tot/(6*pi*R^2) about the circulation center;
+    (d) the N = 2 part: the pair is rigid for any Gamma (rotating about
+        the circulation center with Omega = Gamma_tot/(8*pi*R^2));
+    (e) the N >= 4 part: non-constant Gamma breaks the rigidity — the
+        pairwise residual is nonzero and exactly linear in the contrast.
+    """
+    rng = np.random.default_rng(seed)
+
+    # (a) closed forms vs the Kirchhoff RHS
+    worst_closed = 0.0
+    rhs_rows = []
+    for n in N_VALUES:
+        for _trial in range(n_trials):
+            gamma = rng.uniform(0.2, 2.0, size=n)
+            state = cl.ngon_initial(n, 1.0)
+            vel = md.vortex_rhs(state, gamma).reshape(n, 2)
+            v_r_c, v_t_c = ms.polygon_induced_closed(n, gamma, 1.0)
+            for k in range(n):
+                th = 2.0 * math.pi * k / n
+                e_r = np.array([math.cos(th), math.sin(th)])
+                e_t = np.array([-math.sin(th), math.cos(th)])
+                v_r = float(vel[k] @ e_r)
+                v_t = float(vel[k] @ e_t)
+                worst_closed = max(
+                    worst_closed,
+                    abs(v_r - v_r_c[k]) / max(abs(v_r_c[k]), 1e-3),
+                    abs(v_t - v_t_c[k]) / max(abs(v_t_c[k]), 1e-3),
+                )
+        rhs_rows.append({"N": n, "trials": n_trials})
+
+    # (b) the equal-Gamma reduction
+    worst_equal = 0.0
+    for n in N_VALUES:
+        gamma = np.full(n, 1.0)
+        v_r_c, v_t_c = ms.polygon_induced_closed(n, gamma, 1.0)
+        worst_equal = max(worst_equal, float(np.max(np.abs(v_r_c))))
+        omega_from_vt = float(v_t_c[0])  # v_t/R with R = 1
+        worst_equal = max(worst_equal, abs(omega_from_vt - cl.ngon_omega(1.0, 1.0, n)))
+
+    # (c) N = 3: arbitrary-Gamma relative equilibrium about the circulation center
+    worst_triangle = 0.0
+    triangle_rates = []
+    for _trial in range(n_trials + 2):
+        gamma = rng.uniform(0.2, 2.0, size=3)
+        worst_triangle = max(worst_triangle, ms.rigid_field_residual(3, gamma, 1.0))
+        triangle_rates.append(ms.triangle_rotation_rate(gamma, 1.0))
+
+    # (d) N = 2: the pair is rigid for any Gamma
+    worst_pair = 0.0
+    for _trial in range(n_trials + 2):
+        gamma = rng.uniform(0.2, 2.0, size=2)
+        worst_pair = max(worst_pair, ms.rigid_field_residual(2, gamma, 1.0))
+        worst_pair = max(worst_pair, ms.rigidity_residual(2, gamma, 1.0))
+
+    # (e) N >= 4: non-rigidity, exactly linear in the circulation contrast
+    nonrigid_rows = []
+    worst_linearity = 0.0
+    for n in (4, 5, 8):
+        u = np.linspace(1.0, -1.0, n)  # deterministic contrast pattern
+        res_small = ms.rigidity_residual(n, 1.0 + 0.005 * u, 1.0)
+        res_large = ms.rigidity_residual(n, 1.0 + 0.05 * u, 1.0)
+        ratio = res_large / res_small if res_small > 0.0 else float("inf")
+        worst_linearity = max(worst_linearity, abs(ratio - 10.0))
+        nonrigid_rows.append(
+            {
+                "N": n,
+                "residual_at_contrast_0.005": res_small,
+                "residual_at_contrast_0.05": res_large,
+                "linearity_ratio": ratio,
+            }
+        )
+
+    passed = (
+        worst_closed <= TOLERANCES["closed_form"]
+        and worst_equal <= TOLERANCES["machine_zero"]
+        and worst_triangle <= TOLERANCES["closed_form"]
+        and worst_pair <= TOLERANCES["machine_zero"]
+        and all(row["residual_at_contrast_0.005"] > 0.0 for row in nonrigid_rows)
+        and worst_linearity <= 1e-9
+    )
+    return {
+        "check": (
+            "W9 circulation domain (Theorem F): closed-form induced velocities, "
+            "arbitrary-Gamma triangle rigidity, N>=4 non-rigidity, N=2 exception"
+        ),
+        "closed_form_vs_rhs_max_relative_error": worst_closed,
+        "equal_gamma_reduction_max_abs_error": worst_equal,
+        "triangle_arbitrary_gamma_max_relative_error": worst_triangle,
+        "triangle_rotation_rates": triangle_rates,
+        "pair_arbitrary_gamma_max_relative_error": worst_pair,
+        "nonrigidity": nonrigid_rows,
+        "nonrigidity_linearity_max_abs_error": worst_linearity,
+        "params": {
+            "R": 1.0,
+            "seed": seed,
+            "trials_per_N": n_trials,
+            "contrast_pattern": "linspace(1, -1, N)",
+        },
+        "passed": passed,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Runner of the whole ladder
 # ---------------------------------------------------------------------------
 
 
 def run_ladder(preset: str = "default") -> list:
-    """Run W1..W7 with the named preset; returns the check dicts."""
+    """Run W1..W9 with the named preset; returns the check dicts."""
     cfg = PRESETS[preset]
     return [
         check_w1_anchor(n_points=cfg["n_points"]),
@@ -537,4 +841,10 @@ def run_ladder(preset: str = "default") -> list:
         check_w5_admissibility(cch_grid=cfg["cch_grid"]),
         check_w6_obstruction(),
         check_w7_bridge(quad_nodes=cfg["quad_nodes"]),
+        check_w8_master_form(
+            excursion_grid=cfg["excursion_grid"],
+            n_grid=cfg["h2_grid"],
+            quad_nodes=cfg["quad_nodes"],
+        ),
+        check_w9_circulation_domain(),
     ]

@@ -1,9 +1,9 @@
 {
   "suite": "polyvortex-ladder",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "stage": "W5",
   "preset": "default",
-  "date_utc": "2026-10-08T09:09:56.249264+00:00",
+  "date_utc": "2026-12-05T08:25:35.084022+00:00",
   "check": {
     "check": "W5 admissibility: eps < 1 iff C_Ch > pi*ln(2) = 2.177586090303602",
     "threshold_C_Ch_star": 2.177586090303602,

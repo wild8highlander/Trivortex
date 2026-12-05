@@ -44,6 +44,8 @@ STAGE_SLUGS = {
     "W5": "W5_admissibility",
     "W6": "W6_obstruction",
     "W7": "W7_bridge",
+    "W8": "W8_master_form",
+    "W9": "W9_circulation_domain",
 }
 
 STAGE_FUNCS = {
@@ -58,6 +60,12 @@ STAGE_FUNCS = {
     "W5": lambda cfg: ladder.check_w5_admissibility(cch_grid=cfg["cch_grid"]),
     "W6": lambda cfg: ladder.check_w6_obstruction(),
     "W7": lambda cfg: ladder.check_w7_bridge(quad_nodes=cfg["quad_nodes"]),
+    "W8": lambda cfg: ladder.check_w8_master_form(
+        excursion_grid=cfg["excursion_grid"],
+        n_grid=cfg["h2_grid"],
+        quad_nodes=cfg["quad_nodes"],
+    ),
+    "W9": lambda cfg: ladder.check_w9_circulation_domain(),
 }
 
 
@@ -69,7 +77,7 @@ def save_protocol(stage: str, check: dict, preset: str, out_dir: str) -> str:
     os.makedirs(out_dir, exist_ok=True)
     report = {
         "suite": "polyvortex-ladder",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "stage": stage,
         "preset": preset,
         "date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),

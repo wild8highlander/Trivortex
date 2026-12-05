@@ -7,7 +7,7 @@ name: TRIVORTEX CI
 #   2. run the independent verification ladder V1-V4 (quick preset);
 #   3. run the W1-W7 + P1-P7 + X1-X6 + V1-V2 ladders of the three mini-research
 #      programs (cycloring, polyvortex, planetvortex, quick preset);
-#   4. run the pytest guard (63 verification tests + 37 cycloring + 26 polyvortex +
+#   4. run the pytest guard (63 verification tests + 37 cycloring + 37 polyvortex +
 #      80 planetvortex).
 # A green run is what the CI badge in the root README reflects.
 

@@ -9,10 +9,10 @@ PROTO_DIR := results/protocols
 
 help:
 	@echo "POLYVORTEX — the N-vortex extension bench"
-	@echo "  make ladder   - run W1..W7 (default preset), refresh protocols"
-	@echo "  make quick    - 1.3 s smoke of the whole ladder (quick preset)"
+	@echo "  make ladder   - run W1..W9 (default preset), refresh protocols"
+	@echo "  make quick    - 2 s smoke of the whole ladder (quick preset)"
 	@echo "  make full     - long integration (full preset)"
-	@echo "  make test     - the pytest guard (26 tests)"
+	@echo "  make test     - the pytest guard (34 tests)"
 	@echo "  make lint     - black --check + ruff + mypy (scoped)"
 	@echo "  make figures  - regenerate figures/ (300 dpi PNG + scheme SVG)"
 	@echo "  make clean    - remove caches"

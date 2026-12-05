@@ -1,9 +1,9 @@
 {
   "suite": "polyvortex-ladder",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "stage": "W6",
   "preset": "default",
-  "date_utc": "2026-10-08T09:09:56.332696+00:00",
+  "date_utc": "2026-12-05T08:25:35.163947+00:00",
   "check": {
     "check": "W6 kinematic obstruction: symmetric pulsation violates the radial equation by |dr/dt|; the phase-shifted H1 shape is not a polygon",
     "symmetric_pulsation": [

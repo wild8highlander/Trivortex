@@ -1,9 +1,9 @@
 {
   "suite": "polyvortex-ladder",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "stage": "W2",
   "preset": "default",
-  "date_utc": "2026-10-08T09:09:53.922232+00:00",
+  "date_utc": "2026-12-05T08:25:32.753890+00:00",
   "check": {
     "check": "W2 regular N-gon rigid rotation: omega_N = G(N-1)/(4 pi R^2), N=2..8",
     "per_N": [
