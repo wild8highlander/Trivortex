@@ -197,12 +197,36 @@ PACK = {
         ["*Ext:* LR families × m", "3 families × 5 cadences", "Bayesian sweep"],
     ],
     "mapping": [
-        ["Equilateral triad + ω = Γ_tot/(2πa²)", "TRX-09 classical anchor", "the same Lagrange solution, mixed-sign, breathing"],
-        ["Breathing amplitude ε_b", "cycloring breathing ε", "formal analogy: both modulate a frozen equilibrium"],
-        ["Tracer pair decorrelation", "TRX-06 escaper channel", "embryos ejected to the ground carry the energy"],
-        ["Equal partition of liquid water", "TRX-02 Manley–Rowe budgets", "fixed invariant budget shared among modes/embryos"],
-        ["Tangent FTLE of the breathing cell", "Theorem 3.1 choreography", "the breathing perturbs the exact three-vortex dance"],
-        ["Bayesian radar layer", "program discipline", "registered priors, fixed likelihoods, no tuned numbers"],
+        [
+            "Equilateral triad + ω = Γ_tot/(2πa²)",
+            "TRX-09 classical anchor",
+            "the same Lagrange solution, mixed-sign, breathing",
+        ],
+        [
+            "Breathing amplitude ε_b",
+            "cycloring breathing ε",
+            "formal analogy: both modulate a frozen equilibrium",
+        ],
+        [
+            "Tracer pair decorrelation",
+            "TRX-06 escaper channel",
+            "embryos ejected to the ground carry the energy",
+        ],
+        [
+            "Equal partition of liquid water",
+            "TRX-02 Manley–Rowe budgets",
+            "fixed invariant budget shared among modes/embryos",
+        ],
+        [
+            "Tangent FTLE of the breathing cell",
+            "Theorem 3.1 choreography",
+            "the breathing perturbs the exact three-vortex dance",
+        ],
+        [
+            "Bayesian radar layer",
+            "program discipline",
+            "registered priors, fixed likelihoods, no tuned numbers",
+        ],
     ],
     "checks_table": [
         ["lagrange_rotation_rate", "0", "1e-8", "4.9e-10"],
