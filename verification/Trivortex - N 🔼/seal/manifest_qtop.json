@@ -1,0 +1,33 @@
+{
+ "file": "NGon.lean",
+ "created_utc": "2026-11-29T12:23:09+00:00",
+ "theorem_count": 26,
+ "statements": {
+  "abFringe": "90272b4a1238fe34e9b4aa214caa2fec2eec6e2141e02c3915283c576a71b05a",
+  "berryIntegrand_const": "642f66607ac025eb5895ea7594e0f7526ad856e6c4cae924cd835280a4c35930",
+  "berryPhase": "a25227ef8daaea90cc5f146833a61a7ecd4fc643bcf3d26d6105cb43de56bb8f",
+  "berryPhase'": "f606074af8dd5f850563caf01f508d919c24d08ac09bdff9484d9c0ad7f0636a",
+  "du_first": "2f260ff4aabc8984294d298b622c1f6e344dd6036f68e5670f4a9ed3bf1498ac",
+  "du_second": "b4b61524cadfc028a41d5fe058832663d60310a97a3f4236e5fdc5c138c85672",
+  "exp_i_arg": "385268118337519bb9acfb9ae824d252cf666994792d515e46cfd5e23e7f22b6",
+  "latticeChern_is_integer": "b8a70a6f90d28932f6601a7aebb99b6cf719417f27c59541c1f48126d8f2a4ac",
+  "linkX_ne_zero": "e94f3ab61b308dd9fb26a7abeda9fb8d44838a47b258e60f2b98829bb7b76378",
+  "linkX_unit": "b41847463dadf6bb91676b0ca99772d2066b61df576660a13dcc4d208651dc3a",
+  "linkY_ne_zero": "e1fb12c2995bc09e7fb4fbdf553426fe4d135813e947d769feabb06ab63b2b99",
+  "linkY_unit": "bd032b79d71e38acebd496ea5912d2f49efcb089d5104006a33034d9e82912af",
+  "plaquetteProd_eq": "d004ba617399a2c8731953cf47df3959afdcbca4465f3c772d77b864c9fc0405",
+  "plaquetteProd_indep": "33121bc51573f83a1a093d5eb5f76b6f296aef207d36d0b9977bb1830291e2fc",
+  "plaquette_ne_zero": "17857b4baf7283d046330310cd16b83329f385f734d270ac2bd310a429749478",
+  "plaquette_unit": "922fd593f35483090eab90307cea054d035f035eebabc8d9403630b78c78f1de",
+  "shiftR_bijective": "e7022625a8b39b154c0e48d6ee3c9fa351e52ef28592e491409916a0c67ca19b",
+  "shiftR_shiftU_comm": "4b0ae7d01a5131d7dec30879ac80b55dddbf33b6ef381033159785c97cfb6bae",
+  "shiftU_bijective": "7570e94bcb1943ae195173c63aa834b7e5331ad63ab6f6fcddd968806204432e",
+  "succMod_inj": "421ea3620246c9667bf78f412a91fc00aa4b2b737881b61180ead9a7b9c9b845",
+  "succMod_surj": "4769b66bae53a107ea5a0973d9754b550dddc7aa382df2de4080e70ac9089c8d",
+  "tknn_conductance": "098a6b75789a24a962257a3bc5986fd0b82132dbe9b35874d80d1d75714bca52",
+  "tknn_exist": "75d258ba47d6893a104e59df94a9abaa9fb523c9c73077300d7190b44d9601f3",
+  "tknn_unique": "4d02a83c466d8eaca713b9262cc4078009fe18497a47680e5c44ca659b9b4052",
+  "tknn_window_shift": "7f343b72049d0d3f0cdd0832e8fc079819a230234a67b45515aed1ed0e697d24",
+  "window_span": "0ddcc626bc62db1bc4dd71bc8ee31e84710f9615d12575bdb919666da7eaf551"
+ }
+}

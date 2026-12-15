@@ -1,0 +1,33 @@
+{
+ "note": "ракет докстрингов: обновление — явное действие (видно в ревью)",
+ "overall": {
+  "covered": 42,
+  "total": 42
+ },
+ "by_section": {
+  "1": {
+   "covered": 5,
+   "total": 5
+  },
+  "2": {
+   "covered": 3,
+   "total": 3
+  },
+  "3": {
+   "covered": 15,
+   "total": 15
+  },
+  "4": {
+   "covered": 12,
+   "total": 12
+  },
+  "5": {
+   "covered": 4,
+   "total": 4
+  },
+  "6": {
+   "covered": 3,
+   "total": 3
+  }
+ }
+}

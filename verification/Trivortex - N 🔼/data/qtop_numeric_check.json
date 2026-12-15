@@ -1,0 +1,55 @@
+{
+ "note": "числовая лаборатория Qtop.lean: каждая запечатанная теорема из covers проверена на точную формулу в float64; max_abs_err -- максимум |lhs-rhs| по всей сетке; файл детерминирован",
+ "tolerance": 1e-09,
+ "all_pass": true,
+ "worst_residual": 0.0,
+ "checks": [
+  {
+   "id": "tknn_lattice",
+   "covers": [
+    "tknn_exist",
+    "tknn_unique",
+    "tknn_window_shift",
+    "tknn_conductance",
+    "window_span",
+    "shiftR_bijective",
+    "shiftU_bijective",
+    "shiftR_shiftU_comm",
+    "succMod_inj",
+    "succMod_surj"
+   ],
+   "grid": "q in [2,40], p coprime, r in [0,q): exact integer arithmetic",
+   "max_abs_err": 0.0
+  },
+  {
+   "id": "plaquette_holonomy",
+   "covers": [
+    "plaquetteProd_eq",
+    "plaquetteProd_indep",
+    "plaquette_unit",
+    "plaquette_ne_zero",
+    "linkX_unit",
+    "linkY_unit",
+    "linkX_ne_zero",
+    "linkY_ne_zero",
+    "abFringe",
+    "du_first",
+    "du_second"
+   ],
+   "grid": "phi=0.37, U(1) gauge field A = 2*pi*phi*(0,x)",
+   "max_abs_err": 0.0
+  },
+  {
+   "id": "chern_integer",
+   "covers": [
+    "latticeChern_is_integer",
+    "berryPhase",
+    "berryPhase_prime",
+    "berryIntegrand_const",
+    "exp_i_arg"
+   ],
+   "grid": "flux 2*pi*3/12 per plaquette, 12 plaquettes",
+   "max_abs_err": 0.0
+  }
+ ]
+}

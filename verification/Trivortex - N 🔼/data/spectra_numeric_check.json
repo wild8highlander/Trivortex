@@ -1,0 +1,58 @@
+{
+ "note": "числовая лаборатория Spectra.lean: каждая запечатанная теорема из covers проверена на точную формулу в float64; max_abs_err -- максимум |lhs-rhs| по всей сетке; файл детерминирован",
+ "tolerance": 1e-09,
+ "all_pass": true,
+ "worst_residual": 4.041272810440265e-16,
+ "checks": [
+  {
+   "id": "phase_algebra",
+   "covers": [
+    "phase_zero",
+    "phase_mul",
+    "phase_pow",
+    "normSq_phase",
+    "norm_phase",
+    "normSq_real_exp_I",
+    "normSq_sub_phase",
+    "normSq_mul_exp_I",
+    "one_add_phase_mul"
+   ],
+   "grid": "theta = 0.7",
+   "max_abs_err": 4.041272810440265e-16
+  },
+  {
+   "id": "mean_ratio",
+   "covers": [
+    "meanRatio_nonneg",
+    "meanRatio_le_one",
+    "meanRatio_mem_Icc",
+    "meanRatio_const",
+    "meanRatio_gapVec_const",
+    "ratioPair_mem_Icc",
+    "ratioPair_self",
+    "ratioPair_symm",
+    "ratioPair_mul_neutral",
+    "gapVec_pos",
+    "gap_pos",
+    "picketFormFactor_bound",
+    "poissonDensity_norm",
+    "continuousOn_poissonDensity"
+   ],
+   "grid": "400-point deterministic gap sequence",
+   "max_abs_err": 0.0
+  },
+  {
+   "id": "geom_sum",
+   "covers": [
+    "geom_sum_range",
+    "continuousOn_antideriv_ratio",
+    "continuousOn_antideriv_density",
+    "hasDerivAt_antideriv_ratio",
+    "hasDerivAt_antideriv_density",
+    "continuousOn_poissonIntegrand"
+   ],
+   "grid": "q=1.3, n=17",
+   "max_abs_err": 0.0
+  }
+ ]
+}

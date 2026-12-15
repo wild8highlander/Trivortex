@@ -1,0 +1,29 @@
+{
+ "note": "сертифицированные константы Spectra.lean (TRIVORTEX-N, файлы 7-12); statement_sha256 связывает запись с печатью",
+ "params": [
+  {
+   "id": "spectra_mean_ratio",
+   "symbol": "mean ratio (400 gaps)",
+   "value": 0.47259347656626743,
+   "formula": "mean min(g_i,g_i+1)/max(g_i,g_i+1) in [0,1]",
+   "source": "meanRatio_mem_Icc",
+   "statement_sha256": "cfd4bd21752a307443b0b9c616a8b20d6702524ec2aa72ba411aa4b9b88f9a0b"
+  },
+  {
+   "id": "spectra_phase_unit",
+   "symbol": "|exp(i*0.7)|",
+   "value": 1.0,
+   "formula": "normSq_phase: |exp(i*th)| = 1",
+   "source": "normSq_phase",
+   "statement_sha256": "6f446dd3e1a2c8da3926566cfdee97a064f92221ca3fad233eee1d947b6ca07a"
+  },
+  {
+   "id": "spectra_geom_sum",
+   "symbol": "sum q^k, q=1.3, n=17",
+   "value": 285.0138639793781,
+   "formula": "(q^n - 1)/(q - 1) -- geom_sum_range",
+   "source": "geom_sum_range",
+   "statement_sha256": "147e3f81cf9947ef96814583c1c95c3d77b0f9890b73b82aea316e67105efa09"
+  }
+ ]
+}

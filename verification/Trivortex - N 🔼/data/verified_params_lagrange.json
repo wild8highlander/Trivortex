@@ -1,0 +1,29 @@
+{
+ "note": "сертифицированные константы Lagrange.lean (TRIVORTEX-N, файлы 7-12); statement_sha256 связывает запись с печатью",
+ "params": [
+  {
+   "id": "lag_vortex_rate",
+   "symbol": "Gamma_tot/a^2 (G=(1,2,-0.5), a=1)",
+   "value": 2.5,
+   "formula": "sum(G)/a^2 = 2.5 -- vortexLagVel_eq",
+   "source": "vortexLagVel_eq",
+   "statement_sha256": "1a057d05359a3b1232d4c8114f8ddccb4f622df1959e89971324897e7c15f0b1"
+  },
+  {
+   "id": "lag_newton_rate",
+   "symbol": "G*M_tot/a^3 (m=(1,2,3), a=1, G=1)",
+   "value": 6.0,
+   "formula": "M_tot/a^3 = 6 -- gravLagAcc_eq",
+   "source": "gravLagAcc_eq",
+   "statement_sha256": "c9c6dda6d9758e53ad2782874b77f006128d8e46c5430031ad274ee5837f3506"
+  },
+  {
+   "id": "lag_normsq_one_minus_w",
+   "symbol": "|1-w|^2",
+   "value": 3.0,
+   "formula": "|1-exp(2*pi*i/3)|^2 = 3 -- normSq_cubeRoot",
+   "source": "normSq_cubeRoot",
+   "statement_sha256": "7e59977dbcd7dbdb5c3a9b6b6ad53017ea777b4f13af8ac15d784cecd1b123e9"
+  }
+ ]
+}

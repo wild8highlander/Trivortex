@@ -1,0 +1,30 @@
+{
+ "file": "NGon.lean",
+ "created_utc": "2026-11-29T12:23:09+00:00",
+ "theorem_count": 23,
+ "statements": {
+  "conj_cubeRoot": "48e4dd2103056d75b9da45bf397352c0ca28c5d8318355328dfbc2153a2311a8",
+  "cubeRoot_ne_one": "2bdcdc1d4cec5fc561e3d692e797be9dca294395128b1e6aab10eb8207cf0cbf",
+  "cubeRoot_pow_three": "52c1ba9eee8dd307a4a6c0323da24700692340979d316fc3dff4863f27a0ee65",
+  "cubeRoot_prod": "067e9c8f09ae108ba3f84fa3f0ca0e551155408aadcc665b68d89c0d69b620d3",
+  "exp_two_pi_I": "a7c479672af6708c332e2caccaf03b662aca44e958c32f74e9b9b2bc418c1d0b",
+  "factor_geom": "b68ed89825e667c6905a34f1233e8b29be71529e5984590c1898344e0a1a7168",
+  "geom_three": "58ce393706459adf3a073d03af47588099b555688b163ee15986432ca7efe138",
+  "gravLagAcc_eq": "c9c6dda6d9758e53ad2782874b77f006128d8e46c5430031ad274ee5837f3506",
+  "inv_conj_eq": "588f08c9d7efde6593c137e4ee65fe08619b204c216918b620a73dc37a18e24e",
+  "lagCorrespondence_iff": "547fa73ab3ba7e72fab9838c29ebaa90d944c761dfb2f1ecb70e42e06eca7f81",
+  "lagCorrespondence_unique": "d77e2ee4e174da40b61a9b251977768b0672681e2dfac7bb12422402eaa07bd8",
+  "lagEqTri_acc": "9755b94e5606d2e323eab6c18ca3963db56ed83d7eff354696ae80d4f5dcfd58",
+  "lagEqTri_pairwise": "19bb2db4775d0ffd074044e4ff4b5b3cc7ffe8f2c2612f29b0270537634dd4b7",
+  "lagEqTri_vel": "4c716d8a32f3f974ba93be78739f7a3f1d9f7793f892710562833bf16cf44b50",
+  "lagPairSum": "8ff34deed94fb9bc2bd308ced7d75d0dbc3fdd1abbe41e2766d846b4181cf79f",
+  "lagPairSum'": "835eafa904f2a50ed7103fbf1de982f7569b6de92a2d9f7ac8c2d06f925edce6",
+  "normSq_cubeRoot": "7e59977dbcd7dbdb5c3a9b6b6ad53017ea777b4f13af8ac15d784cecd1b123e9",
+  "normSq_exp_I": "be5cf07550dc4b1ac046a76157b8e8bd4a6f0fcc720f6636d9661d4a2ab3318d",
+  "normSq_mul_exp_I": "2eff5da96a02c39d3e6c2ffbedc24990d918cef34c9f39107597ef642bd6aeb7",
+  "normSq_one_sub_cubeRoot": "7b6ae6b589215ccaf91c85ce41f448eef1a21fe69777da0b092f11a85d21caa5",
+  "normSq_real_exp_I": "e413cdc0cbbd61d66179a0f4465327a9124cfac04284cd277598a409fd0f34e9",
+  "vortexLagVel_eq": "1a057d05359a3b1232d4c8114f8ddccb4f622df1959e89971324897e7c15f0b1",
+  "vortexLagVel_zero": "391035829b9d349c19e4174f3aedd37e8c1081bc82e5d54aa3765a2635e11a3b"
+ }
+}

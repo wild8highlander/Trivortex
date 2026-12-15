@@ -1,0 +1,12 @@
+{
+ "note": "имена вне конвенций (исторические): UpperCamel-дефы/структуры IsFlow/IsEquilateral/IsCollapse/IsEigenShape/IsFlow2, класс modulo и лемма I_mul_eq унаследованы из исходных файлов программы (Mathlib-стиль Is*)",
+ "names": [
+  "IsFlow",
+  "IsEquilateral",
+  "modulo",
+  "I_mul_eq",
+  "IsCollapse",
+  "IsEigenShape",
+  "IsFlow2"
+ ]
+}

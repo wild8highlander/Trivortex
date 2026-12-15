@@ -1,0 +1,66 @@
+{
+ "note": "числовая лаборатория Nlyap.lean: каждая запечатанная теорема из covers проверена на точную формулу в float64; max_abs_err -- максимум |lhs-rhs| по всей сетке; файл детерминирован",
+ "tolerance": 1e-09,
+ "all_pass": true,
+ "worst_residual": 1.1102230246251565e-14,
+ "checks": [
+  {
+   "id": "log_perimeter_conserved",
+   "covers": [
+    "logPerimeterSq_const",
+    "logPerimeterSq_deriv_zero",
+    "perimeterSq_const",
+    "perimeterSq_deriv_zero",
+    "logPerimeterSq_hasDerivAt_zero",
+    "perimeterSq_hasDerivAt_zero",
+    "logSq_hasDerivAt",
+    "logSq_value",
+    "log_hasDerivAt",
+    "normSq_hasDerivAt"
+   ],
+   "grid": "equal vortices g=1, RK4, t in [0,2], 8 checkpoints",
+   "max_abs_err": 1.1102230246251565e-14
+  },
+  {
+   "id": "side_confined",
+   "covers": [
+    "side_confined",
+    "logPerimeterSq_le",
+    "log_three_le",
+    "log_three_eq_iff",
+    "equilateral_invariant",
+    "basin_trivial",
+    "logPerimeterSq_eq_iff"
+   ],
+   "grid": "same trajectory: min side <= exp(L0/3)",
+   "max_abs_err": 0.0
+  },
+  {
+   "id": "centroid_identity",
+   "covers": [
+    "perimeterSq_centroid",
+    "sum_vfieldEq_zero",
+    "sum_normSq_value",
+    "pair_re_split",
+    "im_cyclic_zero",
+    "pair_vel_deriv",
+    "component_hasDerivAt",
+    "const_of_deriv_zero",
+    "conj_re_mul_I",
+    "hasDerivAt_conj",
+    "inv_conj_neg",
+    "re_I_mul",
+    "erase_sum_three",
+    "fin3_val",
+    "fin3_val_ne",
+    "hasDerivAt_ofReal",
+    "hasDerivAt_im",
+    "hasDerivAt_re",
+    "im_conj_inv",
+    "conj_eq"
+   ],
+   "grid": "one generic triangle",
+   "max_abs_err": 8.881784197001252e-16
+  }
+ ]
+}

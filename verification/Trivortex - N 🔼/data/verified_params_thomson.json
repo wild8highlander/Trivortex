@@ -1,0 +1,29 @@
+{
+ "note": "сертифицированные константы Thomson.lean (TRIVORTEX-N, файлы 7-12); statement_sha256 связывает запись с печатью",
+ "params": [
+  {
+   "id": "thomson_omega_N5",
+   "symbol": "Omega(c=0.7,g=-0.5,N=5)",
+   "value": 1.0499999999999998,
+   "formula": "c*((N-1)/2+gamma) = 0.7*1.5",
+   "source": "thomsonLin_mode",
+   "statement_sha256": "a0eed4fe8d70223a66693e02ec23008db72daf9aa8090b98c52c8c76442a95c1"
+  },
+  {
+   "id": "thomson_coupling_N5_m3",
+   "symbol": "B(3,N=5)+g",
+   "value": -1.4999999999999998,
+   "formula": "(N-m)(2-m)/2 + g = 1*(-1)/2 - 0.5",
+   "source": "ringCoup_eq",
+   "statement_sha256": "b057bc902a5e0c4044c806501b9979143313fe875beb9068b53b108c5773198e"
+  },
+  {
+   "id": "thomson_center_gain",
+   "symbol": "c^2*g*(g+N), c=0.7,g=-0.5,N=5",
+   "value": -1.1024999999999998,
+   "formula": "(c*g)*(c*g+c*N) -- centerBlock_eig_iff",
+   "source": "centerBlock_eig_iff",
+   "statement_sha256": "4708dce10aef79efefee49b1ba96a015ef417c244b0e1d9350bfbc65d1e20068"
+  }
+ ]
+}

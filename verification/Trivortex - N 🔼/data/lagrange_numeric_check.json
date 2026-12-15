@@ -1,0 +1,43 @@
+{
+ "note": "числовая лаборатория Lagrange.lean: каждая запечатанная теорема из covers проверена на точную формулу в float64; max_abs_err -- максимум |lhs-rhs| по всей сетке; файл детерминирован",
+ "tolerance": 1e-09,
+ "all_pass": true,
+ "worst_residual": 7.944109290391274e-15,
+ "checks": [
+  {
+   "id": "vortex_lagrange",
+   "covers": [
+    "vortexLagVel_eq",
+    "vortexLagVel_zero"
+   ],
+   "grid": "side a in {0.7,1,2.3}, G in {(1,2,-0.5),(3,-1,0.4),(1,1,1)}",
+   "max_abs_err": 1.542371118540254e-15
+  },
+  {
+   "id": "newton_lagrange",
+   "covers": [
+    "lagEqTri_acc",
+    "gravLagAcc_eq"
+   ],
+   "grid": "side a in {0.5,1,2}, m in {(1,2,3),(0.4,0.9,1.7)}, G=1",
+   "max_abs_err": 7.944109290391274e-15
+  },
+  {
+   "id": "cube_root",
+   "covers": [
+    "cubeRoot_pow_three",
+    "normSq_cubeRoot",
+    "cubeRoot_ne_one",
+    "normSq_exp_I",
+    "normSq_mul_exp_I",
+    "normSq_one_sub_cubeRoot",
+    "cubeRoot_prod",
+    "conj_cubeRoot",
+    "geom_three",
+    "factor_geom"
+   ],
+   "grid": "w = exp(2*pi*i/3)",
+   "max_abs_err": 1.1102230246251565e-15
+  }
+ ]
+}

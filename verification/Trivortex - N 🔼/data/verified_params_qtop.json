@@ -1,0 +1,29 @@
+{
+ "note": "сертифицированные константы Qtop.lean (TRIVORTEX-N, файлы 7-12); statement_sha256 связывает запись с печатью",
+ "params": [
+  {
+   "id": "qtop_chern",
+   "symbol": "Chern (flux 2*pi*3/12, 12 plaquettes)",
+   "value": 3.0,
+   "formula": "total plaquette flux / 2*pi = 3 -- integer",
+   "source": "latticeChern_is_integer",
+   "statement_sha256": "b8a70a6f90d28932f6601a7aebb99b6cf719417f27c59541c1f48126d8f2a4ac"
+  },
+  {
+   "id": "qtop_holonomy",
+   "symbol": "plaquette phase (phi=0.37)",
+   "value": -0.6845471059286887,
+   "formula": "cos(2*pi*phi) -- plaquetteProd_eq",
+   "source": "plaquetteProd_eq",
+   "statement_sha256": "d004ba617399a2c8731953cf47df3959afdcbca4465f3c772d77b864c9fc0405"
+  },
+  {
+   "id": "qtop_tknn_count",
+   "symbol": "share of unique tknn windows (q in [2,40])",
+   "value": 1.0,
+   "formula": "unique t in [-(q-1)/2, q/2] with r = q*s - p*t",
+   "source": "tknn_unique",
+   "statement_sha256": "4d02a83c466d8eaca713b9262cc4078009fe18497a47680e5c44ca659b9b4052"
+  }
+ ]
+}

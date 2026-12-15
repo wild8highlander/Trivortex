@@ -1,0 +1,29 @@
+{
+ "note": "сертифицированные константы Nlyap.lean (TRIVORTEX-N, файлы 7-12); statement_sha256 связывает запись с печатью",
+ "params": [
+  {
+   "id": "nlyap_log_perimeter",
+   "symbol": "logPerimeterSq(z0)",
+   "value": 2.111889370545689,
+   "formula": "log|z0-z1|^2 + log|z1-z2|^2 + log|z2-z0|^2 -- conserved",
+   "source": "logPerimeterSq_const",
+   "statement_sha256": "260ac42278c0052029e527ffbf912c9574365ee4925459ddc03b8a01d76beff6"
+  },
+  {
+   "id": "nlyap_gmean_bound",
+   "symbol": "exp(L0/3)",
+   "value": 2.021749293441835,
+   "formula": "geometric mean of squared sides -- side_confined",
+   "source": "side_confined",
+   "statement_sha256": "5ced98d0f07b0e8f9766179d3fef016ed40b9b76e24c2b1c1cde964bdf8e9a2b"
+  },
+  {
+   "id": "nlyap_centroid",
+   "symbol": "perimeterSq(z)",
+   "value": 6.799999999999999,
+   "formula": "3*sum|z_i|^2 - |sum z_i|^2 -- perimeterSq_centroid",
+   "source": "perimeterSq_centroid",
+   "statement_sha256": "fc041cdee3ff15d592c6bbf3912bf4b497c2a4c41288867342168af65e58ec20"
+  }
+ ]
+}

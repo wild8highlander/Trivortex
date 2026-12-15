@@ -1,0 +1,104 @@
+{
+ "note": "числовая лаборатория Thomson.lean: каждая запечатанная теорема из covers проверена на точную формулу в float64; max_abs_err -- максимум |lhs-rhs| по всей сетке; файл детерминирован",
+ "tolerance": 1e-09,
+ "all_pass": true,
+ "worst_residual": 1.2670634647017404e-11,
+ "checks": [
+  {
+   "id": "unity_algebra",
+   "covers": [
+    "unity_mod",
+    "unity_congr",
+    "unity_mul",
+    "unity_pow",
+    "unity_conj_inv",
+    "unity_inv",
+    "normSq_unity",
+    "unity_zero",
+    "unity_ne_one",
+    "unity_inj",
+    "unity_shift",
+    "unity_sub_ne_zero",
+    "exp_two_pi_I"
+   ],
+   "grid": "N in [2,32], m in {0,1,N/2,N-1,3N+5}",
+   "max_abs_err": 4.777360477947854e-15
+  },
+  {
+   "id": "sum_unity_geo",
+   "covers": [
+    "sum_unity_geo",
+    "sum_unity_zero",
+    "sum_unity_range_zero",
+    "sum_unity_icc",
+    "sum_shift",
+    "sum_inv_one",
+    "pair_inv_add",
+    "mod_shift_left",
+    "mod_shift_right",
+    "mod_shift_ne_zero"
+   ],
+   "grid": "N in [2,40], a in [1,3N)",
+   "max_abs_err": 4.531440749099841e-13
+  },
+  {
+   "id": "ring_coupling",
+   "covers": [
+    "ringCoup_eq",
+    "ringCoup_one",
+    "ringCoup_two",
+    "ringCoup_succ",
+    "ringCoup_zero",
+    "factor_geom",
+    "nGonAngle_add",
+    "vertexVel_eq",
+    "centerVel_zero",
+    "coupling_bound_iff",
+    "unstable_mode"
+   ],
+   "grid": "N in [3,12], m in [1,N)",
+   "max_abs_err": 4.7664655742347644e-14
+  },
+  {
+   "id": "mode_action",
+   "covers": [
+    "thomsonLin_mode",
+    "thomsonLin_split",
+    "centerLin_mode_two",
+    "centerLin_mode_ne_two",
+    "special_block_of_lin",
+    "ringLin_mode",
+    "coupling_bound_iff"
+   ],
+   "grid": "N in {3,5,7}, gamma in {-1,0.5}, c=0.7, all modes m in [1,N), FD central differences with Richardson extrapolation",
+   "max_abs_err": 1.2670634647017404e-11
+  },
+  {
+   "id": "block_spectra",
+   "covers": [
+    "abstractBlock_eig_iff",
+    "thomsonBlock_eig_iff",
+    "thomsonBlock_eig_iff'",
+    "centerBlock_eig_iff"
+   ],
+   "grid": "N in [3,12], gamma in {-2,-0.5,0,0.5,3}, c=0.7, exact numpy eig",
+   "max_abs_err": 7.165335092924329e-14
+  },
+  {
+   "id": "static_coupling",
+   "covers": [
+    "lin_term",
+    "ratio_sum",
+    "ringCoup_eq",
+    "unity_pow",
+    "unity_shift",
+    "mod_shift_left",
+    "mod_shift_right",
+    "mod_shift_ne_zero",
+    "pair_inv_add"
+   ],
+   "grid": "N in {3,5,8}, k in [0,N), m in [1,N)",
+   "max_abs_err": 1.0994474584322274e-14
+  }
+ ]
+}

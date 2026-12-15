@@ -1,0 +1,43 @@
+{
+ "note": "числовая лаборатория Chaos.lean: каждая запечатанная теорема из covers проверена на точную формулу в float64; max_abs_err -- максимум |lhs-rhs| по всей сетке; файл детерминирован",
+ "tolerance": 1e-09,
+ "all_pass": true,
+ "worst_residual": 6.661338147750939e-16,
+ "checks": [
+  {
+   "id": "invariants",
+   "covers": [
+    "impulse_const",
+    "impulse_deriv",
+    "angImp_const",
+    "angImp_deriv",
+    "impulse_three",
+    "angImp_three",
+    "impulse_value",
+    "angImp_value"
+   ],
+   "grid": "3 circulations x 3 states: d/dt M and d/dt I vanish pointwise",
+   "max_abs_err": 6.661338147750939e-16
+  },
+  {
+   "id": "pair_integrable",
+   "covers": [
+    "pair_distance_stationary"
+   ],
+   "grid": "G=(1,0.6), T=3, RK4 4000 steps",
+   "max_abs_err": 2.220446049250313e-16
+  },
+  {
+   "id": "collapse_curve",
+   "covers": [
+    "collapseCurve_hasDerivAt",
+    "collapseCurve_log_deriv",
+    "normSq_collapseCurve",
+    "eigenShape_distances_tendsto_zero",
+    "hasDerivAt_cast"
+   ],
+   "grid": "mu = 1+i, T = 1/(2*Im mu), kappa = 1/2 - T*Re(mu)*i, t = 0.21; collapse limit t -> T",
+   "max_abs_err": 5.095246377785861e-16
+  }
+ ]
+}
