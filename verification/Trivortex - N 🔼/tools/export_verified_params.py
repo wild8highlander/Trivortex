@@ -24,8 +24,20 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FILES = ["NGon", "NSide", "NCore", "NRoots", "NFlow", "Ring",
-         "Chaos", "Lagrange", "Spectra", "QTop", "NLyap", "Thomson"]
+FILES = [
+    "NGon",
+    "NSide",
+    "NCore",
+    "NRoots",
+    "NFlow",
+    "Ring",
+    "Chaos",
+    "Lagrange",
+    "Spectra",
+    "QTop",
+    "NLyap",
+    "Thomson",
+]
 TOLERANCE = 1e-9
 
 

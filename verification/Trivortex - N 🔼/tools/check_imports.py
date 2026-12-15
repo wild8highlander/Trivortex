@@ -28,9 +28,20 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-EXPECTED_ROOTS = ["NGon.lean", "NSide.lean", "NCore.lean", "NRoots.lean", "NFlow.lean", "Ring.lean",
-                  "Chaos.lean", "Lagrange.lean", "Spectra.lean", "QTop.lean", "NLyap.lean",
-                  "Thomson.lean"]
+EXPECTED_ROOTS = [
+    "NGon.lean",
+    "NSide.lean",
+    "NCore.lean",
+    "NRoots.lean",
+    "NFlow.lean",
+    "Ring.lean",
+    "Chaos.lean",
+    "Lagrange.lean",
+    "Spectra.lean",
+    "QTop.lean",
+    "NLyap.lean",
+    "Thomson.lean",
+]
 EXPECTED_TOOLCHAIN = "leanprover/lean4:v4.6.0"
 EXPECTED_MATHLIB_TAG = "v4.6.0"
 
@@ -53,8 +64,20 @@ def main() -> int:
     if "roots := #[" not in lakefile:
         problems.append("lakefile.lean: roots := #[...] не объявлен")
     else:
-        for stem in ("NGon", "NSide", "NCore", "NRoots", "NFlow", "Ring",
-                     "Chaos", "Lagrange", "Spectra", "QTop", "NLyap", "Thomson"):
+        for stem in (
+            "NGon",
+            "NSide",
+            "NCore",
+            "NRoots",
+            "NFlow",
+            "Ring",
+            "Chaos",
+            "Lagrange",
+            "Spectra",
+            "QTop",
+            "NLyap",
+            "Thomson",
+        ):
             if f"`{stem}" not in lakefile:
                 problems.append(f"lakefile.lean: корень `{stem} не объявлен")
     if "@[default_target]" not in lakefile:
