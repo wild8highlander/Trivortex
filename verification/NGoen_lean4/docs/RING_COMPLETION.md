@@ -14,7 +14,7 @@ SPDX-License-Identifier: LicenseRef-Proprietary-Wild8Highlander-1.0
 `Ring.lean` (1103 строки, namespace `TrivortexN.Ring`, только Mathlib) — классика
 Хавелока (1931) в форме вынужденного вращения. Главные результаты:
 
-* **`ringCoup_eq`** — замкнутая форма коэффициента связи мод:
+- **`ringCoup_eq`** — замкнутая форма коэффициента связи мод:
 
 ```lean
 theorem ringCoup_eq {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤ N - 1) :
@@ -25,14 +25,14 @@ theorem ringCoup_eq {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤
   по кольцу; индукция через `ringCoup_succ` с опорой на сдвинутую сумму
   **`sum_shift: ∑ u^(m·d)/(1−u^d) = m − (N+1)/2`**.
 
-* **`ringLin_mode`** — действие линеаризованной динамики на моду `m`: дрейфовый член
+- **`ringLin_mode`** — действие линеаризованной динамики на моду `m`: дрейфовый член
   `−i·ω·E_m(v)` плюс антиголоморфная связь с модой `2−m` силы `c·B(m)` — сопряжение
   через `conj` переворачивает индекс моды (механизм Хавелока).
 
-* **`ringBlock_eig_iff`** — спектральные значения блока Флоке пары `{m, 2−m}` —
+- **`ringBlock_eig_iff`** — спектральные значения блока Флоке пары `{m, 2−m}` —
   в точности решения `σ² + ω² = (c·B(m))²`.
 
-* **`ring_stable_iff`** — **порог Хавелока**: все спектральные значения всех блоков
+- **`ring_stable_iff`** — **порог Хавелока**: все спектральные значения всех блоков
   чисто мнимые ⟺ **`N ≤ 7`**; при `N ≥ 8` неустойчивая мода `m = N/2 + 1` строится
   явно (`unstable_mode`), арифметическое ядро — `coupling_bound_iff`:
   `max_m (N−m)(m−2) ≤ N−1 ⟺ N ≤ 7` (для `N = 7` максимум равен `N−1` ровно —
@@ -76,12 +76,12 @@ theorem ringCoup_eq {N : ℕ} (hN : 0 < N) {m : ℕ} (hm : 1 ≤ m) (hmN : m ≤
 
 ## Интеграция в пакет
 
-* `lakefile.lean`: `roots := #[NGon, NSide, NCore, NRoots, NFlow, Ring]`.
-* Гейты переведены на шестифайловый контракт (`FILES=(… Ring)` в `ci_gate.sh`,
+- `lakefile.lean`: `roots := #[NGon, NSide, NCore, NRoots, NFlow, Ring]`.
+- Гейты переведены на шестифайловый контракт (`FILES=(… Ring)` в `ci_gate.sh`,
   `EXPECTED_ROOTS` в `check_imports.py`, `FILES` в `export_verified_params.py`).
-* `docs/STATEMENTS.md` и `docs/DECLARATIONS.md` дополнены секциями Ring
+- `docs/STATEMENTS.md` и `docs/DECLARATIONS.md` дополнены секциями Ring
   (сгенерированы из источника и печати, без ручного текста).
-* README (EN/RU): шапка, бейджи, инвентарь, таймлайн и звезда верификации —
+- README (EN/RU): шапка, бейджи, инвентарь, таймлайн и звезда верификации —
   шестифайловые; устаревшие пути старой раскладки `trivortex_n/trivortex_n_lean4`
   исправлены на `verification/NGoen_lean4`.
 

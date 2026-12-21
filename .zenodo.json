@@ -1,0 +1,45 @@
+{
+  "title": "TRIVORTEX: The Three-Body (and N-Body) Problem in the Vortex Model with the Chaplygin Topological Integral",
+  "description": "<p><strong>TRIVORTEX</strong> is the working title of a research document by <strong>Isaev Iskhak Khamzatovich</strong> that studies the three-body (and N-body) problem through a vortex formulation with a Chaplygin topological integral <em>C_Ch = r²(θ̇ − q·A_θ)</em>. The executable document builds an L×L Hofstadter Hamiltonian with N embedded vortices, constructs a Lagrange-type closed-form rotating solution (<strong>Theorem 3.1</strong>: r_k(t) = √C_Ch·(1 + ε·cos(ωt + 2πk/3)), θ_k(t) = ωt + 2πk/3, ω = (2π/T)·e^(C_Ch/π)), and couples it to spectral statistics (GUE/GOE/Poisson), quantum-topological observables (Berry phase, Chern numbers, TKNN conductance), chaos diagnostics and real astronomical presets (Sun–Earth–Moon, α Centauri, Pluto–Charon–Nix), with an interactive 15-mode menu and a seven-format report engine. An <strong>independent verification ladder</strong> re-derives the core claims from scratch and certifies: the exact 2π/3 equilateral choreography and periodicity of the closed form (V1), the rigid Lagrange rotation at ω = 3Γ/(2πa²) (V2), and the conservation of the vortex integrals H, P, Q, I (V3–V4); the endpoint drift of the Chaplygin combination is recorded as a window-dependent diagnostic. Formerly released as “AB-Cloud Vortex System for N-Body Problem”; the physics and the 22-section structure are unchanged.</p>",
+  "creators": [
+    {
+      "name": "Isaev, Iskhak Khamzatovich",
+      "affiliation": "Independent researcher, Russia",
+      "orcid": "0009-0003-7299-0701"
+    }
+  ],
+  "keywords": [
+    "three-body-problem",
+    "N-body-problem",
+    "vortex-dynamics",
+    "point-vortex",
+    "Chaplygin-integral",
+    "topological-integral",
+    "Lagrange-solution",
+    "choreographic-solutions",
+    "relative-equilibria",
+    "Kirchhoff-equations",
+    "Hofstadter-Hamiltonian",
+    "Aharonov-Bohm",
+    "Theorem-3.1",
+    "TRIVORTEX",
+    "spectral-statistics",
+    "GUE",
+    "Berry-phase",
+    "Chern-number",
+    "Lyapunov-exponent",
+    "verification-ladder",
+    "reproducible-research",
+    "mathematical-physics",
+    "celestial-mechanics",
+    "open-science",
+    "laser-optics",
+    "Efimov-effect",
+    "optical-vortices",
+    "light-sail"
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.1"
+}

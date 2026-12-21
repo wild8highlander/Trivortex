@@ -53,7 +53,7 @@ milestone lands there at the next CI re-run. Reports:
 [![axiom](https://img.shields.io/badge/axiom-0-critical?style=for-the-badge&logo=lean)](Polyvortex.lean)
 
 <!-- ROW 2 — PROJECT VITALS -->
-[![Status](https://img.shields.io/badge/status-TW2%E2%80%93TW5%20landed%2C%20Theorem%20E%20proven-2EA043?style=for-the-badge&label=Release)](#18-roadmap--tw1tw5)
+[![Status](https://img.shields.io/badge/status-TW2%E2%80%93TW5%20landed%2C%20Theorem%20E%20proven-2EA043?style=for-the-badge&label=Release)](#18-roadmap--tw1tw5-closed)
 [![Artifact](https://img.shields.io/badge/artifact-3%2C212%20lines-1284BA?style=for-the-badge)](Polyvortex.lean)
 [![Declarations](https://img.shields.io/badge/declarations-138%20%28115%20thm%20%2B%2023%20def%29-9558B2?style=for-the-badge)](#appendix-a--declaration-census)
 [![Docstrings](https://img.shields.io/badge/docstrings-100%25%20%28138%2F138%29-2EA043?style=for-the-badge)](seal/docstring_baseline.json)
@@ -89,7 +89,7 @@ milestone lands there at the next CI re-run. Reports:
 15. [Housekeeping policy — what is committed and what is not](#15-housekeeping-policy--what-is-committed-and-what-is-not)
 16. [FAQ](#16-faq)
 17. [Troubleshooting](#17-troubleshooting)
-18. [Roadmap — TW1…TW5](#18-roadmap--tw1tw5)
+18. [Roadmap — TW1…TW5](#18-roadmap--tw1tw5-closed)
 19. [Contributing](#19-contributing)
 20. [Acknowledgments & credits](#20-acknowledgments--credits)
 21. [Citation, DOI & license](#21-citation-doi--license)
@@ -265,6 +265,7 @@ The engine room of Theorem E — four subsections, 60 declarations:
   into the iff. At `Γ = 1`, `R = 1`, `N = 8`: `S_5 = −9/2`, `β = −9/(4π)`,
   `Ω = 7/(4π)`, `λ = √2/π ≈ 0.4502` — exported to the numeric bridge as
   `havelock_witness_N8`.
+
 ### §5 Theorem E — the Havelock classification (PROVEN)
 
 `corotatingField`, `ring_fixed_point`, `ring_corotating_constant` — the co-rotating
@@ -467,7 +468,7 @@ parent monograph.
 of §1–§5. The gate `tools/axioms_gate.py` compiles the file and demands that each
 footprint be exactly
 
-```
+```text
 propext · Classical.choice · Quot.sound
 ```
 

@@ -57,7 +57,7 @@ markdownlint contract of the parent repository.
   single-harmonic reduction is preserved deliberately.
 - The multi-harmonic threshold family is exact algebra for M <= 3: the
   B2 boundary flips the sign of the minimum radial factor exactly at
-  C_Ch* = pi*ln(1 + E(rho)) for every registered profile.
+  C_Ch*= pi*ln(1 + E(rho)) for every registered profile.
 - The equilateral triangle carries ARBITRARY circulations as a relative
   equilibrium rotating about the circulation center with
   Omega = Gamma_tot/(6*pi*R^2) — certified against the raw Kirchhoff

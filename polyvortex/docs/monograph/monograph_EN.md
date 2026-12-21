@@ -561,7 +561,7 @@ any future profiles.
 |----------|-------|---------|
 | H2→H1 nesting (state + velocity) | $0.0$ (bit-for-bit) | PASS |
 | excursions vs the algebraic values | $4.8\cdot10^{-12}$ (bound $5.0\cdot10^{-10}$) | PASS |
-| threshold nesting $\rho = (1)$: $|C_{Ch}^* - \pi\ln 2|$ | $0.0$ | PASS |
+| threshold nesting $\rho = (1)$: $\|C_{Ch}^* - \pi\ln 2\|$ | $0.0$ | PASS |
 | min-factor sign at the threshold (4 profiles) | flips at every point | PASS |
 | D2 bridge: two methods | $3.1\cdot10^{-15}$ | PASS |
 | D2→D nesting (Lemma D) | $3.3\cdot10^{-15}$ | PASS |

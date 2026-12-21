@@ -70,7 +70,7 @@ bash tools/ci_gate.sh          # гейт 2 скомпилирует NGon.lean �
 
 ## Что в пакете
 
-```
+```text
 trivortex_n/
 ├── trivortex_n_lean4/
 │   ├── NGon.lean                 — артефакт: файл 1/5 (660 строк, 33 декларации)

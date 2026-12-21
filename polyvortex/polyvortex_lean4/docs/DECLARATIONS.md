@@ -7,7 +7,7 @@ SPDX-License-Identifier: LicenseRef-Proprietary-Wild8Highlander-1.0
 
 ## §0 — Private helpers  (12 declarations)
 
-### `private `sum_range_shift_one`
+### `private`sum_range_shift_one`
 
 ```lean
 private theorem sum_range_shift_one (f : ℕ → M) (n : ℕ) : ∑ m in Finset.range n, f (m + 1) = ∑ m in Finset.range n, f m + f n - f 0
@@ -15,7 +15,7 @@ private theorem sum_range_shift_one (f : ℕ → M) (n : ℕ) : ∑ m in Finset.
 
 Shifting the index of a `range`-sum by one.
 
-### `private `sum_rot_shift`
+### `private`sum_rot_shift`
 
 ```lean
 private theorem sum_rot_shift (f : ℕ → M) (N : ℕ) : ∑ j in Finset.range N, f ((j + 1) % N) = ∑ j in Finset.range N, f j
@@ -23,7 +23,7 @@ private theorem sum_rot_shift (f : ℕ → M) (N : ℕ) : ∑ j in Finset.range 
 
 The index translation `m ↦ (m + 1) % N` is summation-invariant.
 
-### `private `sum_rot`
+### `private`sum_rot`
 
 ```lean
 private theorem sum_rot (N : ℕ) : ∀ (c : ℕ) (f : ℕ → M), ∑ j in Finset.range N, f ((j + c) % N) = ∑ j in Finset.range N, f j
@@ -31,7 +31,7 @@ private theorem sum_rot (N : ℕ) : ∀ (c : ℕ) (f : ℕ → M), ∑ j in Fins
 
 The index translation `m ↦ (m + c) % N` is summation-invariant.
 
-### `private `sum_range_reflect_aux`
+### `private`sum_range_reflect_aux`
 
 ```lean
 private theorem sum_range_reflect_aux (f : ℕ → M) : ∀ n : ℕ, ∑ m in Finset.range n, f ((n - 1) - m) = ∑ m in Finset.range n, f m
@@ -39,7 +39,7 @@ private theorem sum_range_reflect_aux (f : ℕ → M) : ∀ n : ℕ, ∑ m in Fi
 
 Reflecting the index of a `range`-sum, `m ↦ (n−1)−m`.
 
-### `private `sum_erase_zero`
+### `private`sum_erase_zero`
 
 ```lean
 private theorem sum_erase_zero (f : ℕ → M) {N k : ℕ} (hk : k ∈ Finset.range N) : ∑ j in (Finset.range N).erase k, f j = ∑ j in Finset.range N, (if j = k then 0 else f j)
@@ -47,7 +47,7 @@ private theorem sum_erase_zero (f : ℕ → M) {N k : ℕ} (hk : k ∈ Finset.ra
 
 A single erased point contributes zero to the full `range`-sum.
 
-### `private `conj_mul'`
+### `private`conj_mul'`
 
 ```lean
 private theorem conj_mul' (a b : ℂ) : star (a * b) = star a * star b
@@ -55,7 +55,7 @@ private theorem conj_mul' (a b : ℂ) : star (a * b) = star a * star b
 
 Complex conjugation is multiplicative (`star_mul'`).
 
-### `private `conj_sub'`
+### `private`conj_sub'`
 
 ```lean
 private theorem conj_sub' (a b : ℂ) : star (a - b) = star a - star b
@@ -63,7 +63,7 @@ private theorem conj_sub' (a b : ℂ) : star (a - b) = star a - star b
 
 Complex conjugation is additive over differences.
 
-### `private `conj_pow'`
+### `private`conj_pow'`
 
 ```lean
 private theorem conj_pow' (a : ℂ) : ∀ n : ℕ, star (a ^ n) = (star a) ^ n
@@ -71,7 +71,7 @@ private theorem conj_pow' (a : ℂ) : ∀ n : ℕ, star (a ^ n) = (star a) ^ n
 
 Complex conjugation commutes with natural powers (`star_pow`).
 
-### `private `conj_conj'`
+### `private`conj_conj'`
 
 ```lean
 private theorem conj_conj' (z : ℂ) : star (star z) = z
@@ -79,7 +79,7 @@ private theorem conj_conj' (z : ℂ) : star (star z) = z
 
 Double conjugation is the identity (`star_involutive`).
 
-### `private `normSq_mul'`
+### `private`normSq_mul'`
 
 ```lean
 private theorem normSq_mul' (a b : ℂ) : (Complex.normSq (a * b) : ℂ) = (Complex.normSq a : ℂ) * (Complex.normSq b : ℂ)
@@ -87,7 +87,7 @@ private theorem normSq_mul' (a b : ℂ) : (Complex.normSq (a * b) : ℂ) = (Comp
 
 `normSq` of a product, as a `ℂ`-valued identity.
 
-### `private `normSq_ofReal'`
+### `private`normSq_ofReal'`
 
 ```lean
 private theorem normSq_ofReal' (r : ℝ) : (Complex.normSq ((r : ℂ)) : ℂ) = ((r * r : ℝ) : ℂ)
@@ -95,7 +95,7 @@ private theorem normSq_ofReal' (r : ℝ) : (Complex.normSq ((r : ℂ)) : ℂ) = 
 
 `normSq` of a real scalar, as a `ℂ`-valued identity.
 
-### `private `normSq_ne_zero'`
+### `private`normSq_ne_zero'`
 
 ```lean
 private theorem normSq_ne_zero' {z : ℂ} (h : z ≠ 0) : Complex.normSq z ≠ 0
@@ -105,7 +105,7 @@ A nonzero complex number has nonzero `normSq`.
 
 ## §1 — Theorem A: the regular `N`-gon ring is an exact solution  (28 declarations)
 
-### `noncomputable `rootExp`
+### `noncomputable`rootExp`
 
 ```lean
 noncomputable def rootExp (N : ℕ) : ℂ
@@ -113,7 +113,7 @@ noncomputable def rootExp (N : ℕ) : ℂ
 
 The canonical primitive `N`-th root of unity `exp(2πi/N)`.
 
-### `noncomputable `ringPos`
+### `noncomputable`ringPos`
 
 ```lean
 noncomputable def ringPos (R : ℝ) (ζ : ℂ) (k : ℕ) : ℂ
@@ -121,7 +121,7 @@ noncomputable def ringPos (R : ℝ) (ζ : ℂ) (k : ℕ) : ℂ
 
 The `k`-th vertex of the regular `N`-gon ring of radius `R` with root `ζ`.
 
-### `noncomputable `ringOmega`
+### `noncomputable`ringOmega`
 
 ```lean
 noncomputable def ringOmega (γ : ℝ) (R : ℝ) (N : ℕ) : ℝ
@@ -129,7 +129,7 @@ noncomputable def ringOmega (γ : ℝ) (R : ℝ) (N : ℕ) : ℝ
 
 The Kirchhoff angular rate of the regular `N`-gon ring of radius `R`.
 
-### `noncomputable `kirchhoff`
+### `noncomputable`kirchhoff`
 
 ```lean
 noncomputable def kirchhoff (γ : ℝ) (z : ℕ → ℂ) (N : ℕ) (k : ℕ) : ℂ
@@ -137,7 +137,7 @@ noncomputable def kirchhoff (γ : ℝ) (z : ℕ → ℂ) (N : ℕ) (k : ℕ) : �
 
 The Kirchhoff point-vortex field: the velocity of vertex `k` induced by the other vertices of the configuration `z`.
 
-### `private `mod_add_zero_eq`
+### `private`mod_add_zero_eq`
 
 ```lean
 private theorem mod_add_zero_eq {N j k : ℕ} (hj : j < N) (hk : k < N) (_hkle : k ≤ N) (h : (j + (N - k)) % N = 0) : j = k
@@ -145,7 +145,7 @@ private theorem mod_add_zero_eq {N j k : ℕ} (hj : j < N) (hk : k < N) (_hkle :
 
 If `(j + (N−k)) % N = 0` with `j, k < N` then `j = k`.
 
-### `private `mod_self'`
+### `private`mod_self'`
 
 ```lean
 private theorem mod_self' {N k : ℕ} (hkle : k ≤ N) : (k + (N - k)) % N = 0
@@ -153,7 +153,7 @@ private theorem mod_self' {N k : ℕ} (hkle : k ≤ N) : (k + (N - k)) % N = 0
 
 `k + (N − k)` reduces to `0` modulo `N`.
 
-### `private `mod_add_eq_self`
+### `private`mod_add_eq_self`
 
 ```lean
 private theorem mod_add_eq_self {N k d : ℕ} (hk : k < N) (hd1 : 1 ≤ d) (hdN : d < N) (h : (k + d) % N = k) : False
@@ -161,7 +161,7 @@ private theorem mod_add_eq_self {N k d : ℕ} (hk : k < N) (hd1 : 1 ≤ d) (hdN 
 
 If `(k + d) % N = k` then `d` is a positive multiple of `N`; with `1 ≤ d < N` this is absurd.
 
-### `private `mul_pred_mod`
+### `private`mul_pred_mod`
 
 ```lean
 private theorem mul_pred_mod {N d : ℕ} (hd1 : 1 ≤ d) (hdN : d < N) : (d * (N - 1)) % N = (N - d) % N
@@ -177,7 +177,7 @@ theorem root_ne_zero {ζ : ℂ} {N : ℕ} (hN : N ≠ 0) (h1 : ζ ^ N = 1) : ζ 
 
 A nonzero exponent of a root of unity keeps the root nonzero.
 
-### `private `normSq_pow'`
+### `private`normSq_pow'`
 
 ```lean
 private theorem normSq_pow' (a : ℂ) : ∀ n : ℕ, (Complex.normSq (a ^ n) : ℂ) = (Complex.normSq a : ℂ) ^ n | 0 => by simp | n + 1 => by rw [pow_succ, pow_succ, normSq_mul', normSq_pow' a n] /-- For a nonnegative real `x`, `x ^ N = 1` with `N ≠ 0` forces `x = 1`. -/ private theorem real_pow_eq_one_of_nonneg {x : ℝ} (hx : 0 ≤ x) {N : ℕ} (hN : N ≠ 0) (h : x ^ N = 1) : x = 1
@@ -185,7 +185,7 @@ private theorem normSq_pow' (a : ℂ) : ∀ n : ℕ, (Complex.normSq (a ^ n) : �
 
 `normSq` of a natural power, as a `ℂ`-valued identity.
 
-### `private `real_pow_eq_one_of_nonneg`
+### `private`real_pow_eq_one_of_nonneg`
 
 ```lean
 private theorem real_pow_eq_one_of_nonneg {x : ℝ} (hx : 0 ≤ x) {N : ℕ} (hN : N ≠ 0) (h : x ^ N = 1) : x = 1
@@ -217,7 +217,7 @@ theorem ringPos_sub_ringPos {R : ℝ} {ζ : ℂ} {N : ℕ} (h1 : ζ ^ N = 1) {k 
 
 On the ring, the difference of two vertices factors through `1 − ζ^d`.
 
-### `private `ring_term`
+### `private`ring_term`
 
 ```lean
 private theorem ring_term {R : ℝ} {ζ : ℂ} {N : ℕ} (hN : N ≠ 0) (h1 : ζ ^ N = 1) (hprim : ∀ m ∈ Finset.Ico 1 N, ζ ^ m ≠ 1) (hR : R ≠ 0) {k j : ℕ} (hk : k < N) (hj : j < N) (hjk : j ≠ k) : Complex.I * (ringPos R ζ k - ringPos R ζ j) / ((Complex.normSq (ringPos R ζ k - ringPos R ζ j) : ℝ) : ℂ) = Complex.I / (R : ℂ) * ζ ^ k * (1 - ζ ^ (N - ((j + (N - k)) % N)))⁻¹
@@ -225,7 +225,7 @@ private theorem ring_term {R : ℝ} {ζ : ℂ} {N : ℕ} (hN : N ≠ 0) (h1 : ζ
 
 The pair velocity of the ring, in geometric form: the vertex pair at cyclic distance `d = (j + (N−k)) % N ∈ [1, N−1]` contributes `iζ^k/(R(1−ζ^{N−d}))`.
 
-### `private `roots_pair_core`
+### `private`roots_pair_core`
 
 ```lean
 private theorem roots_pair_core {x y : ℂ} (hxy : x * y = 1) (_hx0 : x ≠ 0) (hx1 : x ≠ 1) : 1 / (1 - x) + 1 / (1 - y) = 1
@@ -265,7 +265,7 @@ theorem normSq_exp_I_mul (θ : ℝ) : Complex.normSq (Complex.exp (Complex.I * �
 
 The complex exponential of a purely imaginary number lies on the unit circle.
 
-### `noncomputable `ringOrbit`
+### `noncomputable`ringOrbit`
 
 ```lean
 noncomputable def ringOrbit (R : ℝ) (ζ : ℂ) (ω : ℝ) (t : ℝ) (k : ℕ) : ℂ
@@ -331,7 +331,7 @@ The ring rotates forward for forward circulation.
 
 ## §2 — Theorem B: the admissibility threshold of the pulsating ansatz  (9 declarations)
 
-### `noncomputable `eps`
+### `noncomputable`eps`
 
 ```lean
 noncomputable def eps (C : ℝ) : ℝ
@@ -339,7 +339,7 @@ noncomputable def eps (C : ℝ) : ℝ
 
 The pulsation depth of the Chaplygin ansatz.
 
-### `noncomputable `rClosed`
+### `noncomputable`rClosed`
 
 ```lean
 noncomputable def rClosed (C ω : ℝ) (N : ℕ) (t : ℝ) (k : ℕ) : ℝ
@@ -347,7 +347,7 @@ noncomputable def rClosed (C ω : ℝ) (N : ℕ) (t : ℝ) (k : ℕ) : ℝ
 
 The pulsating radius of the ansatz at vertex `k` (the phase is common to all vertices).
 
-### `noncomputable `thetaClosed`
+### `noncomputable`thetaClosed`
 
 ```lean
 noncomputable def thetaClosed (ω : ℝ) (t : ℝ) (k : ℕ) : ℝ
@@ -405,7 +405,7 @@ At the threshold `C = π ln 2` the pulsation touches zero once per period and st
 
 ## §3 — Lemma C: no pulsating ring can ride the Kirchhoff field  (6 declarations)
 
-### `noncomputable `radialForm`
+### `noncomputable`radialForm`
 
 ```lean
 noncomputable def radialForm (v z : ℂ) : ℝ
@@ -413,7 +413,7 @@ noncomputable def radialForm (v z : ℂ) : ℝ
 
 The radial component of a velocity at a point (up to the positive factor `|z|`; its vanishing is the exact `ṙ = 0` condition).
 
-### `noncomputable `pulsPos`
+### `noncomputable`pulsPos`
 
 ```lean
 noncomputable def pulsPos (r θ : ℝ → ℝ) (N : ℕ) (t : ℝ) (k : ℕ) : ℂ
@@ -455,7 +455,7 @@ theorem lemmaC_H1_reduction {C ω : ℝ} (hC : 0 < C) (hω : ω ≠ 0) (hε : ep
 
 ## §4 — Lemma D: the cycle-averaged Kirchhoff rate of the pulsation  (18 declarations)
 
-### `noncomputable `pulsRadius`
+### `noncomputable`pulsRadius`
 
 ```lean
 noncomputable def pulsRadius (R ε ω t : ℝ) : ℝ
@@ -463,7 +463,7 @@ noncomputable def pulsRadius (R ε ω t : ℝ) : ℝ
 
 The pulsating radius of the symmetric H1 kinematics.
 
-### `noncomputable `avgKinFreq`
+### `noncomputable`avgKinFreq`
 
 ```lean
 noncomputable def avgKinFreq (γ R ε ω : ℝ) (N : ℕ) : ℝ
@@ -487,7 +487,7 @@ theorem lemmaD_omega_independent {γ R ε ω : ℝ} (hω : ω ≠ 0) (hR : R ≠
 
 **Lemma D, frequency independence.** The cycle average factors into the ring rate times an ε-only shape factor.
 
-### `private `abs_lt_one_of_sq_lt_one`
+### `private`abs_lt_one_of_sq_lt_one`
 
 ```lean
 private theorem abs_lt_one_of_sq_lt_one {ε : ℝ} (hε : ε ^ 2 < 1) : |ε| < 1
@@ -495,7 +495,7 @@ private theorem abs_lt_one_of_sq_lt_one {ε : ℝ} (hε : ε ^ 2 < 1) : |ε| < 1
 
 A nonnegative square below one has a root below one.
 
-### `private `sqrt_pos'`
+### `private`sqrt_pos'`
 
 ```lean
 private theorem sqrt_pos' {a : ℝ} (h : 0 < a) : 0 < Real.sqrt a
@@ -503,7 +503,7 @@ private theorem sqrt_pos' {a : ℝ} (h : 0 < a) : 0 < Real.sqrt a
 
 A positive real has a positive square root.
 
-### `noncomputable `poissonG`
+### `noncomputable`poissonG`
 
 ```lean
 noncomputable def poissonG (ε φ : ℝ) : ℝ
@@ -511,7 +511,7 @@ noncomputable def poissonG (ε φ : ℝ) : ℝ
 
 The half-angle form of the Poisson antiderivative.
 
-### `private `cos_half_tan`
+### `private`cos_half_tan`
 
 ```lean
 private theorem cos_half_tan {φ : ℝ} (hφ : φ ∈ Set.Ioo (-(Real.pi)) Real.pi) : Real.cos φ = (1 - Real.tan (φ / 2) ^ 2) / (1 + Real.tan (φ / 2) ^ 2)
@@ -519,7 +519,7 @@ private theorem cos_half_tan {φ : ℝ} (hφ : φ ∈ Set.Ioo (-(Real.pi)) Real.
 
 The half-angle identity for the cosine.
 
-### `private `one_add_eps_cos_ne_zero`
+### `private`one_add_eps_cos_ne_zero`
 
 ```lean
 private theorem one_add_eps_cos_ne_zero {ε : ℝ} (hε : ε ^ 2 < 1) (φ : ℝ) : (1 + ε * Real.cos φ) ≠ 0
@@ -527,7 +527,7 @@ private theorem one_add_eps_cos_ne_zero {ε : ℝ} (hε : ε ^ 2 < 1) (φ : ℝ)
 
 The Poisson denominator never vanishes for `ε² < 1`.
 
-### `private `poisson_cont`
+### `private`poisson_cont`
 
 ```lean
 private theorem poisson_cont {ε : ℝ} (hε : ε ^ 2 < 1) : Continuous fun φ : ℝ => 1 / (1 + ε * Real.cos φ)
@@ -535,7 +535,7 @@ private theorem poisson_cont {ε : ℝ} (hε : ε ^ 2 < 1) : Continuous fun φ :
 
 The Poisson integrand is continuous.
 
-### `private `arctan_add_arctan_inv`
+### `private`arctan_add_arctan_inv`
 
 ```lean
 private theorem arctan_add_arctan_inv {k : ℝ} (hk : 0 < k) : Real.arctan k + Real.arctan (k⁻¹) = Real.pi / 2
@@ -543,7 +543,7 @@ private theorem arctan_add_arctan_inv {k : ℝ} (hk : 0 < k) : Real.arctan k + R
 
 The half-angle antiderivative pair: `arctan k + arctan(k⁻¹) = π/2`.
 
-### `private `hasDerivAt_poissonG`
+### `private`hasDerivAt_poissonG`
 
 ```lean
 private theorem hasDerivAt_poissonG {ε : ℝ} (hε : ε ^ 2 < 1) {φ : ℝ} (hφ : φ ∈ Set.Ioo (-(Real.pi)) Real.pi) : HasDerivAt (poissonG ε) (1 / (1 + ε * Real.cos φ)) φ
@@ -551,7 +551,7 @@ private theorem hasDerivAt_poissonG {ε : ℝ} (hε : ε ^ 2 < 1) {φ : ℝ} (h�
 
 On `(-π, π)` the half-angle antiderivative differentiates to the Poisson integrand.
 
-### `private `poisson_ftc`
+### `private`poisson_ftc`
 
 ```lean
 private theorem poisson_ftc {ε : ℝ} (hε : ε ^ 2 < 1) {b : ℝ} (hb : b < Real.pi) (hb0 : 0 ≤ b) : ∫ φ in (0 : ℝ)..b, 1 / (1 + ε * Real.cos φ) = poissonG ε b - poissonG ε 0
@@ -559,7 +559,7 @@ private theorem poisson_ftc {ε : ℝ} (hε : ε ^ 2 < 1) {b : ℝ} (hb : b < Re
 
 The closed FTC on `[0, b]` for `0 ≤ b < π`.
 
-### `private `sq_neg`
+### `private`sq_neg`
 
 ```lean
 private theorem sq_neg (a : ℝ) : (-a) ^ 2 = a ^ 2
@@ -567,7 +567,7 @@ private theorem sq_neg (a : ℝ) : (-a) ^ 2 = a ^ 2
 
 The square of a negated real equals the square.
 
-### `private `poisson_half`
+### `private`poisson_half`
 
 ```lean
 private theorem poisson_half {ε : ℝ} (hε : ε ^ 2 < 1) : ∫ φ in (0 : ℝ)..Real.pi, 1 / (1 + ε * Real.cos φ) = Real.pi / Real.sqrt (1 - ε ^ 2)
@@ -625,7 +625,7 @@ theorem zinv_mul (m : ℕ) : zinv N ζ m * ζ ^ m = 1
 
 `zinv N ζ m` is the multiplicative inverse of `ζ ^ m`.
 
-### `private `normSq_pow_eq`
+### `private`normSq_pow_eq`
 
 ```lean
 private theorem normSq_pow_eq (z : ℂ) : ∀ n : ℕ, Complex.normSq (z ^ n) = Complex.normSq z ^ n | 0 => by simp | n + 1 => by rw [pow_succ, pow_succ, Complex.normSq_mul, normSq_pow_eq z n] /-- Conjugate of a power of the root is the inverse power. -/ theorem star_zeta_pow (m : ℕ) : star (ζ ^ m) = zinv N ζ m
@@ -649,7 +649,7 @@ theorem mul_one_sub_sum_range (w : ℂ) : ∀ n : ℕ, (1 - w) * ∑ k in Finset
 
 Telescoping identity for finite geometric sums.
 
-### `private `key_mod_eq`
+### `private`key_mod_eq`
 
 ```lean
 private theorem key_mod_eq (m : ℕ) : ((N - m % N) % N + m) % N = 0
@@ -681,7 +681,7 @@ theorem fourier_orth (n m : ℕ) : ∑ k in Finset.range N, star (ζ ^ (n * k)) 
 
 Fourier orthogonality over a full period.
 
-### `noncomputable `fmode`
+### `noncomputable`fmode`
 
 ```lean
 noncomputable def fmode (u : ℕ → ℂ) (n : ℕ) : ℂ
@@ -705,7 +705,7 @@ def havSig (N n : ℕ) : ℕ
 
 The Havelock mode-coupling index `σ n = (2 − n) mod N` — the involution pairing Fourier modes of the ring linearization.
 
-### `private `two_add_mod`
+### `private`two_add_mod`
 
 ```lean
 private theorem two_add_mod (N : ℕ) (hN3 : 3 ≤ N) : (2 + N) % N = 2
@@ -713,7 +713,7 @@ private theorem two_add_mod (N : ℕ) (hN3 : 3 ≤ N) : (2 + N) % N = 2
 
 `(2 + N) % N = 2` for `3 ≤ N`.
 
-### `private `one_add_mod`
+### `private`one_add_mod`
 
 ```lean
 private theorem one_add_mod (N : ℕ) (hN2 : 2 ≤ N) : (N + 1) % N = 1
@@ -729,7 +729,7 @@ theorem havSig_inv (N : ℕ) (hN3 : 3 ≤ N) (n : ℕ) (hn : n < N) : havSig N (
 
 The Havelock involution is an involution on mode indices: `σ(σ n) = n` for `n < N`.
 
-### `noncomputable `havS`
+### `noncomputable`havS`
 
 ```lean
 noncomputable def havS (N : ℕ) (ζ : ℂ) (m : ℕ) : ℂ
@@ -737,7 +737,7 @@ noncomputable def havS (N : ℕ) (ζ : ℂ) (m : ℕ) : ℂ
 
 The Havelock block sum `S_m = ∑_{d=1}^{N−1} (1 − ζ^{md})/(1 − ζ^d)²` — the per-mode coupling strength of the ring linearization.
 
-### `noncomputable `havC`
+### `noncomputable`havC`
 
 ```lean
 noncomputable def havC (N : ℕ) (ζ : ℂ) (t : ℕ) : ℂ
@@ -745,7 +745,7 @@ noncomputable def havC (N : ℕ) (ζ : ℂ) (t : ℕ) : ℂ
 
 The partial Havelock sum `C_t = ∑_{d=1}^{N−1} ζ^{td}/(1 − ζ^d)`; `S_m` telescopes through the `C_t`.
 
-### `private `sum_Ico1`
+### `private`sum_Ico1`
 
 ```lean
 private theorem sum_Ico1 {f : ℕ → ℂ} : ∑ d in Finset.Ico 1 N, f d = ∑ m in Finset.range (N - 1), f (m + 1)
@@ -753,7 +753,7 @@ private theorem sum_Ico1 {f : ℕ → ℂ} : ∑ d in Finset.Ico 1 N, f d = ∑ 
 
 `Ico 1 N`-sums reindex as `range (N−1)`-sums.
 
-### `private `castReal_sub`
+### `private`castReal_sub`
 
 ```lean
 private theorem castReal_sub {a b : ℕ} (h : b ≤ a) : (((a - b : ℕ) : ℝ) : ℂ) = (((a : ℕ) : ℝ) : ℂ) - (((b : ℕ) : ℝ) : ℂ)
@@ -777,7 +777,7 @@ theorem havC_one (hN2 : 2 ≤ N) (h1 : ζ ^ N = 1) (hprim : ∀ m ∈ Finset.Ico
 
 `C_1 = −(N−1)/2`.
 
-### `private `sum_range_zero_Ico`
+### `private`sum_range_zero_Ico`
 
 ```lean
 private theorem sum_range_zero_Ico {f : ℕ → ℂ} (hN1 : 1 ≤ N) : ∑ k in Finset.range N, f k = f 0 + ∑ d in Finset.Ico 1 N, f d
@@ -833,7 +833,7 @@ theorem havS_sym (hN2 : 2 ≤ N) (h1 : ζ ^ N = 1) (hprim : ∀ m ∈ Finset.Ico
 
 `S` is invariant under the mode involution: `S_{σ n} = S_{n mod N}`.
 
-### `private `int_prod_bound`
+### `private`int_prod_bound`
 
 ```lean
 private theorem int_prod_bound (N k l : ℕ) (hN7 : N ≤ 7) (hsum : k + l = N - 2) : k * l ≤ N - 1
@@ -849,7 +849,7 @@ theorem havS_real_sq (hN2 : 2 ≤ N) (hN7 : N ≤ 7) (h1 : ζ ^ N = 1) (hprim : 
 
 **The threshold bound.** For `N ≤ 7` every block sum of a primitive root is real with square controlled by the Kirchhoff window: `S_m · conj S_m = r²` with `r² ≤ ((N−1)/2)²` (equality `r = (N−1)/2` at `m = 1`).
 
-### `noncomputable `corotLin`
+### `noncomputable`corotLin`
 
 ```lean
 noncomputable def corotLin (γ R : ℝ) (N : ℕ) (ζ : ℂ) (u : ℕ → ℂ) (k : ℕ) : ℂ
@@ -857,7 +857,7 @@ noncomputable def corotLin (γ R : ℝ) (N : ℕ) (ζ : ℂ) (u : ℕ → ℂ) (
 
 The linearization of the co-rotating Kirchhoff field at the regular ring: the first-order Havelock layer `u ↦ D(k)(u)` in co-rotating coordinates.
 
-### `private `ringPos_eq`
+### `private`ringPos_eq`
 
 ```lean
 private theorem ringPos_eq (R : ℝ) (ζ : ℂ) (k : ℕ) : ringPos R ζ k = (R : ℂ) * ζ ^ k
@@ -865,7 +865,7 @@ private theorem ringPos_eq (R : ℝ) (ζ : ℂ) (k : ℕ) : ringPos R ζ k = (R 
 
 `ringPos` unfolds to the radius times the power of the root.
 
-### `private `starI'`
+### `private`starI'`
 
 ```lean
 private theorem starI' : star Complex.I = -Complex.I
@@ -873,7 +873,7 @@ private theorem starI' : star Complex.I = -Complex.I
 
 `star` is conjugation on the ring constants.
 
-### `private `starR'`
+### `private`starR'`
 
 ```lean
 private theorem starR' (r : ℝ) : star (r : ℂ) = (r : ℂ)
@@ -881,7 +881,7 @@ private theorem starR' (r : ℝ) : star (r : ℂ) = (r : ℂ)
 
 `star` fixes the real scalars inside `ℂ`.
 
-### `private `star_CR`
+### `private`star_CR`
 
 ```lean
 private theorem star_CR (R : ℝ) : star (Complex.I * (R : ℂ)) = -(Complex.I * (R : ℂ))
@@ -905,7 +905,7 @@ theorem corotLin_add (γ R : ℝ) (N : ℕ) (ζ : ℂ) (u v : ℕ → ℂ) (k : 
 
 `corotLin` is additive.
 
-### `private `hnegI`
+### `private`hnegI`
 
 ```lean
 private theorem hnegI : (-Complex.I) * Complex.I = 1
@@ -913,7 +913,7 @@ private theorem hnegI : (-Complex.I) * Complex.I = 1
 
 The two factors of `i` cancel: `(-i) * i = 1`.
 
-### `private `imul_neg_I`
+### `private`imul_neg_I`
 
 ```lean
 private theorem imul_neg_I (x : ℂ) : Complex.I * (-(Complex.I * x)) = x
@@ -929,7 +929,7 @@ theorem corotLin_orbit_kernel (γ R : ℝ) (N : ℕ) (hN : 2 ≤ N) (ζ : ℂ) (
 
 **TW3 (kernel certificate).** The orbit direction `i·ringPos` lies in the kernel of the ring linearization — the exact linear source of the W4 noise-floor degeneracy (the doubled zero eigenvalue).
 
-### `private `mod_shift_add`
+### `private`mod_shift_add`
 
 ```lean
 private theorem mod_shift_add (N d k : ℕ) (hdN : d ≤ N) (hk : k < N) : ((k + N - d) % N + d) % N = k
@@ -937,7 +937,7 @@ private theorem mod_shift_add (N d k : ℕ) (hdN : d ≤ N) (hk : k < N) : ((k +
 
 Adding `d` after the shift-reversal returns the original index.
 
-### `private `mod_shift_sub`
+### `private`mod_shift_sub`
 
 ```lean
 private theorem mod_shift_sub (N d j : ℕ) (hdN : d ≤ N) (hj : j < N) : ((j + d) % N + N - d) % N = j
@@ -945,7 +945,7 @@ private theorem mod_shift_sub (N d j : ℕ) (hdN : d ≤ N) (hj : j < N) : ((j +
 
 Adding `N - d` after the forward shift returns the original index.
 
-### `private `sum_range_shift`
+### `private`sum_range_shift`
 
 ```lean
 private theorem sum_range_shift (hN : N ≠ 0) (d : ℕ) (hd : d < N) {F : ℕ → ℂ} : ∑ k in Finset.range N, F ((k + N - d) % N) = ∑ j in Finset.range N, F j
@@ -1033,7 +1033,7 @@ def havelockStable (γ R : ℝ) (N : ℕ) (ζ : ℂ) : Prop
 
 **Havelock stability (TW5):** every spectral value of the `N`-periodic pair layer of the co-rotating linearization has nonpositive real part.
 
-### `private `corotLin_zero`
+### `private`corotLin_zero`
 
 ```lean
 private theorem corotLin_zero (γ R : ℝ) (N : ℕ) (ζ : ℂ) (k : ℕ) : corotLin γ R N ζ (fun _ => (0:ℂ)) k = 0
@@ -1049,7 +1049,7 @@ theorem havelockStable_small (γ R : ℝ) (hN3 : 3 ≤ N) (hN7 : N ≤ 7) (ζ : 
 
 **TW5 (small-ring stability).** For `3 ≤ N ≤ 7` the co-rotating linearization of the regular ring is Havelock-stable.
 
-### `private `zeta_zinv_pow`
+### `private`zeta_zinv_pow`
 
 ```lean
 private theorem zeta_zinv_pow (hN : N ≠ 0) (h1 : ζ ^ N = 1) (a c k : ℕ) : ζ ^ (c * k) * zinv N ζ (a * k) = ζ ^ (((c % N + N - a % N) % N) * k)
@@ -1057,7 +1057,7 @@ private theorem zeta_zinv_pow (hN : N ≠ 0) (h1 : ζ ^ N = 1) (a c k : ℕ) : �
 
 Swapped form of `zinv_mul_zeta_pow`: `ζ^{c·k}·zinv(a·k) = ζ^{((c % N + N − a % N) % N)·k}`.
 
-### `private `zinv_shift`
+### `private`zinv_shift`
 
 ```lean
 private theorem zinv_shift (hN : N ≠ 0) (h1 : ζ ^ N = 1) (j k d : ℕ) (hdN : d < N) : zinv N ζ (j * ((k + N - d) % N)) = zinv N ζ (j * k) * ζ ^ (j * d)
@@ -1083,7 +1083,7 @@ The canonical root lies on the unit circle.
 
 ## §5 — Theorem E: the co-rotating linearization and the Havelock classification  (5 declarations)
 
-### `noncomputable `corotatingField`
+### `noncomputable`corotatingField`
 
 ```lean
 noncomputable def corotatingField (γ ω : ℝ) (z : ℕ → ℂ) (N : ℕ) (k : ℕ) : ℂ

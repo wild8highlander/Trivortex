@@ -51,7 +51,7 @@ Reports: [program completion](docs/PROGRAM_COMPLETION.md) ·
 [![axiom](https://img.shields.io/badge/axiom-0-critical?style=for-the-badge&logo=lean)](NGon.lean)
 
 <!-- ROW 2 — PROJECT VITALS -->
-[![Status](https://img.shields.io/badge/status-6%2F6%20landed-2EA043?style=for-the-badge&label=Release)](#11-milestone-timeline--the-five-file-program)
+[![Status](https://img.shields.io/badge/status-6%2F6%20landed-2EA043?style=for-the-badge&label=Release)](#11-milestone-timeline--the-five-file-program--the-stability-capstone)
 [![Artifact](https://img.shields.io/badge/artifact-6%20files%20%C2%B7%20176%20theorems-1284BA?style=for-the-badge)](NGon.lean)
 [![Declarations](https://img.shields.io/badge/declarations-227%20%28176%20thm%20%2B%2051%20def%29-9558B2?style=for-the-badge)](#appendix-a--declaration-census)
 [![Docstrings](https://img.shields.io/badge/docstrings-100%25-2EA043?style=for-the-badge)](seal/docstring_baseline.json)
@@ -80,7 +80,7 @@ Reports: [program completion](docs/PROGRAM_COMPLETION.md) ·
 8. [Complete file inventory — every file, in detail](#8-complete-file-inventory--every-file-in-detail)
 9. [Build, run, CI](#9-build-run-ci)
 10. [Reproducibility pins](#10-reproducibility-pins)
-11. [Milestone timeline — the five-file program](#11-milestone-timeline--the-five-file-program)
+11. [Milestone timeline — the five-file program](#11-milestone-timeline--the-five-file-program--the-stability-capstone)
 12. [The verification constellation](#12-the-verification-constellation)
 13. [Gallery — the certified objects, animated](#13-gallery--the-certified-objects-animated)
 14. [Housekeeping policy — what is committed and what is not](#14-housekeeping-policy--what-is-committed-and-what-is-not)
@@ -102,7 +102,7 @@ from Mathlib only, nothing from the root module. File 1/5's certified layers:
 
 | layer | statement | status |
 |---|---|---|
-| **§1 kernel algebra** | `ker w = w/|w|²` multiplicative; the `(x, y)`-bridges `ker_re_I`, `ker_im_I` tie the complex kernel to the planar Kirchhoff convention | **proven, sealed** |
+| **§1 kernel algebra** | `ker w = w/\|w\|²` multiplicative; the `(x, y)`-bridges`ker_re_I`,`ker_im_I` tie the complex kernel to the planar Kirchhoff convention | **proven, sealed** |
 | **§2 roots of unity** | `unity_mod/inv/ne_one`; the **pairing identity** `ker_pair`; the **core finite sum** `sum_ker_unity = (N−1)/2` | **proven, sealed** |
 | **§3 main theorem** | `nGon_field_eq`: the Kirchhoff field at every vertex is the rigid rotation `ω·I·z_k` with **`ω = Γ(N−1)/(4πR²)`** | **proven, sealed** |
 | **§3 uniqueness (forced)** | `nGon_omega_forced`: any steady-rotation frequency `ν` must equal `nGonOmega g R N` | **proven, sealed** |
@@ -227,7 +227,7 @@ and the artifact proves — for **every** `k`, with the constant **computed, not
 
 | step | theorem | content |
 |---|---|---|
-| 1 | `ker_mul`, `ker_re_I`, `ker_im_I` | the kernel `w/|w|²` is multiplicative up to normalization; `I·ker` decomposes into the planar `(x, y)` components — the bridge to the root module's convention |
+| 1 | `ker_mul`, `ker_re_I`, `ker_im_I` | the kernel `w/\|w\|²` is multiplicative up to normalization; `I·ker` decomposes into the planar `(x, y)` components — the bridge to the root module's convention |
 | 2 | `normSq_unity`, `unity_mod`, `unity_inv`, `unity_ne_one` | roots of unity sit on the unit circle, depend only on the residue, `u_{N−m} = u_m⁻¹`, and are non-trivial for `1 ≤ m < N` |
 | 3 | `ker_pair` ★ | **the pairing identity**: `ker(1−u_m) + ker(1−u_{N−m}) = 1` — conjugate legs of the sum cancel to the constant 1 |
 | 4 | `sum_ker_unity` ★ | **the core finite sum**: `Σ_{m≠0} ker(1−u_m) = (N−1)/2` — proven by pairing plus the re-index `m ↦ N−m` (`Finset.sum_nbij`) |

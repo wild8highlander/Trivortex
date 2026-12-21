@@ -257,11 +257,11 @@
 
 ### Section narrative
 
-* **§1 (6 definitions).** The object layer of the stability file: the coupling coefficient `ringCoup`, the scaled rate `ringOmega`, the linearization `ringLin` and the Floquet predicate `ringBlockEig`.
-* **§2–§3 (17 theorems).** The roots-of-unity toolkit and the three finite sums — the geometric sum `sum_unity_icc = −1`, the pairing sum `sum_inv_one = (N−1)/2` and the shifted sum `sum_shift = m − (N+1)/2` — the engine of everything that follows.
-* **§4 (6 theorems).** The closed form **`ringCoup_eq`: B(m) = (N−m)(2−m)/2** — by induction through `ringCoup_succ` — and the mode-pairing symmetry `ringCoup_pair`.
-* **§5 (4 theorems).** The mode action: mode `m` maps to a drift term plus the anti-holomorphic coupling to mode `2−m` with strength `c·B(m)` (`ringLin_mode`).
-* **§6 (2 theorems).** The Floquet block of `{m, 2−m}` has spectral values exactly solving `σ² + ω² = (c·B(m))²` (`ringBlock_eig_iff`).
-* **§7 (3 theorems).** The Havelock threshold: all spectral values purely imaginary ⟺ **N ≤ 7** (`ring_stable_iff`), with the explicit unstable mode `m = N/2 + 1` for `N ≥ 8` (`unstable_mode`).
+- **§1 (6 definitions).** The object layer of the stability file: the coupling coefficient `ringCoup`, the scaled rate `ringOmega`, the linearization `ringLin` and the Floquet predicate `ringBlockEig`.
+- **§2–§3 (17 theorems).** The roots-of-unity toolkit and the three finite sums — the geometric sum `sum_unity_icc = −1`, the pairing sum `sum_inv_one = (N−1)/2` and the shifted sum `sum_shift = m − (N+1)/2` — the engine of everything that follows.
+- **§4 (6 theorems).** The closed form **`ringCoup_eq`: B(m) = (N−m)(2−m)/2** — by induction through `ringCoup_succ` — and the mode-pairing symmetry `ringCoup_pair`.
+- **§5 (4 theorems).** The mode action: mode `m` maps to a drift term plus the anti-holomorphic coupling to mode `2−m` with strength `c·B(m)` (`ringLin_mode`).
+- **§6 (2 theorems).** The Floquet block of `{m, 2−m}` has spectral values exactly solving `σ² + ω² = (c·B(m))²` (`ringBlock_eig_iff`).
+- **§7 (3 theorems).** The Havelock threshold: all spectral values purely imaginary ⟺ **N ≤ 7** (`ring_stable_iff`), with the explicit unstable mode `m = N/2 + 1` for `N ≥ 8` (`unstable_mode`).
 
 *Generated from the source; do not edit by hand.*

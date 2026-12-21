@@ -52,7 +52,7 @@ sha256, 40 директив `#print axioms`, ноль `sorry`, ноль `axiom`,
 [![axiom](https://img.shields.io/badge/axiom-0-critical?style=for-the-badge&logo=lean)](Polyvortex.lean)
 
 <!-- ROW 2 — PROJECT VITALS -->
-[![Status](https://img.shields.io/badge/status-TW2%E2%80%93TW5%20landed%2C%20Theorem%20E%20proven-2EA043?style=for-the-badge&label=Release)](#18-дорожная-карта--tw1tw5)
+[![Status](https://img.shields.io/badge/status-TW2%E2%80%93TW5%20landed%2C%20Theorem%20E%20proven-2EA043?style=for-the-badge&label=Release)](#18-дорожная-карта--tw1tw5-закрыта)
 [![Artifact](https://img.shields.io/badge/artifact-3%2C212%20lines-1284BA?style=for-the-badge)](Polyvortex.lean)
 [![Declarations](https://img.shields.io/badge/declarations-138%20%28115%20thm%20%2B%2023%20def%29-9558B2?style=for-the-badge)](#приложение-a--ценз-деклараций)
 [![Docstrings](https://img.shields.io/badge/docstrings-100%25%20%28138%2F138%29-2EA043?style=for-the-badge)](seal/docstring_baseline.json)
@@ -88,7 +88,7 @@ sha256, 40 директив `#print axioms`, ноль `sorry`, ноль `axiom`,
 15. [Политика чистоты — что коммитится, а что нет](#15-политика-чистоты--что-коммитится-а-что-нет)
 16. [FAQ](#16-faq)
 17. [Устранение неполадок](#17-устранение-неполадок)
-18. [Дорожная карта — TW1…TW5](#18-дорожная-карта--tw1tw5)
+18. [Дорожная карта — TW1…TW5](#18-дорожная-карта--tw1tw5-закрыта)
 19. [Участие в проекте](#19-участие-в-проекте)
 20. [Благодарности](#20-благодарности)
 21. [Цитирование, DOI и лицензия](#21-цитирование-doi-и-лицензия)
@@ -465,7 +465,7 @@ normSq-simp-леммы может переименовать рефактори�
 публичную теорему §1–§5. Гейт `tools/axioms_gate.py` компилирует файл и требует,
 чтобы каждый футпринт был в точности
 
-```
+```text
 propext · Classical.choice · Quot.sound
 ```
 

@@ -22,14 +22,14 @@ The Extended Edition v2.0.0 doubles the evidence base without touching a single 
 
 1. Abstract
 2. 1. Introduction and historical context
-3. 2. Physical formulation
-4. 3. Mathematical model
-5. 4. Connection to the TRIVORTEX framework
-6. 5. Numerical method
-7. 6. Results and analysis
-8. 7. Discussion
-9. 8. Conclusions
-10. 9. References
+3. 1. Physical formulation
+4. 1. Mathematical model
+5. 1. Connection to the TRIVORTEX framework
+6. 1. Numerical method
+7. 1. Results and analysis
+8. 1. Discussion
+9. 1. Conclusions
+10. 1. References
 11. Appendix A. Parameter table
 12. Appendix B. Reproduction
 13. Appendix C. Glossary
