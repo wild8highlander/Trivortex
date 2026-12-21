@@ -18,6 +18,9 @@ identifiers:
     value: "10.5281/zenodo.21825393"
     description: "Zenodo Concept DOI (all versions)"
   - type: url
+    value: "https://github.com/wild8highlander/Trivortex/releases/tag/TrivortexV"
+    description: "GitHub release tagged TrivortexV - the citable snapshot of this version (2026-11-13)"
+  - type: url
     value: "https://github.com/wild8highlander/Trivortex"
     description: "GitHub repository URL"
   - type: url
@@ -79,8 +82,8 @@ keywords:
   - celestial-mechanics
   - open-science
 license-url: "https://github.com/wild8highlander/Trivortex/blob/main/LICENSE.md"
-version: "1.0.1"
-date-released: "2026-10-07"
+version: "1.0.0"
+date-released: "2026-11-13"
 preferred-citation:
   type: article
   authors:

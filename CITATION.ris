@@ -1,0 +1,23 @@
+TY  - COMP
+AU  - Isaev, Iskhak Khamzatovich
+TI  - TRIVORTEX: The Three-Body (and N-Body) Problem in the Vortex Model with the Chaplygin Topological Integral
+PY  - 2026
+DA  - 2026-11-13
+VL  - 1.0.0
+PB  - Zenodo
+DO  - 10.5281/zenodo.21825394
+UR  - https://github.com/wild8highlander/Trivortex
+KW  - three-body problem
+KW  - N-body problem
+KW  - vortex dynamics
+KW  - Chaplygin integral
+KW  - Lagrange solution
+KW  - choreographic solutions
+KW  - Kirchhoff equations
+KW  - mathematical physics
+KW  - celestial mechanics
+KW  - reproducible research
+AB  - TRIVORTEX studies the three-body (and N-body) problem through a vortex formulation with a Chaplygin topological integral. The executable document builds an L-by-L Hofstadter Hamiltonian with embedded vortices, constructs a Lagrange-type closed-form rotating solution (Theorem 3.1), and couples it to spectral statistics, quantum-topological observables, chaos diagnostics and real astronomical presets. An independent verification ladder re-derives the core claims from scratch and certifies the equilateral choreography, the rigid Lagrange rotation and the conservation of the vortex integrals.
+LA  - eng
+N1  - ORCID: 0009-0003-7299-0701. Concept DOI (all versions): 10.5281/zenodo.21825393. Release tagged TrivortexV on GitHub (2026-11-13). License: LicenseRef-Proprietary-Wild8Highlander-1.0 (see LICENSE.md in the repository)
+ER  -

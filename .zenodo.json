@@ -38,8 +38,56 @@
     "optical-vortices",
     "light-sail"
   ],
+  "license": {
+    "id": "LicenseRef-Proprietary-Wild8Highlander-1.0"
+  },
+  "language": "eng",
+  "communities": [
+    {
+      "identifier": "zenodo"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/wild8highlander/Trivortex/tree/TrivortexV",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://wild8highlander.github.io/Trivortex",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-11-13",
   "upload_type": "software",
   "access_right": "open",
-  "language": "eng",
-  "version": "1.0.1"
+  "contributors": [
+    {
+      "name": "Isaev, Iskhak Khamzatovich",
+      "affiliation": "Independent researcher, Russia",
+      "orcid": "0009-0003-7299-0701",
+      "type": "ContactPerson"
+    }
+  ],
+  "grants": [],
+  "references": [
+    {
+      "raw_reference": "Isaev, I.K. (2026). TRIVORTEX: The Three-Body (and N-Body) Problem in the Vortex Model with the Chaplygin Topological Integral. Independent Research. DOI: 10.5281/zenodo.21825394"
+    },
+    {
+      "raw_reference": "Chenciner, A., Montgomery, R. (2000). A remarkable periodic solution of the three-body problem in the case of equal masses. Annals of Mathematics, 152(3), 881-901."
+    },
+    {
+      "raw_reference": "Lagrange, J.-L. (1772). Essai sur le probleme des trois corps."
+    },
+    {
+      "raw_reference": "Chaplygin, S.A. Selected works on mechanics of liquids and gases (vortex invariants)."
+    },
+    {
+      "raw_reference": "Kirchhoff, G. (1876). Vorlesungen ueber mathematische Physik: Mechanik (point-vortex dynamics)."
+    }
+  ],
+  "notes": "ORCID: https://orcid.org/0009-0003-7299-0701. Concept DOI (all versions): 10.5281/zenodo.21825393. Version DOI: 10.5281/zenodo.21825394. Version 1.0.0 corresponds to the GitHub release tagged TrivortexV (published 2026-11-13) — the first public, citable snapshot of the TRIVORTEX research program: the executable three-body vortex document, the independent verification ladder V1-V4, twelve companion studies (TRX-01..12) with bilingual monographs (PDF + DOCX, RU and EN), orbital animations and the GitHub Pages documentation site."
 }
