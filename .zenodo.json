@@ -49,7 +49,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/wild8highlander/Trivortex/tree/v1.0.1",
+      "identifier": "https://github.com/wild8highlander/Trivortex/tree/TrivortexV",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
@@ -59,8 +59,8 @@
       "scheme": "url"
     }
   ],
-  "version": "1.0.1",
-  "publication_date": "2026-10-07",
+  "version": "1.0.0",
+  "publication_date": "2026-11-13",
   "upload_type": "software",
   "access_right": "open",
   "contributors": [
@@ -89,5 +89,5 @@
       "raw_reference": "Kirchhoff, G. (1876). Vorlesungen ueber mathematische Physik: Mechanik (point-vortex dynamics)."
     }
   ],
-  "notes": "ORCID: https://orcid.org/0009-0003-7299-0701. Concept DOI (all versions): 10.5281/zenodo.21825393. Version DOI: 10.5281/zenodo.21825394. Version 1.0.0 is the first public release of the TRIVORTEX research program: the executable three-body vortex document, the independent verification ladder V1-V4, twelve companion studies (TRX-01..12) with bilingual monographs (PDF + DOCX, RU and EN), orbital animations and the GitHub Pages documentation site."
+  "notes": "ORCID: https://orcid.org/0009-0003-7299-0701. Concept DOI (all versions): 10.5281/zenodo.21825393. Version DOI: 10.5281/zenodo.21825394. Version 1.0.0 corresponds to the GitHub release tagged TrivortexV (published 2026-11-13) — the first public, citable snapshot of the TRIVORTEX research program: the executable three-body vortex document, the independent verification ladder V1-V4, twelve companion studies (TRX-01..12) with bilingual monographs (PDF + DOCX, RU and EN), orbital animations and the GitHub Pages documentation site."
 }
