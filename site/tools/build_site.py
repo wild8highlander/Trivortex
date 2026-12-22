@@ -11,6 +11,7 @@ that GitHub Pages serves without a build step.
 Usage:
     python3 docs/tools/build_site.py
 """
+
 from __future__ import annotations
 
 import pathlib
@@ -211,9 +212,7 @@ def build() -> int:
             ("TRIVORTEX", "The three-body problem in the vortex model."),
         )
         nav = "\n    ".join(
-            '<a href="{h}"{c}>{t}</a>'.format(
-                h=h, t=t, c=' class="active"' if h == slug else ""
-            )
+            '<a href="{h}"{c}>{t}</a>'.format(h=h, t=t, c=' class="active"' if h == slug else "")
             for h, t, _ in NAV
         )
         body = frag.read_text(encoding="utf-8").rstrip()
@@ -221,7 +220,9 @@ def build() -> int:
         page_js = PAGES / (slug.replace(".html", ".js"))
         if page_js.exists():
             extra = f'<script type="module" src="assets/js/pages/{page_js.name}"></script>'
-        html = SHELL.format(title=title, description=description, slug=slug, nav=nav, body=body, extra=extra)
+        html = SHELL.format(
+            title=title, description=description, slug=slug, nav=nav, body=body, extra=extra
+        )
         (SITE / slug).write_text(html, encoding="utf-8")
         print(f"built {slug} ({len(html):,} bytes)")
 

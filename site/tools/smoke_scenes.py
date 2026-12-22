@@ -10,6 +10,7 @@ js/viz3d.js and are served straight from the repository root.
 Usage:
     python3 docs/tools/smoke_scenes.py
 """
+
 from __future__ import annotations
 
 import functools

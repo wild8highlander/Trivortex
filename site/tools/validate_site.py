@@ -11,6 +11,7 @@ Usage:
     python3 docs/tools/validate_site.py
     python3 docs/tools/validate_site.py --pages index.html,theory.html
 """
+
 from __future__ import annotations
 
 import argparse
@@ -168,8 +169,7 @@ def main(argv=None) -> int:
                     before = tab.evaluate(
                         "() => document.querySelectorAll('[data-scene] canvas').length"
                     )
-                    tab.evaluate(
-                        """async () => {
+                    tab.evaluate("""async () => {
                             const step = Math.round(window.innerHeight * 0.6);
                             for (let i = 0; i < 80; i++) {
                                 const h = document.body.scrollHeight;
@@ -179,8 +179,7 @@ def main(argv=None) -> int:
                                 await new Promise(r => setTimeout(r, 240));
                             }
                             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-                        }"""
-                    )
+                        }""")
                     tab.wait_for_timeout(3000)
                     after = tab.evaluate(
                         "() => document.querySelectorAll('[data-scene] canvas').length"
@@ -188,8 +187,7 @@ def main(argv=None) -> int:
                     if after == before:
                         break
 
-                stats = tab.evaluate(
-                    """() => {
+                stats = tab.evaluate("""() => {
                         const canvases = Array.from(document.querySelectorAll('canvas'));
                         const h1 = document.querySelector('h1');
                         return {
@@ -206,8 +204,7 @@ def main(argv=None) -> int:
                                 mono: document.fonts.check('16px "JetBrains Mono"'),
                             },
                         };
-                    }"""
-                )
+                    }""")
                 canvases = tab.evaluate(CANVAS_PROBE)
                 tab.screenshot(path=str(shots / page.replace(".html", ".png")))
                 blank = [
