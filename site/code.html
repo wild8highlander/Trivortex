@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code — the 22-section document — TRIVORTEX</title>
+<meta name="description" content="One physics kernel in three language mirrors, an interactive fifteen-mode menu and a seven-format report engine.">
+<meta name="author" content="Isaev Iskhak Khamzatovich">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRIVORTEX">
+<meta property="og:title" content="Code — the 22-section document — TRIVORTEX">
+<meta property="og:description" content="One physics kernel in three language mirrors, an interactive fifteen-mode menu and a seven-format report engine.">
+<meta property="og:image" content="https://wild8highlander.github.io/Trivortex/assets/img/social-preview.png">
+<meta property="og:url" content="https://wild8highlander.github.io/Trivortex/code.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-trivortex.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="16" cy="16" r="11" stroke-opacity=".55"/><ellipse cx="16" cy="16" rx="11" ry="4.2"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(60 16 16)"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(120 16 16)"/>
+      </g></svg>TRIVORTEX</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="main"><a href="index.html">Overview</a>
+    <a href="vortex-model.html">Model</a>
+    <a href="theory.html">Theory</a>
+    <a href="theorem-3-1.html">Theorem 3.1</a>
+    <a href="visualizations.html">3D Atlas</a>
+    <a href="choreographies.html">Choreographies</a>
+    <a href="verification.html">Verification</a>
+    <a href="system-presets.html">Presets</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="code.html" class="active">Code</a></nav>
+  </div>
+</header>
+<main>
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Code</div>
+    <h1 style="margin-top:0">The 22-section document</h1>
+    <p class="lead measure">One physics kernel in three language mirrors, an interactive fifteen-mode menu and
+    a seven-format report engine. Clone, run it, and the whole apparatus is one menu away.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid">
+      <div class="card reveal"><h3>trivortex_core.py</h3><p class="small">English (default) — the canonical
+        document; identical physics in all three mirrors.</p></div>
+      <div class="card reveal"><h3>trivortex_core_ru.py</h3><p class="small">Russian mirror — the same
+        22-section structure, the author's working language.</p></div>
+      <div class="card reveal"><h3>trivortex_core_en.py</h3><p class="small">English mirror — the same
+        22-section structure, the citation language.</p></div>
+    </div>
+
+    <h2 style="margin-top:40px">The section map</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>№</th><th>Section</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1</td><td>Imports and dependencies</td><td>numpy / scipy / matplotlib stack, optional mpmath, font and DPI configuration.</td></tr>
+          <tr><td class="mono">2</td><td>Constants and global configuration</td><td>SI constants (G, ħ, k<sub>B</sub>, c, e), RMT reference values, the Config class with all tunable parameters.</td></tr>
+          <tr><td class="mono">3</td><td>Data structures</td><td>Result containers: ChaplyginResults, RMTResults, TopologicalResults, AdvancedRMTResults, ChaosResults.</td></tr>
+          <tr><td class="mono">4</td><td>Hamiltonian construction</td><td>L×L Hofstadter matrix with N<sub>v</sub> embedded vortices: Peierls + AB phases, charge-weighted core potential, Hermitian symmetrisation.</td></tr>
+          <tr><td class="mono">5</td><td><strong>Analytical solution (Theorem 3.1)</strong></td><td>The closed form r<sub>k</sub>(t), θ<sub>k</sub>(t), the frequency ω and the amplitude ε, and the Chaplygin combination C<sub>Ch</sub>.</td></tr>
+          <tr><td class="mono">6</td><td>Chaplygin conservation verification</td><td>The Section-6 procedure: C<sub>Ch</sub>(t) recorded along the closed form over [0, 100·T] with the endpoint-drift diagnostic.</td></tr>
+          <tr><td class="mono">7</td><td>Spectral statistics (GUE / GOE / Poisson)</td><td>Polynomial unfolding, the ⟨r⟩ statistic, manual KS tests against the reference CDFs, ensemble verdict.</td></tr>
+          <tr><td class="mono">8</td><td>Zeta zeros and Montgomery test</td><td>The first 50 Riemann ζ-zeros as a reference spectrum; the Montgomery pair-correlation test against the model spectrum.</td></tr>
+          <tr><td class="mono">9</td><td>Quantum version with topological qubits</td><td>The quantised vortex model: topological qubit states and braiding-style operations.</td></tr>
+          <tr><td class="mono">10</td><td>Real system presets</td><td>Sun–Earth–Moon, α Centauri, Pluto–Charon–Nix: masses, distances and periods as ready configurations.</td></tr>
+          <tr><td class="mono">11</td><td>High-resolution plot generation</td><td>300-dpi figures: the analytical solution, spectra, phase diagrams.</td></tr>
+          <tr><td class="mono">12</td><td>Report generation</td><td>One data model, seven formats: TXT, MD, HTML, CSV, JSON, DOCX, PDF.</td></tr>
+          <tr><td class="mono">13</td><td>Comprehensive test functions</td><td>In-document self-tests for the analytic and spectral layers.</td></tr>
+          <tr><td class="mono">14</td><td>Interactive menu</td><td>The 15-mode console menu: verification suites, presets, reports, plots, cross-correlations.</td></tr>
+          <tr><td class="mono">15</td><td>Main entry point</td><td>The interactive driver and the banner.</td></tr>
+          <tr><td class="mono">16</td><td>Berry phase calculation</td><td>The Berry phase along parameter loops in the vortex background.</td></tr>
+          <tr><td class="mono">17</td><td>Chern number computation</td><td>The Fukui–Hatsugai–Suzuki lattice method for the Chern numbers.</td></tr>
+          <tr><td class="mono">18</td><td>TKNN Hall conductance</td><td>Topological transport from the Chern markers.</td></tr>
+          <tr><td class="mono">19</td><td>Dirac cone analysis</td><td>Locating and fitting the Dirac points in the band structure.</td></tr>
+          <tr><td class="mono">20</td><td>Spectral form factor</td><td>K(t) diagnostics with the GUE ramp/plateau comparison.</td></tr>
+          <tr><td class="mono">21</td><td>Number variance and IPR</td><td>Σ²(L) spectral rigidity and the inverse-participation-ratio localisation measure.</td></tr>
+          <tr><td class="mono">22</td><td>Lyapunov exponent + permutation test</td><td>The chaos layer: divergence of nearby trajectories and permutation entropy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-top:0">The fifteen menu modes</h2>
+    <p class="lead measure">Every mode writes artifacts, not just console output — results land in
+    <span class="mono">code/outputs/</span> as JSON protocols and 300-dpi plots.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mode</th><th>Name</th><th>What it does</th><th>Writes</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1</td><td>Full verification</td><td>Runs the complete internal test battery end to end</td><td>reports + plots</td></tr>
+          <tr><td class="mono">2</td><td>Chaplygin conservation</td><td>Section-6 check of the topological integral along the closed form</td><td>JSON + report</td></tr>
+          <tr><td class="mono">3</td><td>RMT statistics</td><td>⟨r⟩ against GUE / GOE / Poisson across lattice sizes</td><td>JSON + plots</td></tr>
+          <tr><td class="mono">4</td><td>Montgomery test</td><td>Pair-correlation comparison against the ζ zeros</td><td>JSON + report</td></tr>
+          <tr><td class="mono">5</td><td>Quantum suite</td><td>Berry phases and topological qubits across flux values</td><td>JSON + plots</td></tr>
+          <tr><td class="mono">6</td><td>Real systems</td><td>The astronomical presets through the model</td><td>JSON + report</td></tr>
+          <tr><td class="mono">7</td><td>Hamiltonian spectrum</td><td>Builds the Hofstadter matrix, prints the leading eigenvalues</td><td>—</td></tr>
+          <tr><td class="mono">8</td><td>Analytical solution</td><td>Verifies the Theorem 3.1 closed form point by point</td><td>report</td></tr>
+          <tr><td class="mono">9</td><td>Custom N-vortex</td><td>Runs the N-vortex simulation for any N<sub>v</sub> ≥ 3</td><td>plots</td></tr>
+          <tr><td class="mono">10</td><td>Generate reports</td><td>The seven-format report engine over the latest results</td><td>TXT/MD/HTML/CSV/JSON/DOCX/PDF</td></tr>
+          <tr><td class="mono">11</td><td>Generate plots</td><td>The full 300-dpi figure set</td><td>PNG</td></tr>
+          <tr><td class="mono">12</td><td>Topological suite</td><td>Berry / Chern / TKNN observables</td><td>JSON + plots</td></tr>
+          <tr><td class="mono">13</td><td>Advanced RMT</td><td>Spectral form factor, IPR, number variance</td><td>JSON + plots</td></tr>
+          <tr><td class="mono">14</td><td>Chaos suite</td><td>Lyapunov exponents + permutation entropy</td><td>JSON + plots</td></tr>
+          <tr><td class="mono">15</td><td>Cross-correlations</td><td>Correlation matrix across the observable channels</td><td>matrix printout</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note blue" style="margin-top:24px">
+      <div class="note-title">EOF-safe</div>
+      <p>The menu is EOF-safe: piping input, closing the terminal or pressing Ctrl-D exits cleanly instead of
+      raising a traceback.</p>
+    </div>
+
+    <h2 style="margin-top:40px">Quick start</h2>
+    <div class="split">
+      <div class="reveal">
+        <pre><code>git clone https://github.com/wild8highlander/Trivortex.git
+cd Trivortex
+pip install numpy scipy matplotlib mpmath
+
+python3 code/trivortex_core_en.py     # the interactive document
+python3 verification/trivortex/python/verify.py --preset quick
+python3 -m pytest verification/tests/ -v</code></pre>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>The report engine</h3>
+          <p class="small">One data model, seven writers: TXT, MD, HTML, CSV, JSON, DOCX and PDF. Every mode can
+          emit any of them, so a result can leave the program as a terminal table, a spreadsheet, a web page or
+          a typeset document without a second piece of code.</p>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <a class="btn" href="https://github.com/wild8highlander/Trivortex/tree/main/code">The code tree</a>
+          <a class="btn" href="verification.html">The ladder</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="footer-title">TRIVORTEX</div>
+        <p class="small muted">The three-body (and N-body) problem in the vortex model — a research
+        document with a verification ladder, by Isaev Iskhak Khamzatovich. Every number on this site is
+        computed live in the browser from the same equations the repository certifies.</p>
+        <p class="small mono" style="color:var(--gold-l)">DOI 10.5281/zenodo.21825394</p>
+        <div class="badge-row" style="margin-top:14px">
+          <span class="pill"><b>22</b> sections</span>
+          <span class="pill"><b>220</b> tests</span>
+          <span class="pill"><b>12</b> studies</span>
+          <span class="pill"><b>8</b> ports</span>
+        </div>
+      </div>
+      <div>
+        <strong>Model</strong><br>
+        <a href="vortex-model.html">Vortex model</a><br>
+        <a href="theory.html">Theory — full derivations</a><br>
+        <a href="theorem-3-1.html">Theorem 3.1</a><br>
+        <a href="choreographies.html">Choreographies</a><br>
+        <a href="system-presets.html">Real system presets</a>
+      </div>
+      <div>
+        <strong>Program</strong><br>
+        <a href="visualizations.html">3D Atlas</a><br>
+        <a href="verification.html">Verification V1–V4</a><br>
+        <a href="research.html">Research lab</a><br>
+        <a href="publications.html">Publications</a><br>
+        <a href="code.html">Code — 22 sections</a><br>
+        <a href="citation.html">Citation &amp; DOI</a><br>
+        <a href="license.html">License</a>
+      </div>
+    </div>
+    <p class="small footer-bottom">© 2026 Isaev Iskhak Khamzatovich · Concept DOI 10.5281/zenodo.21825393 ·
+    License IPL-RP-1.0 · <a href="https://github.com/wild8highlander/Trivortex">github.com/wild8highlander/Trivortex</a></p>
+  </div>
+</footer>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+
+</body>
+</html>

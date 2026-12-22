@@ -1,0 +1,90 @@
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Real system presets</div>
+    <h1 style="margin-top:0">Six real systems through the model</h1>
+    <p class="lead measure">The document ships six astronomical presets — real masses, distances and periods
+    pushed through the vortex model to see what the parameter scales do to the closed form. They are
+    <strong>anchors, not ephemerides</strong>: the model is not a description of planetary motion.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split-wide-right">
+      <div class="reveal">
+        <div class="viewer viewer-16" data-scene="system" data-bloom="0.6"></div>
+        <div class="viewer-bar">
+          <label>Preset</label>
+          <select data-param="id">
+            <option value="sem">Sun–Earth–Moon</option>
+            <option value="acen">α Centauri</option>
+            <option value="pcn">Pluto–Charon–Nix</option>
+            <option value="emi">Earth–Moon–ISS</option>
+            <option value="jio">Jupiter–Io–Europa</option>
+            <option value="ste">Saturn–Titan–Enceladus</option>
+          </select>
+        </div>
+        <p class="small muted" style="margin-top:12px">Distances are log-compressed so that every preset stays
+        legible; the readout shows the true values in SI units.</p>
+      </div>
+      <div class="reveal">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Preset</th><th>Bodies</th><th>Mass ratio</th></tr></thead>
+            <tbody>
+              <tr><td>Sun–Earth–Moon</td><td>Sun, Earth, Moon</td><td class="mono">1 : 3.0e-6 : 3.7e-8</td></tr>
+              <tr><td>α Centauri</td><td>α Cen A, α Cen B, Proxima</td><td class="mono">1 : 0.84 : 0.23</td></tr>
+              <tr><td>Pluto–Charon–Nix</td><td>Pluto, Charon, Nix</td><td class="mono">1 : 0.12 : 4e-6</td></tr>
+              <tr><td>Earth–Moon–ISS</td><td>Earth, Moon, ISS</td><td class="mono">1 : 0.012 : 7e-20</td></tr>
+              <tr><td>Jupiter–Io–Europa</td><td>Jupiter, Io, Europa</td><td class="mono">1 : 4.7e-5 : 2.5e-5</td></tr>
+              <tr><td>Saturn–Titan–Enceladus</td><td>Saturn, Titan, Enceladus</td><td class="mono">1 : 2.4e-4 : 2e-7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note amber" style="margin-top:18px">
+          <div class="note-title">Scope</div>
+          <p>TRIVORTEX is a model study. These presets show what happens when real parameter scales enter the
+          vortex equations — they are not a simulation of those systems, and the ladder deliberately keeps
+          them out of the certified core.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-top:0">What the preset computes</h2>
+    <div class="split">
+      <div class="reveal">
+        <p>For each preset the document forms the effective mass scale, the effective radius and the effective
+        period, then evaluates the closed form's frequency and the Chaplygin constant at that scale:</p>
+        <div class="eq">$$
+          \omega = \frac{2\pi}{T}\,e^{\mathcal{C}_{\mathrm{Ch}}/\pi},
+          \qquad
+          \mathcal{C}_{\mathrm{Ch}} = r_{\mathrm{eff}}^{2}\bigl(\omega - qA_\theta\bigr),
+          \qquad A_\theta = \frac{1}{r_{\mathrm{eff}}}
+        $$</div>
+        <p>The relation between the period and the effective radius is the Newtonian one,
+        ω<sub>0</sub> = √(G M<sub>total</sub> / r<sub>eff</sub>³), and the closed form's frequency is that
+        value multiplied by the exponential of the Chaplygin constant over π. The two together fix the
+        amplitude ε = 1/(e<sup>C/π</sup> − 1) — which is the point of the construction: a real system's
+        scales set the Chaplygin constant, and everything else follows.</p>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>The registry</h3>
+          <p class="small">The planetvortex bench carries a canonical registry of twelve bodies — the Sun, the
+          eight planets, Ceres, Pluto and Eris — with their GM values from the NASA NSSDC fact sheets. The
+          logarithmic normalisation s<sub>i</sub> = ln GM<sub>i</sub> − mean(ln GM) and the derived vertex
+          angles α<sub>i</sub> = 2π/3 − σ s<sub>i</sub> sum to exactly 8π: the Gauss–Bonnet budget closure of
+          the Klein quartic, and the reason the planetary mass ladder closes on a genus-three surface.</p>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <a class="btn" href="research.html">The research program</a>
+          <a class="btn" href="visualizations.html">3D atlas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

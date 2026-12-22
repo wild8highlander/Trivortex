@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIVORTEX — The Three-Body Problem in the Vortex Model</title>
+<meta name="description" content="A closed-form Lagrange-type rotating solution (Theorem 3.1), a Chaplygin topological integral, an interactive 22-section document and an independent four-check verification ladder.">
+<meta name="author" content="Isaev Iskhak Khamzatovich">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRIVORTEX">
+<meta property="og:title" content="TRIVORTEX — The Three-Body Problem in the Vortex Model">
+<meta property="og:description" content="A closed-form Lagrange-type rotating solution (Theorem 3.1), a Chaplygin topological integral, an interactive 22-section document and an independent four-check verification ladder.">
+<meta property="og:image" content="https://wild8highlander.github.io/Trivortex/assets/img/social-preview.png">
+<meta property="og:url" content="https://wild8highlander.github.io/Trivortex/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-trivortex.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="16" cy="16" r="11" stroke-opacity=".55"/><ellipse cx="16" cy="16" rx="11" ry="4.2"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(60 16 16)"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(120 16 16)"/>
+      </g></svg>TRIVORTEX</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="main"><a href="index.html" class="active">Overview</a>
+    <a href="vortex-model.html">Model</a>
+    <a href="theory.html">Theory</a>
+    <a href="theorem-3-1.html">Theorem 3.1</a>
+    <a href="visualizations.html">3D Atlas</a>
+    <a href="choreographies.html">Choreographies</a>
+    <a href="verification.html">Verification</a>
+    <a href="system-presets.html">Presets</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="code.html">Code</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-canvas" data-scene="braid" data-rotate="0.05" data-bloom="0.85"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Research program · version 1.1 · verified release</div>
+    <h1>The three-body problem<br><span class="thin">in the vortex model</span></h1>
+    <p class="hero-sub">A closed-form Lagrange-type rotating solution, a Chaplygin topological integral that
+    binds the gauge flux to the rotation, and an independent four-check verification ladder that shares no
+    code with the document it certifies.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="theory.html">Read the full theory
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="visualizations.html">Open the 3D atlas</a>
+      <a class="btn btn-ghost" href="https://github.com/wild8highlander/Trivortex">Repository</a>
+    </div>
+    <div class="badge-row">
+      <span class="chip gold"><span class="dot"></span>Theorem 3.1 certified</span>
+      <span class="chip pass"><span class="dot"></span>Ladder V1–V4 green</span>
+      <span class="chip info"><span class="dot"></span>Lean 4 · Coq · Isabelle · Agda</span>
+      <span class="chip"><span class="dot"></span>DOI 10.5281/zenodo.21825394</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-num" data-count="22" data-decimals="0">22</div><div class="stat-label">Document sections</div><div class="stat-note">3 language mirrors</div></div>
+      <div class="stat"><div class="stat-num" data-count="220" data-decimals="0">220</div><div class="stat-label">Pytest guards</div><div class="stat-note">13 hard reference pins</div></div>
+      <div class="stat"><div class="stat-num" data-count="12" data-decimals="0">12</div><div class="stat-label">Executable studies</div><div class="stat-note">TRX-01 … TRX-12</div></div>
+      <div class="stat"><div class="stat-num" data-count="8" data-decimals="0">8</div><div class="stat-label">Language ports</div><div class="stat-note">Coq · Lean · Rust · Isabelle</div></div>
+      <div class="stat"><div class="stat-num" data-count="56" data-decimals="0">56</div><div class="stat-label">Monograph renditions</div><div class="stat-note">PDF + DOCX, RU + EN</div></div>
+      <div class="stat"><div class="stat-num" data-count="6.9" data-decimals="1">6.9e-14</div><div class="stat-label">Choreography residual</div><div class="stat-note">V1 · band 1e-12</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split-wide-left">
+      <div class="reveal">
+        <h2 style="margin-top:0">The problem in sixty seconds</h2>
+        <p class="lead">Ask three masses to move under their mutual Newtonian attraction and you have posed
+        the problem that shaped three centuries of mathematics. Newton solved the two-body problem completely;
+        the three-body problem resisted. Euler and Lagrange found exact special solutions — the collinear and
+        equilateral central configurations, rotating rigidly like a spun coin. Poincaré, attacking the restricted
+        problem, discovered that no general closed-form solution can exist and, in the wreckage of the prize
+        memoir, invented what we now call chaos.</p>
+        <p>TRIVORTEX approaches the problem from the vortex side. Bodies become point vortices with
+        circulations and topological charges; the dynamics become a Hamiltonian first-order system whose
+        special solutions are algebraically sharp. The conserved quantity that binds the gauge field to the
+        rotation is the <strong>Chaplygin topological integral</strong></p>
+        <div class="eq" data-tag="C">$$\mathcal{C}_{\mathrm{Ch}} = r^{2}\bigl(\dot{\theta} - q\,A_{\theta}\bigr),
+          \qquad A_{\theta} = \frac{1}{r}$$</div>
+        <p>— and it is this invariant, not a fitting parameter, that fixes the frequency and the radial
+        modulation amplitude of the closed-form solution the program proves.</p>
+        <div class="note gold">
+          <div class="note-title">Honest boundary</div>
+          <p>This is a <strong>model study</strong>. The vortex formulation is a Hamiltonian system whose
+          algebraic structure makes exact special solutions tractable and verifiable. The astronomical presets are
+          parameter scales and reality anchors, not ephemeris simulations — the verification ladder deliberately
+          keeps them out of the certified core.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <figure style="margin-top:0">
+          <img src="assets/img/orbits-showcase.svg" alt="Three canonical choreographic regimes of the TRIVORTEX model">
+          <figcaption>Three canonical regimes of the model, from the artistic to the rigorously verified — the
+          exact Lagrange rotation is certified by ladder check V2.</figcaption>
+        </figure>
+        <div class="card" style="margin-top:18px">
+          <div class="card-num">01</div>
+          <h3>Why the vortex formulation wins</h3>
+          <p class="small">Newtonian masses give a second-order system; point vortices give a
+          <em>first-order</em> Hamiltonian one with an explicit symplectic structure, four algebraic
+          invariants and a closed form for its equilateral relative equilibrium. That is why the same
+          calculation that is hopeless for gravity becomes a two-line identity here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Theorem 3.1</div>
+    <h2 style="margin-top:0">A closed form you can move</h2>
+    <p class="lead measure">Three vortices hold an exact equilateral choreography while rotating with a
+    frequency fixed by the Chaplygin constant. Drag the sliders — the geometry and the numbers below are
+    recomputed from the equations in your browser, not replayed from a recording.</p>
+
+    <div class="split split-wide-right" style="margin-top:34px">
+      <div class="reveal">
+        <div class="viewer viewer-4" data-scene="closedform" data-bloom="0.7"></div>
+        <div class="viewer-bar">
+          <label>C_Ch</label>
+          <input type="range" data-param="cCh" min="0.15" max="2.6" step="0.01" value="1" data-decimals="3">
+          <span class="val" data-val="cCh">1.000</span>
+          <label>T</label>
+          <input type="range" data-param="T" min="2" max="16" step="0.1" value="6.283185" data-decimals="3">
+          <span class="val" data-val="T">6.283</span>
+        </div>
+        <div class="eq">$$
+          r_k(t) = \sqrt{\mathcal{C}_{\mathrm{Ch}}}\,\bigl(1 + \varepsilon\cos(\omega t + \tfrac{2\pi k}{3})\bigr),
+          \qquad
+          \theta_k(t) = \omega t + \tfrac{2\pi k}{3}
+        $$</div>
+        <div class="eq">$$
+          \omega = \frac{2\pi}{T}\,e^{\mathcal{C}_{\mathrm{Ch}}/\pi},
+          \qquad
+          \varepsilon = \frac{1}{e^{\mathcal{C}_{\mathrm{Ch}}/\pi} - 1}
+        $$</div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>Two structural facts</h3>
+          <p><strong>Equilateral choreography.</strong> The angular positions differ by exactly
+          <span class="mono">2π/3</span> at every instant — the three vortices form an equilateral triangle
+          that rotates rigidly: the vortex analogue of Lagrange's classical solution of 1772.</p>
+          <p><strong>Periodicity.</strong> The radial modulation repeats with period
+          <span class="mono">T_r = 2π/ω</span>, so the closed form is a periodic orbit of the model, not a
+          transient.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reference value</th><th>float64</th><th>Verified by</th></tr></thead>
+            <tbody>
+              <tr><td>ω at C_Ch = 1, T = 2π</td><td class="mono">1.3748022274393588</td><td class="pass">pytest pin</td></tr>
+              <tr><td>ε at C_Ch = 1</td><td class="mono">2.6680737914285615</td><td class="pass">pytest pin</td></tr>
+              <tr><td>angular separation</td><td class="mono">2π/3 ± 6.9×10⁻¹⁴</td><td class="pass">ladder V1</td></tr>
+              <tr><td>periodicity residual, 100·T</td><td class="mono">≤ 9.4×10⁻¹⁴</td><td class="pass">ladder V1</td></tr>
+              <tr><td>Chaplygin endpoint drift</td><td class="mono">recorded, no verdict</td><td class="warn">diagnostic</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="btn" href="theorem-3-1.html">Read the full statement →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">The program</div>
+    <h2 style="margin-top:0">Five layers around one kernel</h2>
+    <div class="grid" style="margin-top:30px">
+      <div class="card reveal">
+        <div class="card-icon">◇</div>
+        <h3>Hamiltonian lattice</h3>
+        <p class="small">An L×L Hofstadter matrix with <em>N</em> embedded vortices: Peierls phases from the
+        uniform flux α, vortex-induced Aharonov–Bohm phases, charge-weighted core potentials and a Hermitian
+        symmetrisation. Section 4 of the document.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">∿</div>
+        <h3>Spectral statistics</h3>
+        <p class="small">Unfolding, the ⟨r⟩ level-spacing statistic against GUE, GOE and Poisson references,
+        the Kolmogorov–Smirnov test, number variance and the spectral form factor. Sections 7, 20, 21.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">◈</div>
+        <h3>Quantum topology</h3>
+        <p class="small">Berry phases on the lattice, Chern numbers by the Fukui–Hatsugai–Suzuki scheme, TKNN
+        Hall conductance and Dirac-cone analysis. Sections 16–19.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">✷</div>
+        <h3>Chaos layer</h3>
+        <p class="small">Lyapunov exponents, permutation entropy, KAM statistics and Poincaré sections —
+        the window-dependent diagnostics kept deliberately outside the certified core. Section 22.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">⌘</div>
+        <h3>Verification discipline</h3>
+        <p class="small">A ladder that re-derives every core claim from scratch in eight languages, shares no
+        code with the document, and writes a JSON protocol with a full parameter snapshot on every run.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">▤</div>
+        <h3>Report engine</h3>
+        <p class="small">Every mode writes artifacts rather than console output: TXT, MD, HTML, CSV, JSON, DOCX
+        and PDF, plus the full 300-dpi figure set. Section 12.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split-wide-left">
+      <div class="reveal">
+        <div class="eyebrow">Live verification</div>
+        <h2 style="margin-top:0">The ladder, re-run in your browser</h2>
+        <p class="lead measure">The checks below are not screenshots. This page integrates the Kirchhoff
+        equations with RK4 exactly as the repository's independent verifier does, and reports the residuals
+        against the tolerance bands that were registered <em>before</em> the recorded runs.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Check</th><th>Statement</th><th>Registered band</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">V1</td><td>2π/3 choreography and periodicity of the closed form</td><td class="mono">≤ 1e-12</td></tr>
+              <tr><td class="mono">V2</td><td>Lagrange triangle rotates rigidly at ω = 3Γ/2πa²</td><td class="mono">shape ≤ 1e-10 · ω ≤ 1e-6</td></tr>
+              <tr><td class="mono">V3</td><td>H, P, Q, I conserved for equal circulations</td><td class="mono">drift ≤ 1e-10</td></tr>
+              <tr><td class="mono">V4</td><td>the same for Γ = (1, 2, 3) from a generic triangle</td><td class="mono">drift ≤ 1e-10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="btn btn-primary" href="verification.html">Full verification page</a>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-1" data-scene="ladder" data-bloom="0.6"></div>
+        <div class="viewer-bar"><span class="small muted">Live: three equal vortices, RK4 integration, drift measured against the registered band.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Atlas of exact solutions</div>
+    <h2 style="margin-top:0">The field the program draws on</h2>
+    <div class="grid-3" style="margin-top:28px">
+      <div class="card reveal"><h3>Euler collinear</h3><p class="small">1767 · gravitational 3-body · the
+        libration-line family that TRX-01 and TRX-12 explore.</p></div>
+      <div class="card reveal"><h3>Lagrange equilateral</h3><p class="small">1772 · gravitational 3-body · the
+        triangle of Theorem 3.1 and its vortex twin in TRX-08 and TRX-09.</p></div>
+      <div class="card reveal"><h3>Kirchhoff vortex triangle</h3><p class="small">1876 · point vortices · the
+        classical anchor study TRX-09.</p></div>
+      <div class="card reveal"><h3>Restricted problem &amp; Trojans</h3><p class="small">1906 → · Sun–Jupiter with
+        asteroids · the photogravitational extension of TRX-01.</p></div>
+      <div class="card reveal"><h3>Sitnikov problem</h3><p class="small">1960 · restricted 3-body · the
+        oscillatory chores of the chaos layer.</p></div>
+      <div class="card reveal"><h3>Figure eight</h3><p class="small">2000 · equal masses · the
+        Chenciner–Montgomery choreography, a gravitational-wave emitter in TRX-11.</p></div>
+    </div>
+    <div class="timeline" style="margin-top:34px">
+      <div class="tl"><div class="yr">1687</div><div class="tt">Newton — <em>Principia</em></div>
+        <div class="dd">The two-body problem solved completely.</div></div>
+      <div class="tl"><div class="yr">1767</div><div class="tt">Euler — collinear central configurations</div>
+        <div class="dd">The first family of exact three-body solutions.</div></div>
+      <div class="tl"><div class="yr">1772</div><div class="tt">Lagrange — the equilateral triangle</div>
+        <div class="dd">The configuration that Theorem 3.1 reproduces in the vortex model.</div></div>
+      <div class="tl"><div class="yr">1890</div><div class="tt">Poincaré — no general closed form</div>
+        <div class="dd">Chaos enters mechanics; the prize memoir becomes the textbook.</div></div>
+      <div class="tl"><div class="yr">1876</div><div class="tt">Kirchhoff — point-vortex equations</div>
+        <div class="dd">The dynamics the TRIVORTEX document actually integrates.</div></div>
+      <div class="tl"><div class="yr">1900s</div><div class="tt">Chaplygin — vortex invariants</div>
+        <div class="dd">The topological integral that controls the model.</div></div>
+      <div class="tl"><div class="yr">2000</div><div class="tt">Chenciner &amp; Montgomery — the figure eight</div>
+        <div class="dd">A choreography that opened the modern zoo of exact solutions.</div></div>
+      <div class="tl"><div class="yr">2013</div><div class="tt">Šuvakov &amp; Dmitrašinović — the choreography zoo</div>
+        <div class="dd">Three thousand new three-body orbits found numerically.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-top:0">Map of the site</h2>
+    <div class="grid">
+      <div class="card reveal"><div class="card-num">01</div><h3>Vortex model</h3>
+        <p class="small">Bodies become vortices: the Hamiltonian, the four integrals, the Chaplygin invariant
+        and the literature it descends from.</p>
+        <p class="small" style="margin-top:10px"><a href="vortex-model.html">Open →</a></p></div>
+      <div class="card reveal"><div class="card-num">02</div><h3>Theory</h3>
+        <p class="small">Every derivation written out — from Euler's equation to the Berry phase and the
+        chaos layer, with live numerics beside the algebra.</p>
+        <p class="small" style="margin-top:10px"><a href="theory.html">Open →</a></p></div>
+      <div class="card reveal"><div class="card-num">03</div><h3>Theorem 3.1</h3>
+        <p class="small">The statement, the reference values, and the line between what is certified and what
+        is only recorded.</p>
+        <p class="small" style="margin-top:10px"><a href="theorem-3-1.html">Open →</a></p></div>
+      <div class="card reveal"><div class="card-num">04</div><h3>3D atlas</h3>
+        <p class="small">Nine WebGL scenes driven by the real equations: the braid, the Lagrange twin, the
+        Hofstadter butterfly, the Klein quartic.</p>
+        <p class="small" style="margin-top:10px"><a href="visualizations.html">Open →</a></p></div>
+      <div class="card reveal"><div class="card-num">05</div><h3>Choreographies</h3>
+        <p class="small">The atlas of exact solutions with the conditions that make each of them exact.</p>
+        <p class="small" style="margin-top:10px"><a href="choreographies.html">Open →</a></p></div>
+      <div class="card reveal"><div class="card-num">06</div><h3>Verification</h3>
+        <p class="small">The ladder, the registered criteria, the roadmap and the honesty notes — with the
+        checks recomputed live.</p>
+        <p class="small" style="margin-top:10px"><a href="verification.html">Open →</a></p></div>
+      <div class="card reveal"><div class="card-num">07</div><h3>System presets</h3>
+        <p class="small">Six real astronomical systems pushed through the model, with their masses,
+        distances and periods.</p>
+        <p class="small" style="margin-top:10px"><a href="system-presets.html">Open →</a></p></div>
+      <div class="card reveal"><div class="card-num">08</div><h3>Research lab</h3>
+        <p class="small">Twelve executable companion studies, each with registered acceptance checks and a
+        committed JSON protocol.</p>
+        <p class="small" style="margin-top:10px"><a href="research.html">Open →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <h2 style="margin-top:0">Reproduce it</h2>
+        <pre><code>git clone https://github.com/wild8highlander/Trivortex.git
+cd Trivortex
+pip install numpy scipy matplotlib mpmath
+
+# the interactive document — a menu with fifteen modes
+python3 code/trivortex_core_en.py
+
+# the independent verification ladder
+python3 verification/trivortex/python/verify.py --preset quick
+
+# the 220-test pytest guard
+python3 -m pytest verification/tests/ -v</code></pre>
+      </div>
+      <div class="reveal">
+        <h2 style="margin-top:0">Abstract / Аннотация</h2>
+        <div class="note blue">
+          <p><strong>EN.</strong> TRIVORTEX studies the three-body (and N-body) problem in a vortex
+          formulation with a Chaplygin topological integral. The core document implements a Hofstadter-type
+          Hamiltonian with <em>N</em> vortices, derives a Lagrange-type closed-form rotating solution
+          (Theorem 3.1), couples it to spectral statistics, quantum-topological observables and real
+          astronomical presets, and accompanies everything with a report engine in seven formats. An
+          independent verification ladder re-derives and certifies the choreography, the rigid rotation
+          frequency and the conservation laws.</p>
+          <p><strong>RU.</strong> «Тривортекс» — рабочее название документа, исследующего задачу трёх (и N)
+          тел в вихревой формулировке с топологическим интегралом Чаплыгина: гамильтониан Хофштадтера с N
+          вихрями, замкненная лагранжева форма вращения (теорема 3.1), спектральная статистика,
+          квантово-топологические наблюдаемые, пресеты реальных систем и независимая лестница верификации
+          V1–V4.</p>
+        </div>
+        <div class="grid" style="margin-top:20px">
+          <a class="btn btn-primary" href="https://github.com/wild8highlander/Trivortex">GitHub repository</a>
+          <a class="btn" href="https://doi.org/10.5281/zenodo.21825394">Zenodo record</a>
+          <a class="btn" href="https://orcid.org/0009-0003-7299-0701">ORCID profile</a>
+          <a class="btn" href="citation.html">Citation &amp; DOI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="footer-title">TRIVORTEX</div>
+        <p class="small muted">The three-body (and N-body) problem in the vortex model — a research
+        document with a verification ladder, by Isaev Iskhak Khamzatovich. Every number on this site is
+        computed live in the browser from the same equations the repository certifies.</p>
+        <p class="small mono" style="color:var(--gold-l)">DOI 10.5281/zenodo.21825394</p>
+        <div class="badge-row" style="margin-top:14px">
+          <span class="pill"><b>22</b> sections</span>
+          <span class="pill"><b>220</b> tests</span>
+          <span class="pill"><b>12</b> studies</span>
+          <span class="pill"><b>8</b> ports</span>
+        </div>
+      </div>
+      <div>
+        <strong>Model</strong><br>
+        <a href="vortex-model.html">Vortex model</a><br>
+        <a href="theory.html">Theory — full derivations</a><br>
+        <a href="theorem-3-1.html">Theorem 3.1</a><br>
+        <a href="choreographies.html">Choreographies</a><br>
+        <a href="system-presets.html">Real system presets</a>
+      </div>
+      <div>
+        <strong>Program</strong><br>
+        <a href="visualizations.html">3D Atlas</a><br>
+        <a href="verification.html">Verification V1–V4</a><br>
+        <a href="research.html">Research lab</a><br>
+        <a href="publications.html">Publications</a><br>
+        <a href="code.html">Code — 22 sections</a><br>
+        <a href="citation.html">Citation &amp; DOI</a><br>
+        <a href="license.html">License</a>
+      </div>
+    </div>
+    <p class="small footer-bottom">© 2026 Isaev Iskhak Khamzatovich · Concept DOI 10.5281/zenodo.21825393 ·
+    License IPL-RP-1.0 · <a href="https://github.com/wild8highlander/Trivortex">github.com/wild8highlander/Trivortex</a></p>
+  </div>
+</footer>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+
+</body>
+</html>

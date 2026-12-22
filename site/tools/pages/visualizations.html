@@ -1,0 +1,169 @@
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">3D atlas</div>
+    <h1 style="margin-top:0">Eleven visualisations, one context</h1>
+    <p class="lead measure">Every scene below is driven by the model's own equations — integrated with RK4,
+    diagonalised with a Hermitian eigensolver, or grown by hyperbolic reflection. Nothing here is a
+    pre-rendered video: change a parameter and the geometry, the readout and the numbers all move.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap-wide">
+    <div class="viewer" id="viz-host" style="aspect-ratio:21/9">
+      <div class="viewer-loading">INITIALISING WEBGL</div>
+      <div class="viewer-hud"></div>
+      <div class="viewer-title" id="viz-title">scene</div>
+      <div class="viewer-tag" id="viz-tag">—</div>
+    </div>
+    <div class="viewer-bar" id="viz-bar" style="justify-content:center"></div>
+    <div class="tabs" id="viz-tabs" style="justify-content:center;margin-top:14px">
+      <button class="active" data-viz="braid">Trivortex braid</button>
+      <button data-viz="closedform">Theorem 3.1</button>
+      <button data-viz="lagrange">Lagrange twin</button>
+      <button data-viz="figure8">Figure eight</button>
+      <button data-viz="ring">N-gon ring</button>
+      <button data-viz="flow">Vortex field</button>
+      <button data-viz="hofstadter">Hofstadter</button>
+      <button data-viz="poincare">Poincaré</button>
+      <button data-viz="klein">Klein quartic</button>
+      <button data-viz="system">Real system</button>
+      <button data-viz="ladder">Verification ladder</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-top:0">What you are looking at</h2>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="card-num">01</div>
+        <h3>Trivortex braid</h3>
+        <p class="small">The three closed-form strands of Theorem 3.1 lifted into three dimensions: each
+        strand is the curve $r(\theta)\bigl(1+\varepsilon\cos\theta\bigr)$ with the $z$-coordinate weaving
+        $\sin 3\theta$, so the three strands interpenetrate exactly once per turn. The bright cores are the
+        vortices themselves, running along their own strands.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">02</div>
+        <h3>Theorem 3.1</h3>
+        <p class="small">The same configuration with live parameter control. $C_{\mathrm{Ch}}$ sets the scale
+        $\sqrt{C}$ and the amplitude $\varepsilon$; $T$ sets the base frequency. Move either slider and the
+        readout — $\omega$, $\varepsilon$, the period $T_r$ — is recomputed from the formulas.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">03</div>
+        <h3>Lagrange twin</h3>
+        <p class="small">Three <em>equal</em> vortices on an equilateral triangle, integrated with RK4 from
+        the Kirchhoff equations. Nothing forces the rotation: it emerges from the dynamics, and the shape
+        residual in the readout shows the triangle staying equilateral to machine precision.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">04</div>
+        <h3>Figure eight</h3>
+        <p class="small">The Chenciner–Montgomery choreography of three equal gravitating masses, integrated
+        from the published initial conditions. The three tubes are the three bodies chasing each other along
+        one shared closed curve — the object that made choreographies a field in 2000.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">05</div>
+        <h3>N-gon ring</h3>
+        <p class="small">The polyvortex family: $N$ equal vortices on a regular polygon rotating rigidly at
+        $\omega_N = \Gamma(N-1)/4\pi R^2$. Set $N = 3$ and the formula becomes the Lagrange rate — the two
+        results of the program agree by construction and by check.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">06</div>
+        <h3>Vortex field</h3>
+        <p class="small">The velocity field of a single point vortex, $v_\theta = \Gamma/2\pi r$, traced by
+        streamlines with a tracer advected by the field. This is the flow the model is built on, before any
+        interaction is added.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">07</div>
+        <h3>Hofstadter</h3>
+        <p class="small">The spectrum of the $L\times L$ Hofstadter Hamiltonian as a three-dimensional
+        waterfall: the horizontal axis is energy, the depth axis is the level index, and the connecting
+        segments are the gaps. The eigenvalues are computed in your browser.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">08</div>
+        <h3>Poincaré section</h3>
+        <p class="small">The circular restricted three-body problem integrated by RK4, with the crossings of
+        the transverse section recorded. Regular motion paints curves; chaotic motion paints the fractal
+        tangle that Poincaré's memoir made famous.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">09</div>
+        <h3>Klein quartic</h3>
+        <p class="small">The $\{7,3\}$ tessellation of the Poincaré disk, grown by reflection from a single
+        hyperbolic heptagon and lifted onto the hemisphere of the Klein ball. Twenty-four faces,
+        fifty-six vertices, eighty-four edges — the genus-three surface the planetvortex bench closes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-top:0">The poster gallery</h2>
+    <p class="lead measure">Each panel below is a lightweight canvas rendering of the same phenomenon, drawn
+    with the same physics module the WebGL scenes use.</p>
+    <div class="shots" style="margin-top:26px">
+      <figure class="reveal">
+        <canvas data-poster="orbits" style="width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);display:block"></canvas>
+        <figcaption>The Theorem 3.1 three-fold rosette — the angular choreography drawn three times.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <canvas data-poster="ring" style="width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);display:block"></canvas>
+        <figcaption>The rigid N-gon ring, $N = 7$, at $\omega_7 = 6\Gamma/4\pi R^2$.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <canvas data-poster="spectrum" style="width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);display:block"></canvas>
+        <figcaption>The Hofstadter butterfly: the gap structure of the lattice spectrum.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <canvas data-poster="section" style="width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);display:block"></canvas>
+        <figcaption>A Poincaré section — the plane on which chaos becomes visible.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <canvas data-poster="klein" style="width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);display:block"></canvas>
+        <figcaption>The Klein tessellation grown by reflection in the Poincaré disk.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <canvas data-poster="field" style="width:100%;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);display:block"></canvas>
+        <figcaption>The point-vortex field, $v_\theta = \Gamma/2\pi r$.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <h2 style="margin-top:0">Technical notes</h2>
+        <p>One WebGL renderer per page, one scene at a time, so the gallery costs a single GPU context
+        regardless of how many scenes it lists. The renderer is three.js with an
+        <span class="mono">UnrealBloomPass</span> for the glow; the scenes are lit by a warm key light and a
+        cold rim light against a deep-navy fog, with a procedural starfield behind everything.</p>
+        <p>Physics runs at display rate, not at a fixed step: each frame advances the RK4 integrator by a
+        number of sub-steps proportional to the frame time, so the trajectories stay accurate whether the
+        page is running at 60 Hz or 120 Hz.</p>
+      </div>
+      <div class="reveal">
+        <div class="note blue">
+          <div class="note-title">Self-contained</div>
+          <p>No CDN, no build step, no tracking. three.js, KaTeX and the two typefaces are vendored into
+          <span class="mono">docs/site/assets/vendor/</span> and committed to the repository, so the site
+          renders identically offline, from a local file server, or from GitHub Pages.</p>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <a class="btn btn-primary" href="theory.html">The equations behind the scenes</a>
+          <a class="btn" href="choreographies.html">Choreographies</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
