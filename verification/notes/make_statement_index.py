@@ -7,7 +7,7 @@ House convention: the index is REGENERATED, never hand-edited:
     python3 ../notes/make_statement_index.py
 """
 
-import re, os, datetime
+import re, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LEAN = os.path.join(ROOT, "..", "lean4", "Trivortex.lean")
@@ -87,14 +87,15 @@ n_axiom = len(re.findall(r"^axiom ", src, re.M))
 n_thm = sum(len(s["thms"]) + sum(len(sub["thms"]) for sub in s["subs"]) for s in sections)
 
 os.makedirs(OUT_DIR, exist_ok=True)
-today = datetime.date.today().isoformat()
 out = []
 out.append("# STATEMENT INDEX — `Trivortex.lean`")
 out.append("")
 out.append(
-    f"*Auto-generated from `Trivortex.lean` on {today} by "
+    "*Auto-generated from `Trivortex.lean` by "
     "`verification/notes/make_statement_index.py` — do not hand-edit; "
-    "regenerate after every change to the Lean file.*"
+    "regenerate after every change to the Lean file. "
+    "(No date stamp: the output is deterministic, so the CI freshness diff "
+    "in `lean-verify.yml` is a true content check.)*"
 )
 out.append("")
 out.append("| Metric | Value |")

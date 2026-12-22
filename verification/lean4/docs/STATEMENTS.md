@@ -1,14 +1,14 @@
 # STATEMENT INDEX — `Trivortex.lean`
 
-*Auto-generated from `Trivortex.lean` on 2026-11-24 by `verification/notes/make_statement_index.py` — do not hand-edit; regenerate after every change to the Lean file.*
+*Auto-generated from `Trivortex.lean` by `verification/notes/make_statement_index.py` — do not hand-edit; regenerate after every change to the Lean file. (No date stamp: the output is deterministic, so the CI freshness diff in `lean-verify.yml` is a true content check.)*
 
 | Metric | Value |
 |---|---|
-| Theorems indexed | **170** |
-| `#print axioms` statements | **170** |
+| Theorems indexed | **176** |
+| `#print axioms` statements | **177** |
 | `sorry` occurrences | **0** (must stay 0) |
 | `axiom` declarations | **0** (must stay 0) |
-| Top-level sections | 11 |
+| Top-level sections | 12 |
 
 **Axiom footprint:** every theorem resolves to `[propext, Classical.choice, Quot.sound]` — Mathlib's classical foundations only.
 
@@ -61,6 +61,14 @@
   - the in-time Lyapunov stability theorem — 2
   - 10.2 Collinear central configurations and their bifurcations — 8
   - 10.3 — the deepening: pitchfork triple root, degenerate circulations, and the second asymmetric equilibrium — 4
+- **Section 11 — the bridge: Theorem 3.1 closed form vs KirchhoffSol** — 6 theorems
+  - trig sums along the breathing angles — 0
+  - the classical integrals along the breathing trajectory — 3
+  - squared distances along the breathing trajectory — 0
+  - the Hamiltonian along the breathing trajectory — 2
+  - no choice of circulations saves the breathing form — 1
+  - the rigid polar form IS a Kirchhoff solution — 0
+  - Section 11 axiom footprint — 0
   - Section 9 axiom footprint — 0
   - Section 10 axiom footprint — 0
 
@@ -432,6 +440,37 @@
 | [`s10_col_count_neg1`](../Trivortex.lean) | **The degenerate circulation γ = −1.** Because (γ+1)² vanishes, the quadratic factor of the chart equation collapses to a linear one: N(s, −1) = −s·(s−1)², s… |
 | [`s10_col_count_neg2`](../Trivortex.lean) | **The discriminant-zero circulation γ = −2.** The discriminant (4γ+5)(γ+2)² vanishes because of (γ+2)²: the quadratic factor is the perfect square −3·(s−1)² … |
 | [`s10_col_asym2`](../Trivortex.lean) | **The second asymmetric collinear relative equilibrium** at Γ = (1, 1, −1/4): the configuration (1, −9/5, −16/5) — vortex 3 is the outer one on the negative … |
+
+## Section 11 — the bridge: Theorem 3.1 closed form vs KirchhoffSol
+
+### trig sums along the breathing angles
+
+### the classical integrals along the breathing trajectory
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`breath_P`](../Trivortex.lean) | **Linear impulse P along the breathing form is constant** (and equals `3g√C·ε/2`): the radial modulation does not move `P`. -/ equals `3g√C·ε/2`): the radial… |
+| [`breath_Q`](../Trivortex.lean) | **Linear impulse Q along the breathing form is identically zero.** |
+| [`breath_I`](../Trivortex.lean) | **Angular impulse I along the breathing form is constant** (`g·C·(3 + 3ε²/2)`): the modulation redistributes `Σr_k²` but conserves its sum. Together with `br… |
+
+### squared distances along the breathing trajectory
+
+### the Hamiltonian along the breathing trajectory
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`breathH_half_lt_zero`](../Trivortex.lean) | **The Hamiltonian is NOT constant along the breathing form:** `H(π/ω) < H(0)` in the regime `C_Ch > π·ln 2`, for every nonzero equal circulation `g`. The gap… |
+| [`breath_not_kirchhoffSol`](../Trivortex.lean) | **Bridge theorem (negative direction).** The breathing closed form of Theorem 3.1 is NOT a Kirchhoff solution with equal nonzero circulations: no `KirchhoffS… |
+
+### no choice of circulations saves the breathing form
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`breath_not_kirchhoffSol_any`](../Trivortex.lean) | **Bridge theorem (negative direction, sharp form).** The breathing closed form of Theorem 3.1 is NOT a Kirchhoff solution for ANY circulations `Γ₁, Γ₂, Γ₃` (… |
+
+### the rigid polar form IS a Kirchhoff solution
+
+### Section 11 axiom footprint
 
 ### Section 9 axiom footprint
 

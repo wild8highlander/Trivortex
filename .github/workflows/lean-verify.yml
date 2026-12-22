@@ -53,10 +53,13 @@ jobs:
           fi
           echo "axiom footprint: all closed on propext · Classical.choice · Quot.sound"
 
-      - name: Statement index freshness
-        working-directory: verification/notes
+      - name: Statement index freshness (blocking)
         run: |
-          python3 make_statement_index.py > /tmp/idx.log 2>&1
-          if ! git -C .. diff --exit-code --quiet -- verification/lean4/docs/STATEMENTS.md; then
-            echo "::warning::docs/STATEMENTS.md is stale — regenerate with make_statement_index.py"
+          python3 verification/notes/make_statement_index.py > /tmp/idx.log 2>&1
+          cat /tmp/idx.log
+          if ! git diff --exit-code --quiet -- verification/lean4/docs/STATEMENTS.md; then
+            echo "::error::verification/lean4/docs/STATEMENTS.md is stale — regenerate with: python3 verification/notes/make_statement_index.py"
+            git diff -- verification/lean4/docs/STATEMENTS.md | head -n 100
+            exit 1
           fi
+          echo "statement index: fresh"

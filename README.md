@@ -10,12 +10,16 @@
 
 ### The Three-Body (and N-Body) Problem in the Vortex Model
 
-**Version 1.1 — the multi-language verification release.** A closed-form Lagrange-type rotating
-solution (Theorem 3.1), a Chaplygin topological integral, a 22-section interactive
+**Version 1.1 — the multi-language verification release.** A closed-form breathing ansatz in
+Lagrange choreography (Theorem 3.1; its rigid face is the classical Lagrange
+solution — the boundary is proved in Lean §11), a Chaplygin topological integral, a 22-section interactive
 executable document, twelve companion studies with bilingual monographs, four
-orbital animations — and an independent verification framework that re-derives
-the core claims from scratch in eight languages: the Python ladder, the
+orbital animations — and a verification framework that re-derives
+the core statements across eight languages: the Python ladder, the
 interactive laboratory, Coq, Lean 4, Rust, Isabelle, Agda, C++ and Haskell.
+The ports share one statement layer, so their multiplicity is a cross-check of
+the same statements rather than independent peer review; which port proves
+what is mapped claim-by-claim in `verification/lean4/docs/AUDIT.md`.
 
 <img src="docs/assets/divider-gold.svg" width="55%" alt="gold ornament divider"/>
 
@@ -100,7 +104,7 @@ topological integral. The core of the program — released here as
 is not a paper *about* the vortex model; it *is* the model: an executable
 monograph whose every chapter is a section of working code, from the
 Hofstadter-type Hamiltonian with embedded vortices (Section 4) through the
-closed-form rotating solution (Section 5, Theorem 3.1) to spectral statistics,
+closed-form breathing ansatz (Section 5, Theorem 3.1) to spectral statistics,
 quantum-topological observables, an interactive 15-mode menu and a seven-format
 report engine (Section 12).
 
@@ -279,9 +283,21 @@ about planetary motion.
 
 ## 4. Theorem 3.1 — the closed form
 
-The document's central result (Section 5) is a Lagrange-type relative equilibrium
-with radial modulation — three vortices that keep an exact equilateral triangle
-while rotating with a frequency fixed by the Chaplygin constant:
+The document's central result (Section 5) is a breathing closed-form ansatz in
+Lagrange choreography — three vortices whose angles keep the exact 2π/3
+separation while their radii are radially modulated at a frequency fixed by
+the Chaplygin constant. Two precisions matter and are easy to blur; both are
+now theorem-level statements in Lean (§11 of `verification/lean4/Trivortex.lean`):
+
+- **The breathing form is not equilateral and not rigid.** When ε ≠ 0 the three
+  radii differ at almost every instant, so the instantaneous triangle is not
+  equilateral; only the angles are locked at 2π/3.
+- **The breathing form is not a classical Kirchhoff trajectory.** It preserves
+  P, Q, I exactly (`breath_P/Q/I`), but its Hamiltonian H varies
+  (`breathH_half_lt_zero`, gap certified by the exact identity 27ε³/2), hence
+  it is not a `KirchhoffSol` for equal nonzero circulations
+  (`breath_not_kirchhoffSol`, strengthened to arbitrary circulations by `breath_not_kirchhoffSol_any`). The classical Lagrange solution is its rigid
+  face ε = 0 (`polarKirchhoffSol` = `lagrangeSol`, §6):
 
 <div align="center">
 
@@ -294,11 +310,12 @@ while rotating with a frequency fixed by the Chaplygin constant:
 Two structural properties follow from the form itself and are what the
 verification ladder certifies:
 
-1. **Equilateral choreography** — the angular positions differ by exactly `2π/3`
-   at every instant; the triangle rotates rigidly, the vortex twin of the
-   classical Lagrange solution of the gravitational three-body problem.
-2. **Periodicity** — the radial modulation repeats with period `T_r = 2π/ω`;
-   the closed form is a periodic orbit of the model.
+1. **Angular choreography** — the angular positions differ by exactly `2π/3`
+   at every instant (Lean §1: `theta_separation`). This is a statement about
+   the angles; rigidity/equilaterality holds only in the ε = 0 face.
+2. **Periodicity** — the radial modulation repeats with period `T_r = 2π/ω`
+   (Lean §1: `r_periodic`); the *formula* is periodic. That the breathing form
+   is nevertheless outside the classical Kirchhoff class is Lean §11, above.
 
 Reference values for the canonical configuration `C_Ch = 1`, `T = 2π`:
 
@@ -309,7 +326,12 @@ Reference values for the canonical configuration `C_Ch = 1`, `T = 2π`:
 | angular separation (all probed times) | `2π/3 ± 6.9×10⁻¹⁴` | ladder V1 |
 | periodicity residual over `100·T` | `≤ 9.4×10⁻¹⁴` | ladder V1 |
 
-The theorem has a numerical twin that needs no closed form at all: three *equal*
+> Regime note: the canonical point `C_Ch = 1` is outside the positive-radius
+> regime `C_Ch > π·ln 2 ≈ 2.178` (there ε ≈ 2.668 > 1 and the signed radial
+> factor crosses zero; Lean `rClosed_pos` and the §11 boundary theorems are
+> stated under `C_Ch > π·ln 2`).
+
+The rigid face of the theorem has a numerical twin that needs no closed form at all: three *equal*
 point vortices released on an equilateral triangle integrate forward (Kirchhoff
 equations, RK4) rotating rigidly at the classical angular velocity
 **ω_L = 3Γ/(2πa²)** — certified by ladder check V2 — while the four classical
@@ -328,7 +350,7 @@ core claim twice, and the levels are linked, not parallel:
 
 | Level | Artifact | What it guarantees | One command |
 |---|---|---|---|
-| **Formal certificate** | [`verification/lean4/Trivortex.lean`](verification/lean4/) | §1–§10 of the vortex dynamics (187 theorems: closed form, Kirchhoff integrals, Lagrange solution, linear stability, nonlinear continuation, Lyapunov H/I stability, collinear bifurcations) — machine-checked in Lean 4 + Mathlib, every theorem on exactly `[propext, Classical.choice, Quot.sound]`, zero `sorry` | `make lean-gate` |
+| **Formal certificate** | [`verification/lean4/Trivortex.lean`](verification/lean4/) | §1–§11 of the vortex dynamics (176 public theorems, 341 including private helpers: closed-form kinematics, Kirchhoff integrals, Lagrange solution, linear stability, nonlinear continuation, Lyapunov H/I stability, collinear bifurcations, and the Theorem 3.1/Kirchhoff boundary of §11 — the breathing form preserves P/Q/I but not H, hence is not a Kirchhoff solution — for any circulations at all (`breath_not_kirchhoffSol_any`); its rigid face is) — machine-checked in Lean 4 + Mathlib, every printed theorem on exactly `[propext, Classical.choice, Quot.sound]`, zero `sorry`. The blocking gate is [`verification-lean.yml`](.github/workflows/verification-lean.yml); see `verification/lean4/docs/AUDIT.md` for the claim map | `make lean-gate` |
 | **Numerical laboratory** | [`verification/trivortex_master/`](verification/trivortex_master/) | the same dynamics integrated, rendered and stress-tested by the stdlib-first N-body lab (Kirchhoff engine with H, P, Q, I) | `make master-regression` |
 | **The bridge** | `verification/trivortex_master/data/verified_params.json` | the 15 certified constants (ω = 3Γ/(2πa²), T = 4π²a²/(3Γ), γ_c = −5/4, γ_stat = −1/2, coercivity Γ²/(12πa⁴), …) are *exported from the sealed Lean statements* with their SHA-256 digests; the MASTER regression suite reads them as its expected values — simulations run on verified data, and any drift between the two levels fails CI | `bash verification/lean4/tools/ci_gate.sh` |
 

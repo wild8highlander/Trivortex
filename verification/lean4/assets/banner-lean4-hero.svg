@@ -16,9 +16,9 @@
 <text x="272" y="152" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#D4AF37" letter-spacing="1.5">TRIVORTEX · Mathlib formalization of the vortex three-body program</text>
 <text x="272" y="196" font-family="DejaVu Sans Mono, monospace" font-size="18.5" fill="#8A93B5">r_k(t) = √C_Ch·(1+ε·cos(ωt+2πk/3))   ·   Ĥ=0  ·  ω = 3Γ/(2πa²) forced</text>
 <rect x="272" y="222" rx="9" width="146" height="34" fill="#12306B" stroke="#D4AF37" stroke-width="1.2"/>
-<text x="345" y="244" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#F0C75E" text-anchor="middle" font-weight="bold">v5.0 · §1–§9</text>
+<text x="345" y="244" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#F0C75E" text-anchor="middle" font-weight="bold">§1–§11</text>
 <rect x="430" y="222" rx="9" width="200" height="34" fill="#12306B" stroke="#43B78D" stroke-width="1.2"/>
-<text x="530" y="244" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#7FD8B4" text-anchor="middle" font-weight="bold">144 axioms closed</text>
+<text x="530" y="244" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#7FD8B4" text-anchor="middle" font-weight="bold">177 axioms closed</text>
 <rect x="642" y="222" rx="9" width="150" height="34" fill="#12306B" stroke="#E86AA6" stroke-width="1.2"/>
 <text x="717" y="244" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#F2A9C7" text-anchor="middle" font-weight="bold">0 sorry · 0 axiom</text>
 <text x="1186" y="282" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#5A668C" text-anchor="end">verification/lean4 · Trivortex.lean</text>

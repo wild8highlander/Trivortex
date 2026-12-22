@@ -104,6 +104,19 @@ release still left to the numerical ladders only:
          with ω = 25/(168π) — so both asymmetric roots s = 16/9 and
          s = −16/5 of the chart are now realized as KirchhoffSolutions.
 
+  7'. Section 11 (bridge): THEOREM 3.1 vs `KirchhoffSol` — the boundary
+     proved in both directions. The rigid polar form (constant radius,
+     angles `ωt + 2πk/3`) IS a Kirchhoff solution (`polarKirchhoffSol`,
+     the polar face of `lagrangeSol`); the BREATHING closed form of
+     Theorem 3.1 preserves `P`, `Q`, `I` exactly (`breath_P/Q/I`) but
+     its Hamiltonian is not constant (`breathH_half_lt_zero`, exact gap
+     `27ε³/2` between the dimensionless log-products at `t = 0` and
+     `t = π/ω`), hence it is NOT a `KirchhoffSol` for equal nonzero
+     circulations (`breath_not_kirchhoffSol`) — indeed for NO choice of
+     circulations whatsoever (`breath_not_kirchhoffSol_any`, §11).
+     Section 1 certifies the
+     kinematics of the formula; Section 11 settles its dynamics.
+
 AXIOM FOOTPRINT: no `axiom`/`sorry` anywhere — `#print axioms` at the
 bottom demonstrates that every theorem depends only on Mathlib's standard
 classical foundations (propext, Classical.choice, Quot.sound).
@@ -144,7 +157,7 @@ noncomputable def thetaClosed (C T t : ℝ) (k : ℕ) : ℝ :=
   omega C T * t + 2 * Real.pi * k / 3
 
 /-- The frequency is nonzero in the physical regime C_Ch > 0, T > 0. -/
-theorem omega_ne_zero {C T : ℝ} (hC : 0 < C) (hT : 0 < T) : omega C T ≠ 0 := by
+theorem omega_ne_zero {C T : ℝ} (_hC : 0 < C) (hT : 0 < T) : omega C T ≠ 0 := by
   unfold omega
   intro h
   rcases mul_eq_zero.mp h with h1 | h2
@@ -172,7 +185,7 @@ theorem theta_three_step (C T t : ℝ) :
     criterion of check V1 of the verification ladder. -/
 theorem r_periodic (C T t : ℝ) (k : ℕ) (hC : 0 < C) (hT : 0 < T) :
     rClosed C T (t + 2 * Real.pi / omega C T) k = rClosed C T t k := by
-  have hw : omega C T ≠ 0 := omega_ne_zero hC hT
+  have _hw : omega C T ≠ 0 := omega_ne_zero hC hT
   have hTne : T ≠ 0 := ne_of_gt hT
   have harg : omega C T * (t + 2 * Real.pi / omega C T) + 2 * Real.pi * (k : ℝ) / 3
       = (omega C T * t + 2 * Real.pi * (k : ℝ) / 3) + 2 * Real.pi := by
@@ -186,14 +199,14 @@ theorem r_periodic (C T t : ℝ) (k : ℕ) (hC : 0 < C) (hT : 0 < T) :
     the choreography is periodic in the rotating frame. -/
 theorem theta_periodic (C T t : ℝ) (k : ℕ) (hC : 0 < C) (hT : 0 < T) :
     thetaClosed C T (t + 2 * Real.pi / omega C T) k = thetaClosed C T t k + 2 * Real.pi := by
-  have hw : omega C T ≠ 0 := omega_ne_zero hC hT
+  have _hw : omega C T ≠ 0 := omega_ne_zero hC hT
   have hTne : T ≠ 0 := ne_of_gt hT
   unfold thetaClosed omega at *
   field_simp
   ring
 
 /-- In the physical regime the frequency is positive. -/
-theorem omega_pos {C T : ℝ} (hC : 0 < C) (hT : 0 < T) : 0 < omega C T := by
+theorem omega_pos {C T : ℝ} (_hC : 0 < C) (hT : 0 < T) : 0 < omega C T := by
   unfold omega
   refine mul_pos ?_ (Real.exp_pos _)
   exact div_pos (by positivity) hT
@@ -402,32 +415,32 @@ noncomputable def registeredBands : ToleranceBands :=
       dy_i/dt = +1/(2π) Σ_{j≠i} Γ_j (x_i − x_j)/r_ij². -/
 
 /-- x-velocity of vortex 1 (partners 2 and 3). -/
-noncomputable def kx1 (g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
+noncomputable def kx1 (_g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
   -(1 / (2 * Real.pi)) * (g2 * (y1 - y2) / d2 x1 y1 x2 y2
     + g3 * (y1 - y3) / d2 x1 y1 x3 y3)
 
 /-- y-velocity of vortex 1. -/
-noncomputable def ky1 (g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
+noncomputable def ky1 (_g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
   (1 / (2 * Real.pi)) * (g2 * (x1 - x2) / d2 x1 y1 x2 y2
     + g3 * (x1 - x3) / d2 x1 y1 x3 y3)
 
 /-- x-velocity of vortex 2 (partners 1 and 3). -/
-noncomputable def kx2 (g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
+noncomputable def kx2 (g1 _g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
   -(1 / (2 * Real.pi)) * (g1 * (y2 - y1) / d2 x1 y1 x2 y2
     + g3 * (y2 - y3) / d2 x2 y2 x3 y3)
 
 /-- y-velocity of vortex 2. -/
-noncomputable def ky2 (g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
+noncomputable def ky2 (g1 _g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
   (1 / (2 * Real.pi)) * (g1 * (x2 - x1) / d2 x1 y1 x2 y2
     + g3 * (x2 - x3) / d2 x2 y2 x3 y3)
 
 /-- x-velocity of vortex 3 (partners 1 and 2). -/
-noncomputable def kx3 (g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
+noncomputable def kx3 (g1 g2 _g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
   -(1 / (2 * Real.pi)) * (g1 * (y3 - y1) / d2 x1 y1 x3 y3
     + g2 * (y3 - y2) / d2 x2 y2 x3 y3)
 
 /-- y-velocity of vortex 3. -/
-noncomputable def ky3 (g1 g2 g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
+noncomputable def ky3 (g1 g2 _g3 x1 y1 x2 y2 x3 y3 : ℝ) : ℝ :=
   (1 / (2 * Real.pi)) * (g1 * (x3 - x1) / d2 x1 y1 x3 y3
     + g2 * (x3 - x2) / d2 x2 y2 x3 y3)
 
@@ -905,7 +918,7 @@ theorem lagY_deriv (a ω t : ℝ) (k : ℕ) :
   exact (deriv_mul_const_left hsin' (c := a / Real.sqrt 3)).congr_deriv (by ring)
 
 /-- **Kirchhoff velocity of vortex 0 matches the rigid rotation.** -/
-theorem lag_kx0 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
+theorem lag_kx0 (g a : ℝ) (_ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
     kx1 g g g (lagX a ω t 0) (lagY a ω t 0) (lagX a ω t 1) (lagY a ω t 1)
       (lagX a ω t 2) (lagY a ω t 2)
       = -(a / Real.sqrt 3) * (ω * Real.sin (ω * t)) := by
@@ -932,7 +945,7 @@ theorem lag_kx0 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g
   ring
 
 /-- **Kirchhoff velocity of vortex 1 matches the rigid rotation.** -/
-theorem lag_kx1 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
+theorem lag_kx1 (g a : ℝ) (_ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
     kx2 g g g (lagX a ω t 0) (lagY a ω t 0) (lagX a ω t 1) (lagY a ω t 1)
       (lagX a ω t 2) (lagY a ω t 2)
       = -(a / Real.sqrt 3) * (ω * Real.sin (ω * t + 2 * Real.pi / 3)) := by
@@ -959,7 +972,7 @@ theorem lag_kx1 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g
   ring
 
 /-- **Kirchhoff velocity of vortex 2 matches the rigid rotation.** -/
-theorem lag_kx2 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
+theorem lag_kx2 (g a : ℝ) (_ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
     kx3 g g g (lagX a ω t 0) (lagY a ω t 0) (lagX a ω t 1) (lagY a ω t 1)
       (lagX a ω t 2) (lagY a ω t 2)
       = -(a / Real.sqrt 3) * (ω * Real.sin (ω * t + 4 * Real.pi / 3)) := by
@@ -986,7 +999,7 @@ theorem lag_kx2 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g
   ring
 
 /-- **Kirchhoff y-velocity of vortex 0 matches the rigid rotation.** -/
-theorem lag_ky0 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
+theorem lag_ky0 (g a : ℝ) (_ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
     ky1 g g g (lagX a ω t 0) (lagY a ω t 0) (lagX a ω t 1) (lagY a ω t 1)
       (lagX a ω t 2) (lagY a ω t 2)
       = (a / Real.sqrt 3) * (ω * Real.cos (ω * t)) := by
@@ -1013,7 +1026,7 @@ theorem lag_ky0 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g
   ring
 
 /-- **Kirchhoff y-velocity of vortex 1 matches the rigid rotation.** -/
-theorem lag_ky1 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
+theorem lag_ky1 (g a : ℝ) (_ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
     ky2 g g g (lagX a ω t 0) (lagY a ω t 0) (lagX a ω t 1) (lagY a ω t 1)
       (lagX a ω t 2) (lagY a ω t 2)
       = (a / Real.sqrt 3) * (ω * Real.cos (ω * t + 2 * Real.pi / 3)) := by
@@ -1040,7 +1053,7 @@ theorem lag_ky1 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g
   ring
 
 /-- **Kirchhoff y-velocity of vortex 2 matches the rigid rotation.** -/
-theorem lag_ky2 (g a : ℝ) (ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
+theorem lag_ky2 (g a : ℝ) (_ha : 0 < a) (ω t : ℝ) (hw : ω = lagrangeOmega g a) :
     ky3 g g g (lagX a ω t 0) (lagY a ω t 0) (lagX a ω t 1) (lagY a ω t 1)
       (lagX a ω t 2) (lagY a ω t 2)
       = (a / Real.sqrt 3) * (ω * Real.cos (ω * t + 4 * Real.pi / 3)) := by
@@ -1253,7 +1266,7 @@ theorem vortexDist_scale (c x1 y1 x2 y2 : ℝ) (hc : 0 ≤ c) :
   unfold vortexDist
   have hexp : (c * x1 - c * x2) ^ 2 + (c * y1 - c * y2) ^ 2
       = c ^ 2 * ((x1 - x2) ^ 2 + (y1 - y2) ^ 2) := by ring
-  have hD : 0 ≤ (x1 - x2) ^ 2 + (y1 - y2) ^ 2 := by positivity
+  have _hD : 0 ≤ (x1 - x2) ^ 2 + (y1 - y2) ^ 2 := by positivity
   have hD2 : 0 ≤ c ^ 2 := sq_nonneg c
   rw [hexp, Real.sqrt_mul hD2, Real.sqrt_sq hc]
 
@@ -1629,7 +1642,7 @@ theorem lagomega_pos_iff (g a : ℝ) (ha : a ≠ 0) : 0 < lagrangeOmega g a ↔ 
   unfold lagrangeOmega
   constructor
   · intro h
-    rcases div_pos_iff.mp h with ⟨h1, -⟩ | ⟨h1, h2'⟩
+    rcases div_pos_iff.mp h with ⟨h1, -⟩ | ⟨_h1, h2'⟩
     · linarith
     · exfalso
       linarith
@@ -1984,32 +1997,32 @@ theorem rot_anchor (g : ℝ) :
 
 /-- Row 1 (rotX₁): the derivative of the x-velocity of vortex 1 in the
     direction (dx1, dy1, dx2, dy2, dx3, dy3), in 2π/Γ units. -/
-noncomputable def linX1 (dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def linX1 (_dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
   2 * dy1 + Real.sqrt 3 / 2 * dx2 + 1 / 2 * dy2
     - Real.sqrt 3 / 2 * dx3 + 1 / 2 * dy3
 
 /-- Row 2 (rotY₁). -/
-noncomputable def linY1 (dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def linY1 (dx1 _dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
   -4 * dx1 + 1 / 2 * dx2 - Real.sqrt 3 / 2 * dy2 + 1 / 2 * dx3
     + Real.sqrt 3 / 2 * dy3
 
 /-- Row 3 (rotX₂). -/
-noncomputable def linX2 (dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def linX2 (dx1 dy1 dx2 dy2 _dx3 dy3 : ℝ) : ℝ :=
   Real.sqrt 3 / 2 * dx1 + 1 / 2 * dy1 - Real.sqrt 3 / 2 * dx2 + 7 / 2 * dy2
     - dy3
 
 /-- Row 4 (rotY₂). -/
-noncomputable def linY2 (dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def linY2 (dx1 dy1 dx2 dy2 dx3 _dy3 : ℝ) : ℝ :=
   1 / 2 * dx1 - Real.sqrt 3 / 2 * dy1 - 5 / 2 * dx2 + Real.sqrt 3 / 2 * dy2
     - dx3
 
 /-- Row 5 (rotX₃). -/
-noncomputable def linX3 (dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def linX3 (dx1 dy1 _dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
   -Real.sqrt 3 / 2 * dx1 + 1 / 2 * dy1 - dy2 + Real.sqrt 3 / 2 * dx3
     + 7 / 2 * dy3
 
 /-- Row 6 (rotY₃). -/
-noncomputable def linY3 (dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def linY3 (dx1 dy1 dx2 _dy2 dx3 dy3 : ℝ) : ℝ :=
   1 / 2 * dx1 + Real.sqrt 3 / 2 * dy1 - dx2 - 5 / 2 * dx3
     - Real.sqrt 3 / 2 * dy3
 
@@ -2585,7 +2598,7 @@ theorem lin_cert_shapeU (g : ℝ) :
         ((0 * 1 - 1 / 2 * Real.sqrt 3) / 1 ^ 2) 0 :=
       deriv_congr (hasDerivAt_quot0 (1 / 2) 0 1 (Real.sqrt 3) 1
         (by norm_num)) (fun s => by ring)
-    have hfr : HasDerivAt (fun s => lagrangeOmega g 1 * eqY1) (0:ℝ) 0 :=
+    have hfr : HasDerivAt (fun _s => lagrangeOmega g 1 * eqY1) (0:ℝ) 0 :=
       hasDerivAt_const (c := lagrangeOmega g 1 * eqY1) (x := (0:ℝ))
     have hfull := (deriv_mul_const_left (hq12.add hq13)
       (c := -(g / (2 * Real.pi)))).add hfr
@@ -2673,7 +2686,7 @@ theorem lin_cert_shapeU (g : ℝ) :
         ((Real.sqrt 3 / 2 * 1 - -1 * -(Real.sqrt 3)) / 1 ^ 2) 0 :=
       deriv_congr (hasDerivAt_quot0 (-(1)) (Real.sqrt 3 / 2) 1 (-(Real.sqrt 3)) 1
         (by norm_num)) (fun s => by ring)
-    have hfr : HasDerivAt (fun s => lagrangeOmega g 1 * eqY3) (0:ℝ) 0 :=
+    have hfr : HasDerivAt (fun _s => lagrangeOmega g 1 * eqY3) (0:ℝ) 0 :=
       hasDerivAt_const (c := lagrangeOmega g 1 * eqY3) (x := (0:ℝ))
     have hfull := (deriv_mul_const_left (hq31.add hq32)
       (c := -(g / (2 * Real.pi)))).add hfr
@@ -2693,7 +2706,7 @@ theorem lin_cert_shapeU (g : ℝ) :
         ((-(1 / 2) * 1 - 0 * -(Real.sqrt 3)) / 1 ^ 2) 0 :=
       deriv_congr (hasDerivAt_quot0 0 (-(1 / 2)) 1 (-(Real.sqrt 3)) 1
         (by norm_num)) (fun s => by ring)
-    have hfr : HasDerivAt (fun s => -(lagrangeOmega g 1) * eqX3) (0:ℝ) 0 :=
+    have hfr : HasDerivAt (fun _s => -(lagrangeOmega g 1) * eqX3) (0:ℝ) 0 :=
       hasDerivAt_const (c := -(lagrangeOmega g 1) * eqX3) (x := (0:ℝ))
     have hfull := (deriv_mul_const_left (hq31.add hq32)
       (c := g / (2 * Real.pi))).add hfr
@@ -2758,7 +2771,7 @@ theorem lin_cert_shapeW (g : ℝ) :
         ((0 * 1 - Real.sqrt 3 / 2 * 1) / 1 ^ 2) 0 :=
       deriv_congr (hasDerivAt_quot0 (Real.sqrt 3 / 2) 0 1 1 1
         (by norm_num)) (fun s => by ring)
-    have hfr : HasDerivAt (fun s => -(lagrangeOmega g 1) * eqX1) (0:ℝ) 0 :=
+    have hfr : HasDerivAt (fun _s => -(lagrangeOmega g 1) * eqX1) (0:ℝ) 0 :=
       hasDerivAt_const (c := -(lagrangeOmega g 1) * eqX1) (x := (0:ℝ))
     have hfull := (deriv_mul_const_left (hq12.add hq13)
       (c := g / (2 * Real.pi))).add hfr
@@ -2825,7 +2838,7 @@ theorem lin_cert_shapeW (g : ℝ) :
         ((-(1 / 2) * 1 - -(1) * 1) / 1 ^ 2) 0 :=
       deriv_congr (hasDerivAt_quot0 (-(1)) (-(1 / 2)) 1 1 1
         (by norm_num)) (fun s => by ring)
-    have hfr : HasDerivAt (fun s => lagrangeOmega g 1 * eqY3) (0:ℝ) 0 :=
+    have hfr : HasDerivAt (fun _s => lagrangeOmega g 1 * eqY3) (0:ℝ) 0 :=
       hasDerivAt_const (c := lagrangeOmega g 1 * eqY3) (x := (0:ℝ))
     have hfull := (deriv_mul_const_left (hq31.add hq32)
       (c := -(g / (2 * Real.pi)))).add hfr
@@ -2845,7 +2858,7 @@ theorem lin_cert_shapeW (g : ℝ) :
         ((-(Real.sqrt 3 / 2) * 1 - 0 * 1) / 1 ^ 2) 0 :=
       deriv_congr (hasDerivAt_quot0 0 (-(Real.sqrt 3 / 2)) 1 1 1
         (by norm_num)) (fun s => by ring)
-    have hfr : HasDerivAt (fun s => -(lagrangeOmega g 1) * eqX3) (0:ℝ) 0 :=
+    have hfr : HasDerivAt (fun _s => -(lagrangeOmega g 1) * eqX3) (0:ℝ) 0 :=
       hasDerivAt_const (c := -(lagrangeOmega g 1) * eqX3) (x := (0:ℝ))
     have hfull := (deriv_mul_const_left (hq31.add hq32)
       (c := g / (2 * Real.pi))).add hfr
@@ -3131,14 +3144,14 @@ theorem lin_sol_shape (g p q t : ℝ) :
           + Real.sqrt 3 / 2 * shapeWamp p q (lagrangeOmega g 1) t)
         (-(Real.sqrt 3 / 2) * shapeUamp p q (lagrangeOmega g 1) t
           + shapeWamp p q (lagrangeOmega g 1) t / 2) 0 0) t
-    ∧ HasDerivAt (fun s => eqX3)
+    ∧ HasDerivAt (fun _s => eqX3)
       (g / (2 * Real.pi) * linX3 (shapeUamp p q (lagrangeOmega g 1) t)
         (shapeWamp p q (lagrangeOmega g 1) t)
         (shapeUamp p q (lagrangeOmega g 1) t / 2
           + Real.sqrt 3 / 2 * shapeWamp p q (lagrangeOmega g 1) t)
         (-(Real.sqrt 3 / 2) * shapeUamp p q (lagrangeOmega g 1) t
           + shapeWamp p q (lagrangeOmega g 1) t / 2) 0 0) t
-    ∧ HasDerivAt (fun s => eqY3)
+    ∧ HasDerivAt (fun _s => eqY3)
       (g / (2 * Real.pi) * linY3 (shapeUamp p q (lagrangeOmega g 1) t)
         (shapeWamp p q (lagrangeOmega g 1) t)
         (shapeUamp p q (lagrangeOmega g 1) t / 2
@@ -3190,7 +3203,7 @@ theorem lin_sol_shape (g p q t : ℝ) :
     linearly, Q(t) = q − 2ω·p·t — the generalized zero eigenvalue: no
     growth, but no restoration either. -/
 theorem lin_sol_size (g p q t : ℝ) :
-    HasDerivAt (fun s => eqX1 + p / Real.sqrt 3)
+    HasDerivAt (fun _s => eqX1 + p / Real.sqrt 3)
       (g / (2 * Real.pi) * linX1 (p / Real.sqrt 3)
         (sizeDriftQ p q (lagrangeOmega g 1) t / Real.sqrt 3)
         (-(p / (2 * Real.sqrt 3)) - sizeDriftQ p q (lagrangeOmega g 1) t / 2)
@@ -3347,7 +3360,7 @@ theorem lin_bound_size (g p q t : ℝ) :
     have h2 : Real.sqrt (q ^ 2) ≤ Real.sqrt (p ^ 2 + q ^ 2) :=
       Real.sqrt_le_sqrt h1
     rwa [Real.sqrt_sq_eq_abs] at h2
-  have hR : 2 * lagrangeOmega g 1 * p * t = 2 * lagrangeOmega g 1 * p * t := rfl
+  have _hR : 2 * lagrangeOmega g 1 * p * t = 2 * lagrangeOmega g 1 * p * t := rfl
   have hkey : -(q * (2 * lagrangeOmega g 1 * p * t))
       ≤ abs q * abs (2 * lagrangeOmega g 1 * p * t) := by
     have h4 : -(q * (2 * lagrangeOmega g 1 * p * t))
@@ -4011,7 +4024,7 @@ theorem s9_rel_eq (g1 g2 g3 a : ℝ) (ha : a ≠ 0) (hG : g1 + g2 + g3 ≠ 0) :
     parameter**: ω(c·a) = ω(a)/c² — the §7 scaling law persists for
     arbitrary circulations; dω/da ≠ 0, so the branch continues through
     every scale with no bifurcation of the rotation rate. -/
-theorem s9_omega_scale (g1 g2 g3 a c : ℝ) (hc : c ≠ 0) :
+theorem s9_omega_scale (g1 g2 g3 a c : ℝ) (_hc : c ≠ 0) :
     genOmega g1 g2 g3 (c * a) = genOmega g1 g2 g3 a / c ^ 2 := by
   unfold genOmega
   rw [show (c * a) ^ 2 = c ^ 2 * a ^ 2 from by ring]
@@ -4299,22 +4312,22 @@ noncomputable def genLinY1 (g1 g2 g3 dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
     2) * (Real.sqrt 3 * g3 * dy3) - (3 / 2) * (g3 * dx1) + (1 / 2) * (g3 * dx3)
 
 /-- Row 3 (rotX₂). -/
-noncomputable def genLinX2 (g1 g2 g3 dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def genLinX2 (g1 g2 g3 dx1 dy1 dx2 dy2 _dx3 dy3 : ℝ) : ℝ :=
 (1 / 2) * (Real.sqrt 3 * g1 * dx1) - (1 / 2) * (Real.sqrt 3 * g1 * dx2) + (1 / 2) * (g1
     * dy1) + (1 / 2) * (g1 * dy2) + g2 * dy2 + 2 * (g3 * dy2) - g3 * dy3
 
 /-- Row 4 (rotY₂). -/
-noncomputable def genLinY2 (g1 g2 g3 dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def genLinY2 (g1 g2 g3 dx1 dy1 dx2 dy2 dx3 _dy3 : ℝ) : ℝ :=
 -(1 / 2) * (Real.sqrt 3 * g1 * dy1) + (1 / 2) * (Real.sqrt 3 * g1 * dy2) + (1 / 2) * (g1
     * dx1) - (3 / 2) * (g1 * dx2) - g2 * dx2 - g3 * dx3
 
 /-- Row 5 (rotX₃). -/
-noncomputable def genLinX3 (g1 g2 g3 dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def genLinX3 (g1 g2 g3 dx1 dy1 _dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
 -(1 / 2) * (Real.sqrt 3 * g1 * dx1) + (1 / 2) * (Real.sqrt 3 * g1 * dx3) + (1 / 2) * (g1
     * dy1) + (1 / 2) * (g1 * dy3) - g2 * dy2 + 2 * (g2 * dy3) + g3 * dy3
 
 /-- Row 6 (rotY₃). -/
-noncomputable def genLinY3 (g1 g2 g3 dx1 dy1 dx2 dy2 dx3 dy3 : ℝ) : ℝ :=
+noncomputable def genLinY3 (g1 g2 g3 dx1 dy1 dx2 _dy2 dx3 dy3 : ℝ) : ℝ :=
 (1 / 2) * (Real.sqrt 3 * g1 * dy1) - (1 / 2) * (Real.sqrt 3 * g1 * dy3) + (1 / 2) * (g1
     * dx1) - (3 / 2) * (g1 * dx3) - g2 * dx2 - g3 * dx3
 
@@ -5109,7 +5122,7 @@ private theorem s10_amgm3 (x y z : ℝ) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z)
   have h1 : 4 * x * y ≤ (x + y) ^ 2 := by nlinarith [sq_nonneg (x - y)]
   have hzs : z = 3 - x - y := by linarith
   subst hzs
-  have hs : 0 < x + y := by linarith
+  have _hs : 0 < x + y := by linarith
   have hz2 : 0 ≤ 3 - x - y := le_of_lt hz
   have hprod : 0 ≤ (2 - (x + y)) ^ 2 * ((x + y) + 1) := by
     have hp2 : 0 ≤ (2 - (x + y)) ^ 2 := sq_nonneg _
@@ -5219,7 +5232,7 @@ theorem s10_coercive (g x1 y1 x2 y2 x3 y3 : ℝ) (hg : g ≠ 0)
         + (d2 x2 y2 x3 y3 - 1) ^ 2) / 3 := by
     linarith
   set U := (d2 x1 y1 x2 y2 - 1) ^ 2 + (d2 x1 y1 x3 y3 - 1) ^ 2
-    + (d2 x2 y2 x3 y3 - 1) ^ 2 with hUdef
+    + (d2 x2 y2 x3 y3 - 1) ^ 2 with _hUdef
   have hs12 : 0 ≤ d2 x1 y1 x2 y2 := by unfold d2; positivity
   have hs13 : 0 ≤ d2 x1 y1 x3 y3 := by unfold d2; positivity
   have hs23 : 0 ≤ d2 x2 y2 x3 y3 := by unfold d2; positivity
@@ -5360,7 +5373,7 @@ private theorem s10_dlog4 (t X Y P : ℝ) (hne : d2 X Y P t ≠ 0) :
 private theorem s10_dH_x1 (g : ℝ) :
     HasDerivAt (fun w => Hvortex g g g w eqY1 eqX2 eqY2 eqX3 eqY3)
       (-(3 * g * g / (2 * Real.pi)) * eqX1) eqX1 := by
-  have hs3ne : Real.sqrt 3 ≠ 0 := by positivity
+  have _hs3ne : Real.sqrt 3 ≠ 0 := by positivity
   have hA : HasDerivAt (fun w : ℝ => Real.log (vortexDist w eqY1 eqX2 eqY2))
       (Real.sqrt 3 / 2) eqX1 :=
     (s10_dlog1 eqX1 eqY1 eqX2 eqY2 (by rw [d2_anchor12]; norm_num)).congr_deriv
@@ -5369,7 +5382,7 @@ private theorem s10_dH_x1 (g : ℝ) :
       (Real.sqrt 3 / 2) eqX1 :=
     (s10_dlog1 eqX1 eqY1 eqX3 eqY3 (by rw [d2_anchor13]; norm_num)).congr_deriv
       (by rw [eqdx13, d2_anchor13]; ring)
-  have hC : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX2 eqY2 eqX3 eqY3)) 0 eqX1 :=
+  have hC : HasDerivAt (fun _w : ℝ => Real.log (vortexDist eqX2 eqY2 eqX3 eqY3)) 0 eqX1 :=
     hasDerivAt_const _ _
   have hsum := ((hA.const_mul (g * g)).add (hB.const_mul (g * g))).add (hC.const_mul (g * g))
   have hsum2 := deriv_mul_const_left hsum (c := -(1 / (2 * Real.pi)))
@@ -5387,7 +5400,7 @@ private theorem s10_dH_y1 (g : ℝ) :
       (1 / 2) eqY1 :=
     (s10_dlog2 eqY1 eqX1 eqX3 eqY3 (by rw [d2_anchor13]; norm_num)).congr_deriv
       (by rw [eqdy13, d2_anchor13]; ring)
-  have hC : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX2 eqY2 eqX3 eqY3)) 0 eqY1 :=
+  have hC : HasDerivAt (fun _w : ℝ => Real.log (vortexDist eqX2 eqY2 eqX3 eqY3)) 0 eqY1 :=
     hasDerivAt_const _ _
   have hsum := ((hA.const_mul (g * g)).add (hB.const_mul (g * g))).add (hC.const_mul (g * g))
   have hsum2 := deriv_mul_const_left hsum (c := -(1 / (2 * Real.pi)))
@@ -5397,7 +5410,7 @@ private theorem s10_dH_y1 (g : ℝ) :
 private theorem s10_dH_x2 (g : ℝ) :
     HasDerivAt (fun w => Hvortex g g g eqX1 eqY1 w eqY2 eqX3 eqY3)
       (-(3 * g * g / (2 * Real.pi)) * eqX2) eqX2 := by
-  have hs3ne : Real.sqrt 3 ≠ 0 := by positivity
+  have _hs3ne : Real.sqrt 3 ≠ 0 := by positivity
   have hA : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX1 eqY1 w eqY2))
       (-(Real.sqrt 3 / 2)) eqX2 :=
     (s10_dlog3 eqX2 eqX1 eqY1 eqY2 (by rw [d2_anchor12]; norm_num)).congr_deriv
@@ -5406,7 +5419,7 @@ private theorem s10_dH_x2 (g : ℝ) :
       0 eqX2 :=
     (s10_dlog1 eqX2 eqY2 eqX3 eqY3 (by rw [d2_anchor23]; norm_num)).congr_deriv
       (by rw [eqdx23, d2_anchor23]; ring)
-  have hC : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX3 eqY3)) 0 eqX2 :=
+  have hC : HasDerivAt (fun _w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX3 eqY3)) 0 eqX2 :=
     hasDerivAt_const _ _
   have hsum := ((hA.const_mul (g * g)).add (hB.const_mul (g * g))).add (hC.const_mul (g * g))
   have hsum2 := deriv_mul_const_left hsum (c := -(1 / (2 * Real.pi)))
@@ -5424,7 +5437,7 @@ private theorem s10_dH_y2 (g : ℝ) :
       1 eqY2 :=
     (s10_dlog2 eqY2 eqX2 eqX3 eqY3 (by rw [d2_anchor23]; norm_num)).congr_deriv
       (by rw [eqdy23, d2_anchor23]; ring)
-  have hC : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX3 eqY3)) 0 eqY2 :=
+  have hC : HasDerivAt (fun _w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX3 eqY3)) 0 eqY2 :=
     hasDerivAt_const _ _
   have hsum := ((hA.const_mul (g * g)).add (hB.const_mul (g * g))).add (hC.const_mul (g * g))
   have hsum2 := deriv_mul_const_left hsum (c := -(1 / (2 * Real.pi)))
@@ -5434,7 +5447,7 @@ private theorem s10_dH_y2 (g : ℝ) :
 private theorem s10_dH_x3 (g : ℝ) :
     HasDerivAt (fun w => Hvortex g g g eqX1 eqY1 eqX2 eqY2 w eqY3)
       (-(3 * g * g / (2 * Real.pi)) * eqX3) eqX3 := by
-  have hs3ne : Real.sqrt 3 ≠ 0 := by positivity
+  have _hs3ne : Real.sqrt 3 ≠ 0 := by positivity
   have hA : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX1 eqY1 w eqY3))
       (-(Real.sqrt 3 / 2)) eqX3 :=
     (s10_dlog3 eqX3 eqX1 eqY1 eqY3 (by rw [d2_anchor13]; norm_num)).congr_deriv
@@ -5445,7 +5458,7 @@ private theorem s10_dH_x3 (g : ℝ) :
       (by
         have e : eqX3 - eqX2 = 0 := by unfold eqX2 eqX3; ring
         rw [e, d2_anchor23]; ring)
-  have hC : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX2 eqY2)) 0 eqX3 :=
+  have hC : HasDerivAt (fun _w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX2 eqY2)) 0 eqX3 :=
     hasDerivAt_const _ _
   have hsum := ((hA.const_mul (g * g)).add (hB.const_mul (g * g))).add (hC.const_mul (g * g))
   have hsum2 := deriv_mul_const_left hsum (c := -(1 / (2 * Real.pi)))
@@ -5465,7 +5478,7 @@ private theorem s10_dH_y3 (g : ℝ) :
       (by
         have e : eqY3 - eqY2 = -1 := by unfold eqY2 eqY3; ring
         rw [e, d2_anchor23]; ring)
-  have hC : HasDerivAt (fun w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX2 eqY2)) 0 eqY3 :=
+  have hC : HasDerivAt (fun _w : ℝ => Real.log (vortexDist eqX1 eqY1 eqX2 eqY2)) 0 eqY3 :=
     hasDerivAt_const _ _
   have hsum := ((hA.const_mul (g * g)).add (hB.const_mul (g * g))).add (hC.const_mul (g * g))
   have hsum2 := deriv_mul_const_left hsum (c := -(1 / (2 * Real.pi)))
@@ -5480,77 +5493,77 @@ private theorem s10_dI_x1 (g : ℝ) :
     refine HasDerivAt.congr_deriv ((hasDerivAt_id eqX1).mul (hasDerivAt_id eqX1)) ?_
     simp only [id_eq]
     ring
-  have h2 : HasDerivAt (fun w : ℝ => eqY1 * eqY1) 0 eqX1 := hasDerivAt_const _ _
-  have h3 : HasDerivAt (fun w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqX1 :=
+  have h2 : HasDerivAt (fun _w : ℝ => eqY1 * eqY1) 0 eqX1 := hasDerivAt_const _ _
+  have h3 : HasDerivAt (fun _w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqX1 :=
     hasDerivAt_const _ _
-  have h4 : HasDerivAt (fun w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqX1 :=
+  have h4 : HasDerivAt (fun _w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqX1 :=
     hasDerivAt_const _ _
   have h := ((h1.add h2).const_mul g).add ((h3.const_mul g).add (h4.const_mul g))
   exact (deriv_congr h (by intro w; unfold Ivortex; ring)).congr_deriv (by ring)
 
 private theorem s10_dI_y1 (g : ℝ) :
     HasDerivAt (fun w => Ivortex g g g eqX1 w eqX2 eqY2 eqX3 eqY3) (2 * g * eqY1) eqY1 := by
-  have h1 : HasDerivAt (fun w : ℝ => eqX1 * eqX1) 0 eqY1 := hasDerivAt_const _ _
+  have h1 : HasDerivAt (fun _w : ℝ => eqX1 * eqX1) 0 eqY1 := hasDerivAt_const _ _
   have h2 : HasDerivAt (fun w : ℝ => w * w) (eqY1 + eqY1) eqY1 := by
     refine HasDerivAt.congr_deriv ((hasDerivAt_id eqY1).mul (hasDerivAt_id eqY1)) ?_
     simp only [id_eq]
     ring
-  have h3 : HasDerivAt (fun w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqY1 :=
+  have h3 : HasDerivAt (fun _w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqY1 :=
     hasDerivAt_const _ _
-  have h4 : HasDerivAt (fun w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqY1 :=
+  have h4 : HasDerivAt (fun _w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqY1 :=
     hasDerivAt_const _ _
   have h := ((h1.add h2).const_mul g).add ((h3.const_mul g).add (h4.const_mul g))
   exact (deriv_congr h (by intro w; unfold Ivortex; ring)).congr_deriv (by ring)
 
 private theorem s10_dI_x2 (g : ℝ) :
     HasDerivAt (fun w => Ivortex g g g eqX1 eqY1 w eqY2 eqX3 eqY3) (2 * g * eqX2) eqX2 := by
-  have h1 : HasDerivAt (fun w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqX2 :=
+  have h1 : HasDerivAt (fun _w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqX2 :=
     hasDerivAt_const _ _
   have h2 : HasDerivAt (fun w : ℝ => w * w) (eqX2 + eqX2) eqX2 := by
     refine HasDerivAt.congr_deriv ((hasDerivAt_id eqX2).mul (hasDerivAt_id eqX2)) ?_
     simp only [id_eq]
     ring
-  have h3 : HasDerivAt (fun w : ℝ => eqY2 * eqY2) 0 eqX2 := hasDerivAt_const _ _
-  have h4 : HasDerivAt (fun w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqX2 :=
+  have h3 : HasDerivAt (fun _w : ℝ => eqY2 * eqY2) 0 eqX2 := hasDerivAt_const _ _
+  have h4 : HasDerivAt (fun _w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqX2 :=
     hasDerivAt_const _ _
   have h := ((h1.add h2).const_mul g).add ((h3.const_mul g).add (h4.const_mul g))
   exact (deriv_congr h (by intro w; unfold Ivortex; ring)).congr_deriv (by ring)
 
 private theorem s10_dI_y2 (g : ℝ) :
     HasDerivAt (fun w => Ivortex g g g eqX1 eqY1 eqX2 w eqX3 eqY3) (2 * g * eqY2) eqY2 := by
-  have h1 : HasDerivAt (fun w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqY2 :=
+  have h1 : HasDerivAt (fun _w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqY2 :=
     hasDerivAt_const _ _
-  have h2 : HasDerivAt (fun w : ℝ => eqX2 * eqX2) 0 eqY2 := hasDerivAt_const _ _
+  have h2 : HasDerivAt (fun _w : ℝ => eqX2 * eqX2) 0 eqY2 := hasDerivAt_const _ _
   have h3 : HasDerivAt (fun w : ℝ => w * w) (eqY2 + eqY2) eqY2 := by
     refine HasDerivAt.congr_deriv ((hasDerivAt_id eqY2).mul (hasDerivAt_id eqY2)) ?_
     simp only [id_eq]
     ring
-  have h4 : HasDerivAt (fun w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqY2 :=
+  have h4 : HasDerivAt (fun _w : ℝ => eqX3 * eqX3 + eqY3 * eqY3) 0 eqY2 :=
     hasDerivAt_const _ _
   have h := ((h1.add h2).const_mul g).add ((h3.const_mul g).add (h4.const_mul g))
   exact (deriv_congr h (by intro w; unfold Ivortex; ring)).congr_deriv (by ring)
 
 private theorem s10_dI_x3 (g : ℝ) :
     HasDerivAt (fun w => Ivortex g g g eqX1 eqY1 eqX2 eqY2 w eqY3) (2 * g * eqX3) eqX3 := by
-  have h1 : HasDerivAt (fun w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqX3 :=
+  have h1 : HasDerivAt (fun _w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqX3 :=
     hasDerivAt_const _ _
-  have h2 : HasDerivAt (fun w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqX3 :=
+  have h2 : HasDerivAt (fun _w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqX3 :=
     hasDerivAt_const _ _
   have h3 : HasDerivAt (fun w : ℝ => w * w) (eqX3 + eqX3) eqX3 := by
     refine HasDerivAt.congr_deriv ((hasDerivAt_id eqX3).mul (hasDerivAt_id eqX3)) ?_
     simp only [id_eq]
     ring
-  have h4 : HasDerivAt (fun w : ℝ => eqY3 * eqY3) 0 eqX3 := hasDerivAt_const _ _
+  have h4 : HasDerivAt (fun _w : ℝ => eqY3 * eqY3) 0 eqX3 := hasDerivAt_const _ _
   have h := ((h1.add h2).const_mul g).add ((h3.const_mul g).add (h4.const_mul g))
   exact (deriv_congr h (by intro w; unfold Ivortex; ring)).congr_deriv (by ring)
 
 private theorem s10_dI_y3 (g : ℝ) :
     HasDerivAt (fun w => Ivortex g g g eqX1 eqY1 eqX2 eqY2 eqX3 w) (2 * g * eqY3) eqY3 := by
-  have h1 : HasDerivAt (fun w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqY3 :=
+  have h1 : HasDerivAt (fun _w : ℝ => eqX1 * eqX1 + eqY1 * eqY1) 0 eqY3 :=
     hasDerivAt_const _ _
-  have h2 : HasDerivAt (fun w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqY3 :=
+  have h2 : HasDerivAt (fun _w : ℝ => eqX2 * eqX2 + eqY2 * eqY2) 0 eqY3 :=
     hasDerivAt_const _ _
-  have h3 : HasDerivAt (fun w : ℝ => eqX3 * eqX3) 0 eqY3 := hasDerivAt_const _ _
+  have h3 : HasDerivAt (fun _w : ℝ => eqX3 * eqX3) 0 eqY3 := hasDerivAt_const _ _
   have h4 : HasDerivAt (fun w : ℝ => w * w) (eqY3 + eqY3) eqY3 := by
     refine HasDerivAt.congr_deriv ((hasDerivAt_id eqY3).mul (hasDerivAt_id eqY3)) ?_
     simp only [id_eq]
@@ -5658,7 +5671,7 @@ private theorem s10_propagate {dA dB dC : ℝ → ℝ}
     dA t0 ∈ Set.Icc (1/2 : ℝ) (3/2) ∧ dB t0 ∈ Set.Icc (1/2 : ℝ) (3/2)
       ∧ dC t0 ∈ Set.Icc (1/2 : ℝ) (3/2) := by
   set P : Set ℝ := dA ⁻¹' (Set.Icc (1/2 : ℝ) (3/2))
-    ∩ (dB ⁻¹' (Set.Icc (1/2 : ℝ) (3/2)) ∩ dC ⁻¹' (Set.Icc (1/2 : ℝ) (3/2))) with hPdef
+    ∩ (dB ⁻¹' (Set.Icc (1/2 : ℝ) (3/2)) ∩ dC ⁻¹' (Set.Icc (1/2 : ℝ) (3/2))) with _hPdef
   have hPcl : IsClosed P := by
     have e1 : IsClosed ((Set.univ : Set ℝ) ∩ dA ⁻¹' (Set.Icc (1/2 : ℝ) (3/2))) :=
       hcA.continuousOn.preimage_isClosed_of_isClosed isClosed_univ isClosed_Icc
@@ -5680,7 +5693,7 @@ private theorem s10_propagate {dA dB dC : ℝ → ℝ}
     · exact Set.mem_preimage.mpr (by
         rcases Set.mem_Icc.mp h3 with ⟨m1, m2⟩
         exact Set.mem_Icc.mpr ⟨by linarith, by linarith⟩)
-  set E : Set ℝ := {s | 0 ≤ s ∧ s ≤ t0 ∧ ∀ r ∈ Set.Icc (0 : ℝ) s, r ∈ P} with hEdef
+  set E : Set ℝ := {s | 0 ≤ s ∧ s ≤ t0 ∧ ∀ r ∈ Set.Icc (0 : ℝ) s, r ∈ P} with _hEdef
   have hE0 : (0 : ℝ) ∈ E := by
     refine ⟨le_refl _, ht0, ?_⟩
     intro r hr
@@ -5688,8 +5701,8 @@ private theorem s10_propagate {dA dB dC : ℝ → ℝ}
     have hr0 : r = 0 := by linarith
     rw [hr0]
     exact h0P
-  have hEne : E.Nonempty := ⟨0, hE0⟩
-  set T := sSup E with hTdef
+  have _hEne : E.Nonempty := ⟨0, hE0⟩
+  set T := sSup E with _hTdef
   have hTle : T ≤ t0 := Real.sSup_le (fun s hs => hs.2.1) ht0
   have hEbdd : BddAbove E := ⟨t0, fun x hx => hx.2.1⟩
   have hTge : (0 : ℝ) ≤ T := le_csSup hEbdd hE0
@@ -6439,10 +6452,10 @@ theorem s10_col_count_neg1 (s : ℝ) :
   · intro h
     rw [hform s] at h
     rcases mul_eq_zero.mp h with h1 | h1
-    · exact Or.inl (by linarith)
     · rcases mul_eq_zero.mp h1 with h2 | h2
+      · exact Or.inl h2
       · exact Or.inr (by linarith)
-      · exact Or.inr (by linarith)
+    · exact Or.inr (by linarith)
   · intro h
     rcases h with h | h
     · rw [hform s, h]
@@ -6466,13 +6479,13 @@ theorem s10_col_count_neg2 (s : ℝ) :
   · intro h
     rw [hform s] at h
     rcases mul_eq_zero.mp h with h1 | h1
-    · exact Or.inl (by linarith)
     · rcases mul_eq_zero.mp h1 with h2 | h2
+      · exact Or.inl h2
       · exact Or.inr (by linarith)
-      · rcases mul_eq_zero.mp h2 with h3 | h3
-        · exact absurd h3 (by norm_num : ((-3:ℝ) ≠ 0))
-        · rw [sq_eq_zero_iff] at h3
-          exact Or.inr (by linarith)
+    · rcases mul_eq_zero.mp h1 with h2 | h2
+      · exact absurd h2 (by norm_num : ((-3 : ℝ) ≠ 0))
+      · have h4 : s - 1 = 0 := by simpa using h2
+        exact Or.inr (by linarith)
   · intro h
     rcases h with h | h
     · rw [hform s, h]
@@ -6515,6 +6528,754 @@ theorem s10_col_asym2 :
     norm_num
   exact s10_col_sol_gen (-1 / 4) 1 ((-9: ℝ) / 5) ((-16: ℝ) / 5) (25 / 168 / Real.pi)
     he12 e13 e23 h1 h2 h3
+
+/-! ## Section 11 — the bridge: Theorem 3.1 closed form vs KirchhoffSol
+
+    This section closes the boundary between Section 1 (the closed form
+    `rClosed`/`thetaClosed` of Theorem 3.1) and Section 5 (`KirchhoffSol`)
+    in BOTH directions, with theorems rather than prose:
+
+    * the RIGID polar form (constant radius `R`, no radial modulation) IS
+      a Kirchhoff solution — `polarKirchhoffSol`, the polar-coordinate
+      face of `lagrangeSol` (Section 6);
+    * the BREATHING closed form of Theorem 3.1 (modulation amplitude
+      `eps C > 0`) is NOT a Kirchhoff solution for equal nonzero
+      circulations — `breath_not_kirchhoffSol` — and in fact for no
+      circulations at all: `breath_not_kirchhoffSol_any` shows that
+      `P`-conservation between `t = 0` and the third-period shift
+      `τ = 2π/(3ω)` (where the choreography cyclically permutes the
+      positions) forces `Γ₁ = Γ₂ = Γ₃`, the zero case is excluded by
+      constancy of `x₁`, and the equal case is the obstruction above.
+      The obstruction is the
+      Hamiltonian: `P`, `Q`, `I` are in fact constant along the breathing
+      trajectory (`breath_P`, `breath_Q`, `breath_I`), but `H` takes
+      distinct values at `t = 0` and at the half-period `t = π/ω`
+      (`breathH_half_lt_zero`), while every Kirchhoff solution has
+      constant `H` (Section 5).  The statement is sharp in the regime
+      `π·ln 2 < C_Ch` certified in Section 1 (`rClosed_pos`). -/
+
+/-- Cartesian `x`-coordinate of the breathing closed form (Theorem 3.1)
+    placed in the plane: `x_k = r_k·cos θ_k`. -/
+noncomputable def breathX (C T t : ℝ) (k : ℕ) : ℝ :=
+  rClosed C T t k * Real.cos (thetaClosed C T t k)
+
+/-- Cartesian `y`-coordinate of the breathing closed form:
+    `y_k = r_k·sin θ_k`. -/
+noncomputable def breathY (C T t : ℝ) (k : ℕ) : ℝ :=
+  rClosed C T t k * Real.sin (thetaClosed C T t k)
+
+/-- The Kirchhoff Hamiltonian evaluated along the breathing closed form
+    (equal circulations `g`). -/
+noncomputable def breathH (C T g t : ℝ) : ℝ :=
+  Hvortex g g g (breathX C T t 0) (breathY C T t 0) (breathX C T t 1)
+    (breathY C T t 1) (breathX C T t 2) (breathY C T t 2)
+
+/-- Rigid polar form, `x`-coordinate: constant radius `R` rotating at
+    angular velocity `ω` — the modulation-free face of the closed form. -/
+noncomputable def polarX (R ω t : ℝ) (k : ℕ) : ℝ :=
+  R * Real.cos (ω * t + 2 * Real.pi * k / 3)
+
+/-- Rigid polar form, `y`-coordinate. -/
+noncomputable def polarY (R ω t : ℝ) (k : ℕ) : ℝ :=
+  R * Real.sin (ω * t + 2 * Real.pi * k / 3)
+
+/-! ### trig sums along the breathing angles -/
+
+/-- The three breathing angles sum to zero cosine at every instant. -/
+private theorem cos_theta_sum (C T t : ℝ) :
+    Real.cos (thetaClosed C T t 0) + Real.cos (thetaClosed C T t 1)
+      + Real.cos (thetaClosed C T t 2) = 0 := by
+  unfold thetaClosed
+  rw [phase0_eq, phase1_eq, phase2_eq]
+  exact cos_sum _
+
+/-- The three breathing angles sum to zero sine at every instant. -/
+private theorem sin_theta_sum (C T t : ℝ) :
+    Real.sin (thetaClosed C T t 0) + Real.sin (thetaClosed C T t 1)
+      + Real.sin (thetaClosed C T t 2) = 0 := by
+  unfold thetaClosed
+  rw [phase0_eq, phase1_eq, phase2_eq]
+  exact sin_sum _
+
+/-- `Σ cos²θ_k = 3/2` along the breathing angles (double-angle sum). -/
+private theorem cos_sq_theta_sum (C T t : ℝ) :
+    Real.cos (thetaClosed C T t 0) ^ 2 + Real.cos (thetaClosed C T t 1) ^ 2
+      + Real.cos (thetaClosed C T t 2) ^ 2 = 3 / 2 := by
+  have hsum : Real.cos (2 * thetaClosed C T t 0)
+      + Real.cos (2 * thetaClosed C T t 1) + Real.cos (2 * thetaClosed C T t 2) = 0 := by
+    unfold thetaClosed
+    rw [phase0_eq, phase1_eq, phase2_eq,
+      show 2 * (omega C T * t) = 2 * omega C T * t by ring,
+      show 2 * (omega C T * t + 2 * Real.pi / 3)
+        = 2 * omega C T * t + 4 * Real.pi / 3 by ring,
+      show 2 * (omega C T * t + 4 * Real.pi / 3)
+        = (2 * omega C T * t + 2 * Real.pi / 3) + 2 * Real.pi by ring,
+      Real.cos_add_two_pi]
+    have h := cos_sum (2 * omega C T * t)
+    linarith [h]
+  have e : ∀ x : ℝ, Real.cos x ^ 2 = 1 / 2 + Real.cos (2 * x) / 2 := by
+    intro x
+    have h1 := Real.sin_sq_add_cos_sq x
+    have h2 : Real.cos (2 * x) = Real.cos x ^ 2 - Real.sin x ^ 2 := by
+      rw [show 2 * x = x + x by ring, Real.cos_add]
+      ring
+    linarith [h1, h2]
+  rw [e, e, e]
+  linarith [hsum]
+
+/-- `Σ sin θ_k · cos θ_k = 0` along the breathing angles. -/
+private theorem sin_cos_theta_sum (C T t : ℝ) :
+    Real.sin (thetaClosed C T t 0) * Real.cos (thetaClosed C T t 0)
+      + Real.sin (thetaClosed C T t 1) * Real.cos (thetaClosed C T t 1)
+      + Real.sin (thetaClosed C T t 2) * Real.cos (thetaClosed C T t 2) = 0 := by
+  have hsum : Real.sin (2 * thetaClosed C T t 0)
+      + Real.sin (2 * thetaClosed C T t 1) + Real.sin (2 * thetaClosed C T t 2) = 0 := by
+    unfold thetaClosed
+    rw [phase0_eq, phase1_eq, phase2_eq,
+      show 2 * (omega C T * t) = 2 * omega C T * t by ring,
+      show 2 * (omega C T * t + 2 * Real.pi / 3)
+        = 2 * omega C T * t + 4 * Real.pi / 3 by ring,
+      show 2 * (omega C T * t + 4 * Real.pi / 3)
+        = (2 * omega C T * t + 2 * Real.pi / 3) + 2 * Real.pi by ring,
+      Real.sin_add_two_pi]
+    have h := sin_sum (2 * omega C T * t)
+    linarith [h]
+  have e : ∀ x : ℝ, Real.sin x * Real.cos x = Real.sin (2 * x) / 2 := by
+    intro x
+    have h : Real.sin (2 * x) = 2 * (Real.sin x * Real.cos x) := by
+      rw [show 2 * x = x + x by ring, Real.sin_add]
+      ring
+    linarith [h]
+  rw [e, e, e]
+  linarith [hsum]
+
+/-! ### the classical integrals along the breathing trajectory -/
+
+/-- **Linear impulse P along the breathing form is constant** (and
+    equals `3g√C·ε/2`): the radial modulation does not move `P`. -/
+theorem breath_P (C T g t : ℝ) :
+    Pvortex g g g (breathX C T t 0) (breathX C T t 1) (breathX C T t 2)
+      = g * Real.sqrt C * (3 * eps C / 2) := by
+  have h1 := cos_theta_sum C T t
+  have h2 := cos_sq_theta_sum C T t
+  simp only [thetaClosed] at h1 h2
+  unfold Pvortex breathX rClosed thetaClosed
+  linear_combination (g * Real.sqrt C) * h1 + (g * Real.sqrt C * eps C) * h2
+
+/-- **Linear impulse Q along the breathing form is identically zero.** -/
+theorem breath_Q (C T g t : ℝ) :
+    Qvortex g g g (breathY C T t 0) (breathY C T t 1) (breathY C T t 2) = 0 := by
+  have h1 := sin_theta_sum C T t
+  have h2 := sin_cos_theta_sum C T t
+  simp only [thetaClosed] at h1 h2
+  unfold Qvortex breathY rClosed thetaClosed
+  linear_combination (g * Real.sqrt C) * h1 + (g * Real.sqrt C * eps C) * h2
+
+/-- **Angular impulse I along the breathing form is constant**
+    (`g·C·(3 + 3ε²/2)`): the modulation redistributes `Σr_k²` but
+    conserves its sum.  Together with `breath_P`/`breath_Q` this says
+    the breathing form preserves three of the four classical integrals. -/
+theorem breath_I (C T g t : ℝ) (hC : 0 ≤ C) :
+    Ivortex g g g (breathX C T t 0) (breathY C T t 0) (breathX C T t 1)
+        (breathY C T t 1) (breathX C T t 2) (breathY C T t 2)
+      = g * C * (3 + 3 * (eps C) ^ 2 / 2) := by
+  have h1 := cos_theta_sum C T t
+  have h2 := cos_sq_theta_sum C T t
+  simp only [thetaClosed] at h1 h2
+  have hrad : ∀ k : ℕ, (breathX C T t k) ^ 2 + (breathY C T t k) ^ 2
+      = (rClosed C T t k) ^ 2 := by
+    intro k
+    unfold breathX breathY
+    have h := Real.sin_sq_add_cos_sq (thetaClosed C T t k)
+    linear_combination ((rClosed C T t k) ^ 2) * h
+  unfold Ivortex
+  rw [hrad 0, hrad 1, hrad 2]
+  unfold rClosed
+  simp only [mul_pow, Real.sq_sqrt hC]
+  linear_combination (2 * g * C * eps C) * h1 + (g * C * (eps C) ^ 2) * h2
+
+/-! ### squared distances along the breathing trajectory -/
+
+/-- Polar squared distance: `|rᵢe^{iθᵢ} − rⱼe^{iθⱼ}|²` in polar data. -/
+private theorem d2_polar (ri rj θi θj : ℝ) :
+    d2 (ri * Real.cos θi) (ri * Real.sin θi) (rj * Real.cos θj) (rj * Real.sin θj)
+      = ri ^ 2 + rj ^ 2 - 2 * ri * rj * Real.cos (θi - θj) := by
+  have h1 : Real.sin θi ^ 2 + Real.cos θi ^ 2 = 1 := Real.sin_sq_add_cos_sq θi
+  have h2 : Real.sin θj ^ 2 + Real.cos θj ^ 2 = 1 := Real.sin_sq_add_cos_sq θj
+  have h3 : Real.cos θi * Real.cos θj + Real.sin θi * Real.sin θj
+      = Real.cos (θi - θj) := by
+    rw [← Real.cos_sub]
+  have hexp : (ri * Real.cos θi - rj * Real.cos θj) ^ 2
+        + (ri * Real.sin θi - rj * Real.sin θj) ^ 2
+      = ri ^ 2 * (Real.sin θi ^ 2 + Real.cos θi ^ 2)
+        + rj ^ 2 * (Real.sin θj ^ 2 + Real.cos θj ^ 2)
+        - 2 * ri * rj * (Real.cos θi * Real.cos θj
+          + Real.sin θi * Real.sin θj) := by ring
+  unfold d2
+  rw [hexp, h1, h2, h3]
+  ring
+
+/-- Cosine of the angular gap `θ₀ − θ₁` is `−1/2` at every instant. -/
+private theorem cos_theta_diff01 (C T t : ℝ) :
+    Real.cos (thetaClosed C T t 0 - thetaClosed C T t 1) = -(1 / 2) := by
+  unfold thetaClosed
+  rw [phase0_eq, phase1_eq,
+    show omega C T * t - (omega C T * t + 2 * Real.pi / 3)
+      = -(2 * Real.pi / 3) by ring, Real.cos_neg, cos_two_pi_div_three]
+
+/-- Cosine of the angular gap `θ₀ − θ₂` is `−1/2` at every instant. -/
+private theorem cos_theta_diff02 (C T t : ℝ) :
+    Real.cos (thetaClosed C T t 0 - thetaClosed C T t 2) = -(1 / 2) := by
+  unfold thetaClosed
+  rw [phase0_eq, phase2_eq,
+    show omega C T * t - (omega C T * t + 4 * Real.pi / 3)
+      = -(4 * Real.pi / 3) by ring, Real.cos_neg, cos_four_pi_div_three]
+
+/-- Cosine of the angular gap `θ₁ − θ₂` is `−1/2` at every instant. -/
+private theorem cos_theta_diff12 (C T t : ℝ) :
+    Real.cos (thetaClosed C T t 1 - thetaClosed C T t 2) = -(1 / 2) := by
+  unfold thetaClosed
+  rw [phase1_eq, phase2_eq,
+    show (omega C T * t + 2 * Real.pi / 3) - (omega C T * t + 4 * Real.pi / 3)
+      = -(2 * Real.pi / 3) by ring, Real.cos_neg, cos_two_pi_div_three]
+
+/-- Squared breathing distance for a pair at `120°`: the `−2cos120° = +1`
+    law `d² = rᵢ² + rⱼ² + rᵢrⱼ`. -/
+private theorem d2_breath_of_cosdiff {C T t : ℝ} {i j : ℕ}
+    (hθ : Real.cos (thetaClosed C T t i - thetaClosed C T t j) = -(1 / 2)) :
+    d2 (breathX C T t i) (breathY C T t i) (breathX C T t j) (breathY C T t j)
+      = (rClosed C T t i) ^ 2 + (rClosed C T t j) ^ 2
+        + (rClosed C T t i) * (rClosed C T t j) := by
+  unfold breathX breathY
+  rw [d2_polar, hθ]
+  ring
+
+/-! #### radii at the two probe instants `t = 0` and `t = π/ω` -/
+
+/-- Radius of vortex 0 at `t = 0`. -/
+private theorem rClosed_zero0 (C T : ℝ) :
+    rClosed C T 0 0 = Real.sqrt C * (1 + eps C) := by
+  unfold rClosed
+  rw [phase0_eq, mul_zero, Real.cos_zero]
+  ring
+
+/-- Radius of vortex 1 at `t = 0` (`cos 2π/3 = −1/2`). -/
+private theorem rClosed_zero1 (C T : ℝ) :
+    rClosed C T 0 1 = Real.sqrt C * (1 - eps C / 2) := by
+  unfold rClosed
+  rw [phase1_eq, mul_zero, zero_add, cos_two_pi_div_three]
+  ring
+
+/-- Radius of vortex 2 at `t = 0` (`cos 4π/3 = −1/2`). -/
+private theorem rClosed_zero2 (C T : ℝ) :
+    rClosed C T 0 2 = Real.sqrt C * (1 - eps C / 2) := by
+  unfold rClosed
+  rw [phase2_eq, mul_zero, zero_add, cos_four_pi_div_three]
+  ring
+
+/-- Radius of vortex 0 at the half-period `t = π/ω` (`cos π = −1`). -/
+private theorem rClosed_half0 (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    rClosed C T (Real.pi / omega C T) 0 = Real.sqrt C * (1 - eps C) := by
+  have hw : omega C T ≠ 0 := omega_ne_zero hC hT
+  have hωt : omega C T * (Real.pi / omega C T) = Real.pi := by
+    field_simp [hw]
+    ring
+  unfold rClosed
+  rw [phase0_eq, hωt, Real.cos_pi]
+  ring
+
+/-- Radius of vortex 1 at the half-period (`cos(2π/3 + π) = 1/2`). -/
+private theorem rClosed_half1 (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    rClosed C T (Real.pi / omega C T) 1 = Real.sqrt C * (1 + eps C / 2) := by
+  have hw : omega C T ≠ 0 := omega_ne_zero hC hT
+  have hωt : omega C T * (Real.pi / omega C T) = Real.pi := by
+    field_simp [hw]
+    ring
+  unfold rClosed
+  rw [phase1_eq, hωt,
+    show Real.pi + 2 * Real.pi / 3 = 2 * Real.pi / 3 + Real.pi by ring,
+    cos_add_pi_unit, cos_two_pi_div_three]
+  ring
+
+/-- Radius of vortex 2 at the half-period (`cos(4π/3 + π) = 1/2`). -/
+private theorem rClosed_half2 (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    rClosed C T (Real.pi / omega C T) 2 = Real.sqrt C * (1 + eps C / 2) := by
+  have hw : omega C T ≠ 0 := omega_ne_zero hC hT
+  have hωt : omega C T * (Real.pi / omega C T) = Real.pi := by
+    field_simp [hw]
+    ring
+  unfold rClosed
+  rw [phase2_eq, hωt,
+    show Real.pi + 4 * Real.pi / 3 = 4 * Real.pi / 3 + Real.pi by ring,
+    cos_add_pi_unit, cos_four_pi_div_three]
+  ring
+
+/-! #### squared distances at the probe instants -/
+
+/-- Pair `(0,1)` squared distance at `t = 0`, dimensionless factor
+    `(3/4)(ε² + 2ε + 4)`. -/
+private theorem d2_breath_zero01 (C T : ℝ) (hC : 0 ≤ C) :
+    d2 (breathX C T 0 0) (breathY C T 0 0) (breathX C T 0 1) (breathY C T 0 1)
+      = C * ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) := by
+  have hCC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC
+  rw [d2_breath_of_cosdiff (cos_theta_diff01 C T 0), rClosed_zero0, rClosed_zero1]
+  linear_combination ((1 + eps C) ^ 2 + (1 - eps C / 2) ^ 2
+    + (1 + eps C) * (1 - eps C / 2)) * hCC
+
+/-- Pair `(0,2)` squared distance at `t = 0` (same factor by symmetry). -/
+private theorem d2_breath_zero02 (C T : ℝ) (hC : 0 ≤ C) :
+    d2 (breathX C T 0 0) (breathY C T 0 0) (breathX C T 0 2) (breathY C T 0 2)
+      = C * ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) := by
+  have hCC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC
+  rw [d2_breath_of_cosdiff (cos_theta_diff02 C T 0), rClosed_zero0, rClosed_zero2]
+  linear_combination ((1 + eps C) ^ 2 + (1 - eps C / 2) ^ 2
+    + (1 + eps C) * (1 - eps C / 2)) * hCC
+
+/-- Pair `(1,2)` squared distance at `t = 0`: `3C(1 − ε/2)²`. -/
+private theorem d2_breath_zero12 (C T : ℝ) (hC : 0 ≤ C) :
+    d2 (breathX C T 0 1) (breathY C T 0 1) (breathX C T 0 2) (breathY C T 0 2)
+      = C * ((3 / 4) * (2 - eps C) ^ 2) := by
+  have hCC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC
+  rw [d2_breath_of_cosdiff (cos_theta_diff12 C T 0), rClosed_zero1, rClosed_zero2]
+  linear_combination ((1 - eps C / 2) ^ 2 + (1 - eps C / 2) ^ 2
+    + (1 - eps C / 2) * (1 - eps C / 2)) * hCC
+
+/-- Pair `(0,1)` squared distance at the half-period, dimensionless
+    factor `(3/4)(ε² − 2ε + 4)`. -/
+private theorem d2_breath_half01 (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    d2 (breathX C T (Real.pi / omega C T) 0) (breathY C T (Real.pi / omega C T) 0)
+        (breathX C T (Real.pi / omega C T) 1) (breathY C T (Real.pi / omega C T) 1)
+      = C * ((3 / 4) * ((eps C) ^ 2 - 2 * eps C + 4)) := by
+  have hCC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC.le
+  rw [d2_breath_of_cosdiff (cos_theta_diff01 C T _), rClosed_half0 C T hC hT,
+    rClosed_half1 C T hC hT]
+  linear_combination ((1 - eps C) ^ 2 + (1 + eps C / 2) ^ 2
+    + (1 - eps C) * (1 + eps C / 2)) * hCC
+
+/-- Pair `(0,2)` squared distance at the half-period (same factor). -/
+private theorem d2_breath_half02 (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    d2 (breathX C T (Real.pi / omega C T) 0) (breathY C T (Real.pi / omega C T) 0)
+        (breathX C T (Real.pi / omega C T) 2) (breathY C T (Real.pi / omega C T) 2)
+      = C * ((3 / 4) * ((eps C) ^ 2 - 2 * eps C + 4)) := by
+  have hCC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC.le
+  rw [d2_breath_of_cosdiff (cos_theta_diff02 C T _), rClosed_half0 C T hC hT,
+    rClosed_half2 C T hC hT]
+  linear_combination ((1 - eps C) ^ 2 + (1 + eps C / 2) ^ 2
+    + (1 - eps C) * (1 + eps C / 2)) * hCC
+
+/-- Pair `(1,2)` squared distance at the half-period: `3C(1 + ε/2)²`. -/
+private theorem d2_breath_half12 (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    d2 (breathX C T (Real.pi / omega C T) 1) (breathY C T (Real.pi / omega C T) 1)
+        (breathX C T (Real.pi / omega C T) 2) (breathY C T (Real.pi / omega C T) 2)
+      = C * ((3 / 4) * (eps C + 2) ^ 2) := by
+  have hCC : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC.le
+  rw [d2_breath_of_cosdiff (cos_theta_diff12 C T _), rClosed_half1 C T hC hT,
+    rClosed_half2 C T hC hT]
+  linear_combination ((1 + eps C / 2) ^ 2 + (1 + eps C / 2) ^ 2
+    + (1 + eps C / 2) * (1 + eps C / 2)) * hCC
+
+/-! ### the Hamiltonian along the breathing trajectory -/
+
+/-- Hamiltonian value from the three squared distances, in the factored
+    form `−(g²/4π)·(3·ln C + ln(A²B))`. -/
+private theorem breathH_eq {C T g t A B : ℝ}
+    (hC : 0 < C) (hA : 0 < A) (hB : 0 < B)
+    (hd1 : d2 (breathX C T t 0) (breathY C T t 0) (breathX C T t 1)
+      (breathY C T t 1) = C * A)
+    (hd2 : d2 (breathX C T t 0) (breathY C T t 0) (breathX C T t 2)
+      (breathY C T t 2) = C * A)
+    (hd3 : d2 (breathX C T t 1) (breathY C T t 1) (breathX C T t 2)
+      (breathY C T t 2) = C * B) :
+    breathH C T g t = -(g ^ 2 / (4 * Real.pi)) * (3 * Real.log C + Real.log (A ^ 2 * B)) := by
+  have hCne : C ≠ 0 := ne_of_gt hC
+  have hAne : A ≠ 0 := ne_of_gt hA
+  have hBne : B ≠ 0 := ne_of_gt hB
+  have hCA : (0:ℝ) ≤ C * A := le_of_lt (mul_pos hC hA)
+  have hCB : (0:ℝ) ≤ C * B := le_of_lt (mul_pos hC hB)
+  unfold breathH Hvortex
+  simp only [vortexDist_eq]
+  rw [hd1, hd2, hd3, Real.log_sqrt hCA, Real.log_sqrt hCB,
+    Real.log_mul hCne hAne, Real.log_mul hCne hBne,
+    Real.log_mul (pow_ne_zero 2 hAne) hBne, Real.log_pow]
+  push_cast
+  field_simp [Real.pi_pos.ne']
+  ring
+
+/-- `H` along the breathing form at `t = 0`, factored. -/
+private theorem breathH_zero (C T g : ℝ) (hC : 0 < C) (hε : eps C < 1) :
+    breathH C T g 0
+      = -(g ^ 2 / (4 * Real.pi))
+        * (3 * Real.log C
+          + Real.log (((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) ^ 2
+            * ((3 / 4) * (2 - eps C) ^ 2))) := by
+  have hA : (0:ℝ) < (3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4) := by
+    have h3 : (0:ℝ) < (eps C + 1) ^ 2 + 3 := by
+      nlinarith [sq_nonneg (eps C + 1)]
+    nlinarith [h3]
+  have hB : (0:ℝ) < (3 / 4) * (2 - eps C) ^ 2 := by
+    have hne : (2 - eps C) ≠ 0 := by linarith
+    exact mul_pos (by norm_num)
+      (lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hne)))
+  exact breathH_eq hC hA hB (d2_breath_zero01 C T hC.le) (d2_breath_zero02 C T hC.le)
+    (d2_breath_zero12 C T hC.le)
+
+/-- `H` along the breathing form at the half-period `t = π/ω`, factored. -/
+private theorem breathH_half (C T g : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    breathH C T g (Real.pi / omega C T)
+      = -(g ^ 2 / (4 * Real.pi))
+        * (3 * Real.log C
+          + Real.log (((3 / 4) * ((eps C) ^ 2 - 2 * eps C + 4)) ^ 2
+            * ((3 / 4) * (eps C + 2) ^ 2))) := by
+  have hε : 0 < eps C := eps_pos hC
+  have hA : (0:ℝ) < (3 / 4) * ((eps C) ^ 2 - 2 * eps C + 4) := by
+    have h3 : (0:ℝ) < (eps C - 1) ^ 2 + 3 := by
+      nlinarith [sq_nonneg (eps C - 1)]
+    nlinarith [h3]
+  have hB : (0:ℝ) < (3 / 4) * (eps C + 2) ^ 2 := by
+    have hne : (eps C + 2) ≠ 0 := by linarith
+    exact mul_pos (by norm_num)
+      (lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hne)))
+  exact breathH_eq hC hA hB (d2_breath_half01 C T hC hT) (d2_breath_half02 C T hC hT)
+    (d2_breath_half12 C T hC hT)
+
+/-- **The Hamiltonian is NOT constant along the breathing form:**
+    `H(π/ω) < H(0)` in the regime `C_Ch > π·ln 2`, for every nonzero
+    equal circulation `g`.  The gap is certified by the exact polynomial
+    identity `P₁ − P₀ = 27ε³/2 > 0` between the two dimensionless
+    products inside the logarithms. -/
+theorem breathH_half_lt_zero {C T g : ℝ} (hT : 0 < T)
+    (hC : Real.pi * Real.log 2 < C) (hg : g ≠ 0) :
+    breathH C T g (Real.pi / omega C T) < breathH C T g 0 := by
+  have hC0 : 0 < C := by
+    have hpos : (0:ℝ) < Real.pi * Real.log 2 :=
+      mul_pos Real.pi_pos (Real.log_pos (by norm_num))
+    linarith
+  have hε0 : 0 < eps C := eps_pos hC0
+  have hε1 : eps C < 1 := eps_lt_one hC
+  have hA0 : (0:ℝ) < (3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4) := by
+    nlinarith [sq_nonneg (eps C + 1)]
+  have hB0 : (0:ℝ) < (3 / 4) * (2 - eps C) ^ 2 := by
+    have hne : (2 - eps C) ≠ 0 := by linarith
+    exact mul_pos (by norm_num)
+      (lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hne)))
+  have hP0 : (0:ℝ) < ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) ^ 2
+      * ((3 / 4) * (2 - eps C) ^ 2) :=
+    mul_pos (pow_pos hA0 2) hB0
+  have hpoly : ((3 / 4) * ((eps C) ^ 2 - 2 * eps C + 4)) ^ 2
+        * ((3 / 4) * (eps C + 2) ^ 2)
+      - ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) ^ 2
+        * ((3 / 4) * (2 - eps C) ^ 2)
+      = 27 / 2 * (eps C) ^ 3 := by ring
+  have hlt : ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) ^ 2
+        * ((3 / 4) * (2 - eps C) ^ 2)
+      < ((3 / 4) * ((eps C) ^ 2 - 2 * eps C + 4)) ^ 2
+        * ((3 / 4) * (eps C + 2) ^ 2) := by
+    have h3 : (0:ℝ) < (eps C) ^ 3 := pow_pos hε0 3
+    linarith [hpoly, h3]
+  have hlog : Real.log (((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) ^ 2
+        * ((3 / 4) * (2 - eps C) ^ 2))
+      < Real.log (((3 / 4) * ((eps C) ^ 2 - 2 * eps C + 4)) ^ 2
+        * ((3 / 4) * (eps C + 2) ^ 2)) :=
+    Real.log_lt_log hP0 hlt
+  have hg2 : (0:ℝ) < g ^ 2 := lt_of_le_of_ne (sq_nonneg g) (Ne.symm (pow_ne_zero 2 hg))
+  have hfac : -(g ^ 2 / (4 * Real.pi)) < 0 := by
+    have hpos : (0:ℝ) < g ^ 2 / (4 * Real.pi) :=
+      div_pos hg2 (mul_pos (by norm_num) Real.pi_pos)
+    linarith
+  rw [breathH_half C T g hC0 hT, breathH_zero C T g hC0 hε1]
+  exact mul_lt_mul_of_neg_left (by linarith [hlog]) hfac
+
+/-- **Bridge theorem (negative direction).** The breathing closed form of
+    Theorem 3.1 is NOT a Kirchhoff solution with equal nonzero
+    circulations: no `KirchhoffSol g g g` (`g ≠ 0`) has the breathing
+    Cartesian coordinates as its trajectories, in the regime
+    `C_Ch > π·ln 2`, `T > 0`.  Proof: a Kirchhoff solution has constant
+    `H` (Section 5), the breathing form does not
+    (`breathH_half_lt_zero`). -/
+theorem breath_not_kirchhoffSol {C T g : ℝ} (hT : 0 < T)
+    (hC : Real.pi * Real.log 2 < C) (hg : g ≠ 0)
+    (sol : KirchhoffSol g g g)
+    (hx1 : ∀ t, sol.x1 t = breathX C T t 0)
+    (hy1 : ∀ t, sol.y1 t = breathY C T t 0)
+    (hx2 : ∀ t, sol.x2 t = breathX C T t 1)
+    (hy2 : ∀ t, sol.y2 t = breathY C T t 1)
+    (hx3 : ∀ t, sol.x3 t = breathX C T t 2)
+    (hy3 : ∀ t, sol.y3 t = breathY C T t 2) : False := by
+  have hconst := H_kirchhoff_conserved g g g sol (Real.pi / omega C T) 0
+  simp only [hx1, hy1, hx2, hy2, hx3, hy3] at hconst
+  have hlt := breathH_half_lt_zero hT hC hg
+  unfold breathH at hlt
+  exact (ne_of_lt hlt) hconst
+
+/-! ### no choice of circulations saves the breathing form -/
+
+/-- **Bridge theorem (negative direction, sharp form).** The breathing
+    closed form of Theorem 3.1 is NOT a Kirchhoff solution for ANY
+    circulations `Γ₁, Γ₂, Γ₃` (equal or not, zero or not), in the regime
+    `π·ln 2 < C_Ch`, `T > 0`.  Proof: `P`- and `Q`-conservation between
+    `t = 0` and the third-period shift `τ = 2π/(3ω)` — at `τ` the
+    choreography cyclically permutes the three positions — forces
+    `Γ₁ = Γ₂ = Γ₃` (the `Γ`-weighted position sums can agree at both
+    instants only then).  The equal case is `breath_not_kirchhoffSol`;
+    the zero case is excluded because zero-circulation dynamics would
+    make `x₁` constant, while `breathX · 0` flips sign between
+    `t = 0` and `t = π/ω`.  Hence no tuning of the circulations
+    promotes the breathing ansatz to a Kirchhoff solution: only the
+    modulation-free rigid face (`ε = 0`, `polarKirchhoffSol` below) is
+    in the Kirchhoff class. -/
+theorem breath_not_kirchhoffSol_any {C T g1 g2 g3 : ℝ} (hT : 0 < T)
+    (hC : Real.pi * Real.log 2 < C)
+    (sol : KirchhoffSol g1 g2 g3)
+    (hx1 : ∀ t, sol.x1 t = breathX C T t 0)
+    (hy1 : ∀ t, sol.y1 t = breathY C T t 0)
+    (hx2 : ∀ t, sol.x2 t = breathX C T t 1)
+    (hy2 : ∀ t, sol.y2 t = breathY C T t 1)
+    (hx3 : ∀ t, sol.x3 t = breathX C T t 2)
+    (hy3 : ∀ t, sol.y3 t = breathY C T t 2) : False := by
+  have hC0 : 0 < C := by
+    have hpos : (0:ℝ) < Real.pi * Real.log 2 :=
+      mul_pos Real.pi_pos (Real.log_pos (by norm_num))
+    linarith
+  have hε0 : 0 < eps C := eps_pos hC0
+  have hε1 : eps C < 1 := eps_lt_one hC
+  have hw : omega C T ≠ 0 := omega_ne_zero hC0 hT
+  have hsC : (0:ℝ) < Real.sqrt C := Real.sqrt_pos.mpr hC0
+  set τ : ℝ := 2 * Real.pi / (3 * omega C T) with hτdef
+  have hωτ : omega C T * τ = 2 * Real.pi / 3 := by
+    rw [hτdef]
+    field_simp [hw]
+    ring
+  -- positions at t = 0
+  have bx0 : breathX C T 0 0 = Real.sqrt C * (1 + eps C) := by
+    unfold breathX thetaClosed
+    rw [rClosed_zero0 C T, phase0_eq, mul_zero, Real.cos_zero, mul_one]
+  have bx1 : breathX C T 0 1 = Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) := by
+    unfold breathX thetaClosed
+    rw [rClosed_zero1 C T, phase1_eq, mul_zero, zero_add, cos_two_pi_div_three]
+  have bx2 : breathX C T 0 2 = Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) := by
+    unfold breathX thetaClosed
+    rw [rClosed_zero2 C T, phase2_eq, mul_zero, zero_add, cos_four_pi_div_three]
+  have by0 : breathY C T 0 0 = 0 := by
+    unfold breathY thetaClosed
+    rw [phase0_eq, mul_zero, Real.sin_zero, mul_zero]
+  have by1 : breathY C T 0 1
+      = Real.sqrt C * (1 - eps C / 2) * (Real.sqrt 3 / 2) := by
+    unfold breathY thetaClosed
+    rw [rClosed_zero1 C T, phase1_eq, mul_zero, zero_add, sin_two_pi_div_three]
+  have by2 : breathY C T 0 2
+      = Real.sqrt C * (1 - eps C / 2) * (-(Real.sqrt 3 / 2)) := by
+    unfold breathY thetaClosed
+    rw [rClosed_zero2 C T, phase2_eq, mul_zero, zero_add, sin_four_pi_div_three]
+  -- radii and trig values at τ (the cyclic shift)
+  have hrτ0 : rClosed C T τ 0 = Real.sqrt C * (1 - eps C / 2) := by
+    unfold rClosed
+    rw [phase0_eq, hωτ, cos_two_pi_div_three]
+    ring
+  have hrτ1 : rClosed C T τ 1 = Real.sqrt C * (1 - eps C / 2) := by
+    unfold rClosed
+    rw [phase1_eq, hωτ, show 2 * Real.pi / 3 + 2 * Real.pi / 3
+      = 4 * Real.pi / 3 by ring, cos_four_pi_div_three]
+    ring
+  have hrτ2 : rClosed C T τ 2 = Real.sqrt C * (1 + eps C) := by
+    unfold rClosed
+    rw [phase2_eq, hωτ, show 2 * Real.pi / 3 + 4 * Real.pi / 3
+      = 2 * Real.pi by ring, Real.cos_two_pi]
+    ring
+  have hcτ0 : Real.cos (thetaClosed C T τ 0) = -(1 / 2) := by
+    unfold thetaClosed
+    rw [phase0_eq, hωτ, cos_two_pi_div_three]
+  have hcτ1 : Real.cos (thetaClosed C T τ 1) = -(1 / 2) := by
+    unfold thetaClosed
+    rw [phase1_eq, hωτ, show 2 * Real.pi / 3 + 2 * Real.pi / 3
+      = 4 * Real.pi / 3 by ring, cos_four_pi_div_three]
+  have hcτ2 : Real.cos (thetaClosed C T τ 2) = 1 := by
+    unfold thetaClosed
+    rw [phase2_eq, hωτ, show 2 * Real.pi / 3 + 4 * Real.pi / 3
+      = 2 * Real.pi by ring, Real.cos_two_pi]
+  have hsτ0 : Real.sin (thetaClosed C T τ 0) = Real.sqrt 3 / 2 := by
+    unfold thetaClosed
+    rw [phase0_eq, hωτ, sin_two_pi_div_three]
+  have hsτ1 : Real.sin (thetaClosed C T τ 1) = -(Real.sqrt 3 / 2) := by
+    unfold thetaClosed
+    rw [phase1_eq, hωτ, show 2 * Real.pi / 3 + 2 * Real.pi / 3
+      = 4 * Real.pi / 3 by ring, sin_four_pi_div_three]
+  have hsτ2 : Real.sin (thetaClosed C T τ 2) = 0 := by
+    unfold thetaClosed
+    rw [phase2_eq, hωτ, show 2 * Real.pi / 3 + 4 * Real.pi / 3
+      = 2 * Real.pi by ring, Real.sin_two_pi]
+  have bxτ0 : breathX C T τ 0 = Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) := by
+    unfold breathX
+    rw [hrτ0, hcτ0]
+  have bxτ1 : breathX C T τ 1 = Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) := by
+    unfold breathX
+    rw [hrτ1, hcτ1]
+  have bxτ2 : breathX C T τ 2 = Real.sqrt C * (1 + eps C) := by
+    unfold breathX
+    rw [hrτ2, hcτ2, mul_one]
+  have byτ0 : breathY C T τ 0
+      = Real.sqrt C * (1 - eps C / 2) * (Real.sqrt 3 / 2) := by
+    unfold breathY
+    rw [hrτ0, hsτ0]
+  have byτ1 : breathY C T τ 1
+      = Real.sqrt C * (1 - eps C / 2) * (-(Real.sqrt 3 / 2)) := by
+    unfold breathY
+    rw [hrτ1, hsτ1]
+  have byτ2 : breathY C T τ 2 = 0 := by
+    unfold breathY
+    rw [hrτ2, hsτ2, mul_zero]
+  -- P, Q conservation between 0 and τ forces Γ₁ = Γ₂ = Γ₃
+  have hPx := P_kirchhoff_conserved g1 g2 g3 sol 0 τ
+  have hPy := Q_kirchhoff_conserved g1 g2 g3 sol 0 τ
+  simp only [hx1, hx2, hx3] at hPx
+  simp only [hy1, hy2, hy3] at hPy
+  unfold Pvortex at hPx
+  unfold Qvortex at hPy
+  rw [bx0, bx1, bx2, bxτ0, bxτ1, bxτ2] at hPx
+  rw [by0, by1, by2, byτ0, byτ1, byτ2] at hPy
+  have hfacX : Real.sqrt C * (1 + eps C)
+      - Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) ≠ 0 := by
+    have hpos : (0:ℝ) < Real.sqrt C * (1 + eps C)
+        - Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) := by
+      nlinarith [hsC, hε0, mul_pos hsC hε0]
+    exact ne_of_gt hpos
+  have hg13 : g1 = g3 := by
+    have key : (g1 - g3) * (Real.sqrt C * (1 + eps C)
+        - Real.sqrt C * (1 - eps C / 2) * (-(1 / 2))) = 0 := by
+      linear_combination hPx
+    rcases mul_eq_zero.mp key with h | h
+    · linarith
+    · exact absurd h hfacX
+  have hfacY : Real.sqrt C * (1 - eps C / 2) * (Real.sqrt 3 / 2) ≠ 0 := by
+    have h1 : (0:ℝ) < 1 - eps C / 2 := by linarith
+    have h2 : (0:ℝ) < Real.sqrt 3 := by positivity
+    exact mul_ne_zero (mul_ne_zero hsC.ne' h1.ne')
+      (div_ne_zero h2.ne' (by norm_num))
+  have hgmid : 2 * g2 - g1 - g3 = 0 := by
+    have key : (2 * g2 - g1 - g3)
+        * (Real.sqrt C * (1 - eps C / 2) * (Real.sqrt 3 / 2)) = 0 := by
+      linear_combination hPy
+    rcases mul_eq_zero.mp key with h | h
+    · exact h
+    · exact absurd h hfacY
+  have hg2 : g2 = g1 := by linarith
+  have hg3 : g3 = g1 := by linarith
+  rcases eq_or_ne g1 0 with hg0 | hg0
+  · -- the zero-circulation case: x₁ would be constant, but it is not
+    have hg20 : g2 = 0 := by linarith
+    have hg30 : g3 = 0 := by linarith
+    subst hg0
+    subst hg20
+    subst hg30
+    have hder : ∀ t, HasDerivAt sol.x1 0 t := by
+      intro t
+      have h := sol.hx1 t
+      simpa [kx1] using h
+    have hconst : sol.x1 (Real.pi / omega C T) = sol.x1 0 :=
+      is_const_of_deriv_eq_zero (fun u => (hder u).differentiableAt)
+        (fun u => (hder u).deriv) _ _
+    simp only [hx1] at hconst
+    have bxhalf : breathX C T (Real.pi / omega C T) 0
+        = -(Real.sqrt C * (1 - eps C)) := by
+      have hωt : omega C T * (Real.pi / omega C T) = Real.pi := by
+        field_simp [hw]
+        ring
+      have hc : Real.cos (thetaClosed C T (Real.pi / omega C T) 0) = -1 := by
+        unfold thetaClosed
+        rw [phase0_eq, hωt, Real.cos_pi]
+      unfold breathX
+      rw [rClosed_half0 C T hC0 hT, hc]
+      ring
+    rw [bxhalf, bx0] at hconst
+    have h2 : Real.sqrt C * (1 + eps C) = Real.sqrt C * (-(1 - eps C)) := by
+      linear_combination -hconst
+    have _h3 : (1:ℝ) + eps C = -(1 - eps C) := mul_left_cancel₀ hsC.ne' h2
+    linarith
+  · -- the equal-circulation case is `breath_not_kirchhoffSol`
+    subst hg2
+    subst hg3
+    exact breath_not_kirchhoffSol hT hC hg0 sol hx1 hy1 hx2 hy2 hx3 hy3
+
+/-! ### the rigid polar form IS a Kirchhoff solution -/
+
+/-- The rigid polar `x`-coordinate is the Lagrange `x`-coordinate at
+    circumradius `R` (side `a = R√3`). -/
+private theorem polarX_eq_lagX (R ω t : ℝ) (k : ℕ) :
+    polarX R ω t k = lagX (R * Real.sqrt 3) ω t k := by
+  have h3 : (Real.sqrt 3 : ℝ) ≠ 0 := by positivity
+  have hfactor : (R * Real.sqrt 3) / Real.sqrt 3 = R := by
+    rw [mul_div_assoc, div_self h3, mul_one]
+  unfold polarX lagX
+  rw [hfactor]
+
+/-- The rigid polar `y`-coordinate is the Lagrange `y`-coordinate. -/
+private theorem polarY_eq_lagY (R ω t : ℝ) (k : ℕ) :
+    polarY R ω t k = lagY (R * Real.sqrt 3) ω t k := by
+  have h3 : (Real.sqrt 3 : ℝ) ≠ 0 := by positivity
+  have hfactor : (R * Real.sqrt 3) / Real.sqrt 3 = R := by
+    rw [mul_div_assoc, div_self h3, mul_one]
+  unfold polarY lagY
+  rw [hfactor]
+
+/-- **Bridge theorem (positive direction).** The rigid polar form —
+    constant radius `R > 0`, angles `ωt + 2πk/3` — IS a Kirchhoff
+    solution for equal circulations `g`, at the Lagrange frequency
+    `ω = 3g/(2π(R√3)²)`.  This is the modulation-free (`ε = 0`) face of
+    the Theorem 3.1 closed form, identified with `lagrangeSol`
+    (Section 6).  The boundary is therefore exact: rigidity ⟺
+    Kirchhoff; breathing (`ε > 0`) leaves the Kirchhoff class. -/
+noncomputable def polarKirchhoffSol (g R : ℝ) (hR : 0 < R) : KirchhoffSol g g g where
+  x1 := fun t => polarX R (lagrangeOmega g (R * Real.sqrt 3)) t 0
+  y1 := fun t => polarY R (lagrangeOmega g (R * Real.sqrt 3)) t 0
+  x2 := fun t => polarX R (lagrangeOmega g (R * Real.sqrt 3)) t 1
+  y2 := fun t => polarY R (lagrangeOmega g (R * Real.sqrt 3)) t 1
+  x3 := fun t => polarX R (lagrangeOmega g (R * Real.sqrt 3)) t 2
+  y3 := fun t => polarY R (lagrangeOmega g (R * Real.sqrt 3)) t 2
+  hx1 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hx1 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hy1 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hy1 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hx2 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hx2 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hy2 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hy2 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hx3 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hx3 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hy3 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hy3 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hd12 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hd12 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hd13 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hd13 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+  hd23 := fun t => by
+    have hd := (lagrangeSol g (R * Real.sqrt 3)
+      (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hd23 t
+    simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
+
+/-! ### Section 11 axiom footprint -/
+
+#print axioms breath_P
+#print axioms breath_Q
+#print axioms breath_I
+#print axioms breathH_half_lt_zero
+#print axioms breath_not_kirchhoffSol
+#print axioms breath_not_kirchhoffSol_any
+#print axioms polarKirchhoffSol
 
 /-! ### Section 9 axiom footprint -/
 

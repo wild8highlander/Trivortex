@@ -6,18 +6,20 @@
 <!-- ══════════════════════════════════════════════════════════════ -->
 <img src="assets/logo-lean-trivortex.svg" width="118" alt="The Lean 4 verification mark: three vortex arms over the Lagrange triangle"/>
 
-<img src="assets/banner-lean4-hero.svg" width="100%" alt="LEAN 4 VERIFICATION — TRIVORTEX Mathlib formalization: 170 axioms closed, 0 sorry, 0 axiom"/>
+<img src="assets/banner-lean4-hero.svg" width="100%" alt="LEAN 4 VERIFICATION — TRIVORTEX Mathlib formalization: 177 axioms closed, 0 sorry, 0 axiom"/>
 
 ### Lean 4 — the Machine-Checked Heart of TRIVORTEX
 
-**The formalization layer, landed at v7.0.** One file — `Trivortex.lean`, 6,589 lines —
+**The formalization layer, landed at v7.0.** One file — `Trivortex.lean`, 7,350 lines —
 re-derives the analytic core of the vortex three-body program inside
 [Lean 4](https://lean-lang.org) + [Mathlib](https://github.com/leanprover-community/mathlib4):
-Theorem 3.1 (the closed-form Lagrange-type choreography), the Chaplygin topological
+Theorem 3.1 (the closed-form choreography — kinematics in §1, and its exact
+dynamical boundary in §11: the breathing form preserves P/Q/I but not H, hence
+is *not* a Kirchhoff solution; its rigid face is), the Chaplygin topological
 integral, the Kirchhoff conservation laws, the Lagrange equilateral solution, the
 complete triangle theory, linear stability, the bifurcation at unequal circulations,
 nonlinear Lyapunov stability via H/I, and the completed collinear bifurcation picture —
-**170 `#print axioms` statements, zero `sorry`, zero `axiom`**, every footprint closed on
+**177 `#print axioms` statements, zero `sorry`, zero `axiom`**, every footprint closed on
 exactly `propext · Classical.choice · Quot.sound`.
 
 **[Isaev Iskhak Khamzatovich](https://orcid.org/0009-0003-7299-0701)** · ORCID `0009-0003-7299-0701` · Independent Researcher
@@ -34,15 +36,15 @@ exactly `propext · Classical.choice · Quot.sound`.
 <!-- ROW 2 — FORMAL STATUS -->
 [![Lean](https://img.shields.io/badge/Lean%204-v4.6.0-blue?style=for-the-badge&logo=lean&logoColor=white)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-tag%20v4.6.0-blueviolet?style=for-the-badge&logo=bookstack)](lakefile.lean)
-[![Axioms](https://img.shields.io/badge/%23print%20axioms-170%20closed-2EA043?style=for-the-badge&logo=lean)](Trivortex.lean)
+[![Axioms](https://img.shields.io/badge/%23print%20axioms-177%20closed-2EA043?style=for-the-badge&logo=lean)](Trivortex.lean)
 [![sorry](https://img.shields.io/badge/sorry-0-critical?style=for-the-badge&logo=lean)](Trivortex.lean)
 [![axiom](https://img.shields.io/badge/axiom-0-critical?style=for-the-badge&logo=lean)](Trivortex.lean)
 
 <!-- ROW 3 — PROJECT VITALS -->
 [![Status](https://img.shields.io/badge/status-landed%20v7.0%20(%C2%A71%E2%80%93%C2%A710.3)-gold?style=for-the-badge&label=Release)](README.md#11-version-timeline--v11--v70)
 [![Artifact](https://img.shields.io/badge/artifact-6%2C589%20lines-1284BA?style=for-the-badge)](Trivortex.lean)
-[![Theorems](https://img.shields.io/badge/theorems-309-9558B2?style=for-the-badge)](#appendix-a--full-declaration-census)
-[![Defs](https://img.shields.io/badge/defs%20%2B%20structures-58%20%2B%202-9558B2?style=for-the-badge)](#appendix-a--full-declaration-census)
+[![Theorems](https://img.shields.io/badge/theorems-341-9558B2?style=for-the-badge)](#appendix-a--full-declaration-census)
+[![Defs](https://img.shields.io/badge/defs%20%2B%20structures-64%20%2B%202-9558B2?style=for-the-badge)](#appendix-a--full-declaration-census)
 [![Milestone](https://img.shields.io/badge/milestone-M1%20%2B%20M4%2FM5%20%2B%20%C2%A710%20depth-2EA043?style=for-the-badge)](../README.md)
 [![REUSE](https://img.shields.io/badge/REUSE-compliant-2EA043?style=for-the-badge&logo=fsfe&logoColor=white)](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml)
 
@@ -75,7 +77,7 @@ exactly `propext · Classical.choice · Quot.sound`.
 3. [Why Lean 4 + Mathlib](#3-why-lean-4--mathlib)
 4. [What is proven here — the five fixed objects](#4-what-is-proven-here--the-five-fixed-objects)
 5. [Architecture in pictures](#5-architecture-in-pictures)
-6. [Deep dive — section by section (§1–§10)](#6-deep-dive--section-by-section-110)
+6. [Deep dive — section by section (§1–§11)](#6-deep-dive--section-by-section-111)
 7. [The axiom footprint — nothing but classical foundations](#7-the-axiom-footprint--nothing-but-classical-foundations)
 8. [Complete file inventory](#8-complete-file-inventory)
 9. [Build, run, CI](#9-build-run-ci)
@@ -105,21 +107,24 @@ A port fixes exactly the objects of the ladder, so every language proves or comp
 
 | Vital | Value |
 |---|---|
-| **Artifact** | [`Trivortex.lean`](Trivortex.lean) — 6,589 lines, one namespace, one file |
-| **Sections** | §1–§10.3 (+ three axiom-footprint blocks) — see the [deep dive](#6-deep-dive--section-by-section-110) |
-| **Declarations** | 309 theorems/lemmas (170 public + 139 `private` helpers) · 58 defs · 2 structures |
-| **Machine-checked closure** | **170 `#print axioms` statements — all closed** on `propext`, `Classical.choice`, `Quot.sound` |
+| **Artifact** | [`Trivortex.lean`](Trivortex.lean) — 7,350 lines, one namespace, one file |
+| **Sections** | §1–§11 (+ three axiom-footprint blocks) — see the [deep dive](#6-deep-dive--section-by-section-110) |
+| **Declarations** | 341 theorems/lemmas (177 public + 165 `private` helpers) · 64 defs · 2 structures |
+| **Machine-checked closure** | **177 `#print axioms` statements — all closed** on `propext`, `Classical.choice`, `Quot.sound` |
 | **Escape hatches** | **0 `sorry` · 0 `axiom`** (verified by `grep`, and by the file's own footer block) |
 | **Toolchain** | Lean 4 **v4.6.0** + Mathlib **tag v4.6.0** (both pinned; see [§10](#10-reproducibility-pins)) |
-| **Status** | ✅ **landed — v7.0** (§1–§10.3; M1 + the M4/M5 depth tracks + the §10 stability/bifurcation track) |
-| **CI** | workflow [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml), job **`formal-lean4`** |
+| **Status** | ✅ **landed — v7.0** (§1–§11; M1 + the M4/M5 depth tracks + the §10 stability/bifurcation track) |
+| **CI** | **blocking gate:** [`verification-lean.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-lean.yml) (build + axioms + seal + lint + bridge — no `continue-on-error`) and [`lean-verify.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/lean-verify.yml); the `formal-lean4` job in `verification-ports.yml` is the non-blocking Docker duplicate of the same gate, per the ports contract |
 | **Provenance** | mirrors the analytic layer of `verify.py` @ commit `557bff8` (the M0 release) |
-| **License** | IPL-RP-1.0 (proprietary) · SPDX header in every file · [REUSE](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml) |
+| **License** | IPL-RP-1.0 (proprietary) · SPDX header in every file · [REUSE](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml) · narrow audit exception [`LICENSE-AUDIT.md`](LICENSE-AUDIT.md) (copy/build/run `verification/lean4` to reproduce the proofs) |
 
 > **The one-sentence summary.** Anything this folder claims about choreography,
 > periodicity, positivity, conservation, the Lagrange solution, stability and
-> bifurcation is *not asserted* — it is **proven**, and the proof carries no hidden
-> assumptions beyond the three classical axioms Mathlib itself is built on.
+> bifurcation is *not asserted* — it is **proven**; and §11 proves the negative
+> boundary with the same force (the breathing Theorem 3.1 form is *not* a
+> Kirchhoff solution). The proof carries no hidden
+> assumptions beyond the three classical axioms Mathlib itself is built on
+> (auditor's map: [`docs/AUDIT.md`](docs/AUDIT.md)).
 
 ---
 
@@ -137,7 +142,7 @@ What you are looking at, mapped to the artifact:
 | `elan show` | the pinned toolchain resolves (`leanprover/lean4:v4.6.0`) | [`lean-toolchain`](lean-toolchain) |
 | `lake exe cache get` | the Mathlib olean cache for the pinned tag is fetched | [`lakefile.lean`](lakefile.lean) |
 | `lake build` ×9 | every section type-checks: no `sorry`, no new axioms | §1–§9 |
-| `#print axioms` ×170 | every load-bearing statement reports its full dependency footprint | the three footprint blocks |
+| `#print axioms` ×177 | every load-bearing statement reports its full dependency footprint | the per-section footprint blocks |
 
 Then jump into the physics — the closed form the file proves, animated:
 
@@ -258,7 +263,7 @@ flowchart TB
     DOC["TRIVORTEX core document<br/>22 sections · executable"]:::gold
     PY["verification/trivortex/python<br/>ladder V1–V4 · JSON protocol<br/>(M0, the original)"]:::gold
     TESTS["verification/tests<br/>pytest guard · 63 collected tests"]
-    LEAN["verification/lean4<br/>Trivortex.lean · §1–§10.3<br/>170 axioms closed · 0 sorry"]:::lean
+    LEAN["verification/lean4<br/>Trivortex.lean · §1–§11<br/>177 axioms closed · 0 sorry"]:::lean
     COQ["verification/coq<br/>statement layer · zero axioms"]
     RUST["verification/rust<br/>floating-point twin · 14/14"]
     ISA["verification/isabelle<br/>HOL + SMT bounds"]
@@ -293,7 +298,7 @@ flowchart BT
     S7["§7 Triangle theory<br/>forcing · period · scaling"]:::s
     S8["§8 Linear stability<br/>six eigenmodes · bounds"]:::s
     S9["§9 Nonlinear continuation<br/>bifurcation at Π = 0"]:::s
-    FOOT["axiom footprint<br/>170 × #print axioms"]:::f
+    FOOT["axiom footprint<br/>177 × #print axioms"]:::f
 
     M --> S1 & S2 & S3 & S4 & S5
     S3 --> S5
@@ -301,13 +306,17 @@ flowchart BT
     S6 --> S7 --> S8
     S7 --> S9
     S8 --> S9
-    S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 --> FOOT
+    S5 --> S11
+    S6 --> S11
+    S1 --> S11
+    S11["§11 Theorem 3.1 boundary<br/>rigid = Kirchhoff · breathing ≠ Kirchhoff"]:::s
+    S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S11 --> FOOT
     classDef m fill:#2A1E45,stroke:#9558B2,stroke-width:2px,color:#F5F1E6
     classDef s fill:#0E1E45,stroke:#59C2D6,stroke-width:1.5px,color:#F5F1E6
     classDef f fill:#1A3A2F,stroke:#43B78D,stroke-width:2.5px,color:#F5F1E6
 ```
 
-### 5.3 What the 6,589 lines are made of
+### 5.3 What the 7,350 lines are made of
 
 ```mermaid
 pie showData
@@ -321,6 +330,7 @@ pie showData
     "§3 vortex integrals" : 121
     "§1 Theorem 3.1" : 112
     "§2 Chaplygin + §4 spec" : 33
+    "§11 Theorem 3.1 boundary" : 560
     "header · imports · footprint" : 277
 ```
 
@@ -329,10 +339,10 @@ and §7–§10 (over half the file) are the v3.0–v7.0 depth tracks.
 
 ---
 
-## 6. Deep dive — section by section (§1–§10)
+## 6. Deep dive — section by section (§1–§11)
 
 Every section is a self-contained landing pad: the statement, the landmark names,
-and where the corresponding ladder check lives. The full list of *all* 309+
+and where the corresponding ladder check lives. The full list of *all* 341+
 declaration names is in [Appendix A](#appendix-a--full-declaration-census).
 
 ### 6.1 §1 Theorem 3.1: the closed form (lines 114–225)
@@ -342,7 +352,10 @@ form verbatim from the core document; nine theorems then close every property th
 ladder checks numerically. The radial regime is treated separately (`eps_pos`,
 `eps_lt_one`, `rClosed_pos`): `C_Ch > π·ln 2` is exactly the condition `eps < 1`,
 which keeps every radius strictly positive for all time — the statement the
-animated choreography above quietly relies on.
+animated choreography above quietly relies on. Section 1 certifies the
+*kinematics* of the formula only; whether the breathing trajectory satisfies
+the Kirchhoff equations of §5 is a separate, dynamical question, settled in
+§11 (see §6.11 below).
 
 ### 6.2 §2 the Chaplygin topological integral (lines 226–239)
 
@@ -494,13 +507,50 @@ The v6.0–v7.0 depth tracks, in three moves:
 ![The collinear bifurcation across the pitchfork γ = −5/4: the chart equation, the live root sweep, and the rotating relative equilibria](assets/collinear_bifurcation.gif)
 
 
+### 6.11 §11 The bridge: Theorem 3.1 closed form vs `KirchhoffSol`
+
+Section 1 certifies the closed form's *kinematics*. Section 11 (inserted after
+§10.3, before the footprint blocks) closes the boundary to the Kirchhoff system
+of §5 in **both directions**, with `breathX`/`breathY` the Cartesian breathing
+trajectory `r_k·(cos θ_k, sin θ_k)` and `breathH` its Hamiltonian:
+
+- **The breathing form preserves P, Q, I.** `breath_P`: `P = 3g√C·ε/2`
+  (constant in `t`); `breath_Q`: `Q ≡ 0`; `breath_I`: `I = gC·(3 + 3ε²/2)`
+  (constant). The proofs are the exact trig sums `Σcos θ_k = Σsin θ_k =
+  Σ sin θ_k cos θ_k = 0` and `Σcos²θ_k = 3/2` over the breathing angles.
+- **The breathing form does not preserve H.** `breathH_half_lt_zero`: for equal
+  circulations `g ≠ 0` in the regime `C_Ch > π·ln 2`, `H(π/ω) < H(0)`. The
+  squared distances at the probe instants `t = 0` and `t = π/ω` factor through
+  `(3/4)(ε² ± 2ε + 4)` and `(3/4)(2 ∓ ε)²`; the two dimensionless products
+  inside the logarithms differ by the exact polynomial identity
+  `P₁ − P₀ = 27ε³/2 > 0`, and `log` is strictly monotone.
+- **Hence the breathing form is not a Kirchhoff solution.**
+  `breath_not_kirchhoffSol`: no `KirchhoffSol g g g` with `g ≠ 0` has the
+  breathing coordinates as its trajectories — §5's conservation of `H` would
+  be contradicted. **Strengthened to all circulations:**
+  `breath_not_kirchhoffSol_any` excludes arbitrary `Γ₁, Γ₂, Γ₃` — `P`/`Q`
+  conservation between `t = 0` and the third-period shift `τ = 2π/(3ω)`,
+  where the choreography cyclically permutes the positions, forces
+  `Γ₁ = Γ₂ = Γ₃`, and the all-zero case is excluded because `x₁` would be
+  constant but flips sign between `t = 0` and `t = π/ω`. Tuning the
+  circulations therefore cannot promote the breathing ansatz into the
+  Kirchhoff class; only switching the modulation off (ε = 0) can.
+- **The rigid face is a Kirchhoff solution.** `polarKirchhoffSol`: the
+  constant-radius polar form (radius `R`, angles `ωt + 2πk/3`) at the Lagrange
+  frequency `ω = 3g/(2π(R√3)²)` *is* a `KirchhoffSol`, identified with
+  `lagrangeSol` (§6) via `polarX_eq_lagX` / `polarY_eq_lagY`.
+
+The boundary is exact: modulation off (ε = 0) ⟺ classical Kirchhoff relative
+equilibrium; modulation on (ε > 0) leaves the classical Kirchhoff class while
+keeping P, Q, I. Every §1 statement about Theorem 3.1 should be read with this
+boundary attached (cf. root README §4).
+
+
 ---
 
 ## 7. The axiom footprint — nothing but classical foundations
 
-Every load-bearing statement ends in one of the three footprint blocks of the
-artifact (lines 3389–3510 for §1–§8, lines 6519–6559 for §9, lines 6560–6589 for
-§10). The contract they enforce:
+Every load-bearing statement ends in one of the four footprint blocks of the artifact (§1–§8 mid-file; §11, §9 and §10 at the end of the file). The contract they enforce:
 
 | `#print axioms` says | Meaning |
 |---|---|
@@ -513,7 +563,7 @@ Anything *else* appearing in a footprint — an `axiom`, a `sorry` (which prints
 closes with:
 
 ```text
-170 / 170  #print axioms statements closed   ·   0 sorry   ·   0 axiom
+177 / 177  #print axioms statements closed   ·   0 sorry   ·   0 axiom
 footprint: propext · Classical.choice · Quot.sound — nothing else
 ```
 
@@ -530,12 +580,12 @@ Everything in this directory, byte-for-byte:
 
 | File | Lines | Size | Role |
 |---|---|---|---|
-| [`Trivortex.lean`](Trivortex.lean) | 6,589 | 331 KB | the artifact: §1–§10.3 + axiom footprint (see [§6](#6-deep-dive--section-by-section-110)) |
+| [`Trivortex.lean`](Trivortex.lean) | 7,350 | 358 KB | the artifact: §1–§11 + axiom footprint (see [§6](#6-deep-dive--section-by-section-110)) |
 | [`lakefile.lean`](lakefile.lean) | 20 | 729 B | package definition: `lean_lib Trivortex`, `autoImplicit false`, Mathlib pinned |
 | [`lean-toolchain`](lean-toolchain) | 1 | 24 B | the pin: `leanprover/lean4:v4.6.0` |
 | [`README.md`](README.md) | — | — | this overview (English) |
 | [`README_RU.md`](README_RU.md) | — | — | the same overview, in Russian |
-| [`docs/STATEMENTS.md`](docs/STATEMENTS.md) | auto | 24 KB | the auto-generated index of all 170 theorems, grouped by section (regenerate: `python3 ../notes/make_statement_index.py`) |
+| [`docs/STATEMENTS.md`](docs/STATEMENTS.md) | auto | 36 KB | the auto-generated index of all 177 theorems, grouped by section (regenerate: `python3 ../notes/make_statement_index.py`) |
 
 The lakefile, in full, because every line is a reproducibility decision:
 
@@ -605,17 +655,32 @@ resolves the toolchain file, runs `lake update && lake exe cache get! && lake bu
 
 ### 9.3 CI
 
-Workflow [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml),
-job **`formal-lean4`**: checkout → docker build → docker run. The job is
-non-blocking (`continue-on-error: true`) per the framework's CI contract; the M4
-"blocking ports" track flips it to enforced after three consecutive green days
-([§17](#17-roadmap--m4m5m6-and-the-lean-port)).
+Two lanes, and the distinction matters:
+
+- **Blocking gate (the Lean certificate):**
+  [`verification-lean.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-lean.yml)
+  runs on every push/PR touching `verification/lean4/**` with **no**
+  `continue-on-error`: Mathlib cache fetch → full `tools/ci_gate.sh`
+  (imports → build + axiom whitelist → seal → lint → verified-params bridge).
+  A red run blocks the change. The dedicated
+  [`lean-verify.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/lean-verify.yml)
+  lane additionally guards the axiom footprint and the statement-index
+  freshness — both failing the run.
+- **Non-blocking duplicate (ports contract):**
+  [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml),
+  job **`formal-lean4`**: checkout → docker build → docker run, with
+  `continue-on-error: true` per the framework's CI contract for *ports*
+  (a port becomes blocking after three consecutive green days;
+  [§17](#17-roadmap--m4m5m6-and-the-lean-port)). This lane builds the pinned
+  Docker image as a second, independent route to the same gate — its
+  non-blocking status is a property of the ports framework, not of the Lean
+  certificate, which the blocking workflows above enforce.
 
 ```mermaid
 flowchart LR
     A["checkout main"] --> B["docker build<br/>verification/docker/lean4<br/>elan · v4.6.0 · Mathlib tag"]
     B --> C["docker run<br/>lake build"]
-    C --> D{"footprint check<br/>#print axioms × 170"}
+    C --> D{"footprint check<br/>#print axioms × 177"}
     D -->|"0 sorry · 0 axiom"| E["green · job logged"]
     D -->|"any leak"| F["red · port blocked"]
 ```
@@ -635,9 +700,9 @@ on the spot.
 | Toolchain | Lean 4 **v4.6.0** ([`lean-toolchain`](lean-toolchain)) |
 | Mathlib | **tag v4.6.0** (pinned in [`lakefile.lean`](lakefile.lean); 2024-06 pairing) |
 | Docker pin | [`docker/lean4/Dockerfile`](../docker/lean4/Dockerfile) (ubuntu 24.04 + elan) |
-| Artifact | [`Trivortex.lean`](Trivortex.lean) — §1–§10.3, 170 `#print axioms` statements |
+| Artifact | [`Trivortex.lean`](Trivortex.lean) — §1–§11, 177 `#print axioms` statements |
 | Milestone | M1 + the depth tracks §7–§10 (triangle theory + stability + bifurcation + Lyapunov) |
-| CI status | non-blocking job in [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml) |
+| CI status | **blocking** [`verification-lean.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-lean.yml) + [`lean-verify.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/lean-verify.yml); non-blocking Docker duplicate (`formal-lean4`) in `verification-ports.yml` per the ports contract |
 
 > **Toolchain note.** v1.1 pinned Lean v4.4.0 with Mathlib `@ "master"` — a
 > combination that can no longer resolve (moving target + fixed toolchain), so the
@@ -680,12 +745,21 @@ The Lean port is one voice in an eight-language choir. Each sibling re-derives t
 *same* objects under its own rules; every folder below carries its own polished
 README — the links are the deep dives.
 
+> **Multiplicity is not independence.** All ports mirror one statement layer
+> (`verify.py` @ `557bff8`): cross-language agreement checks that the same
+> statements were transcribed faithfully, it is not eight independent
+> verifications of the dynamics and it is not a substitute for external peer
+> review. Claim-by-claim, only the Lean port proves the Kirchhoff-level theory
+> (§5–§11); Coq/Isabelle/Agda prove the §1 kinematics and the §3 anchors (see
+> their headers), and Rust/C++/Haskell/Python re-measure the ladder numerically.
+> The full map is [`docs/AUDIT.md`](docs/AUDIT.md).
+
 | Folder | Language / tool | Artifact | Milestone | Deep dive |
 |---|---|---|---|---|
 | [`../trivortex/`](../trivortex/README.md) | Python | ladder **V1–V4** + JSON protocol — the original all ports mirror | **M0** ✅ | the ladder & the lab |
 | [`../tests/`](../tests/README.md) | pytest | the guard of the ladder + program (63 collected tests) | **M0** ✅ | the pytest shield |
 | [`../coq/`](../coq/README.md) | Coq/Rocq 8.18 | `Trivortex.v` — statement layer, zero axioms | **M1** ✅ | the Gallina twin |
-| **`./`** | **Lean 4 v4.6.0** | **`Trivortex.lean` — §1–§10.3, 170 axioms closed** | **M1 + depth** ✅ | **this document** |
+| **`./`** | **Lean 4 v4.6.0** | **`Trivortex.lean` — §1–§11, 177 axioms closed** | **M1 + depth** ✅ | **this document** |
 | [`../rust/`](../rust/README.md) | Rust (stable) | the floating-point twin, 14/14 tests, protocol committed | **M1** ✅ | the second float implementation |
 | [`../isabelle/`](../isabelle/README.md) | Isabelle/HOL 2024 | `Trivortex.thy` — invariant bounds; SMT session optional | **M2** ✅ | the HOL record |
 | [`../agda/`](../agda/README.md) | Agda 2.6.4 | `Trivortex.agda` — constructive `rot³ ≡ id` | **M2** ✅ | the constructive lattice |
@@ -711,7 +785,7 @@ What each port establishes about the shared objects, and in what style:
 |---|---|---|---|---|---|---|---|---|
 | Python (`M0`) | — | ✔ (the original) | ✔ measured | ✔ measured | ✔ measured | ✔ measured (`1e-10`) | ✔ measured | numeric mirror (`notes/`) |
 | Coq (`M1`) | ✔ zero axioms | — | ✔ proven | statement layer | ✔ proven | — | — | — |
-| **Lean 4 (M1+)** | ✔ **170 closed footprints** | — | ✔ **proven** | ✔ **proven** | ✔ **proven** | ✔ **proven (§5)** | ✔ **proven (§6–§7)** | ✔ **proven (§8–§10)** |
+| **Lean 4 (M1+)** | ✔ **177 closed footprints** | — | ✔ **proven** | ✔ **proven** | ✔ **proven** | ✔ **proven (§5)** | ✔ **proven (§6–§7)** | ✔ **proven (§8–§10)** |
 | Rust (`M1`) | — | ✔ 14/14 | ✔ measured | ✔ measured | ✔ measured | ✔ measured | ✔ measured | — |
 | Isabelle (`M2`) | ✔ HOL | — | statement layer | statement layer | band record (SMT, optional) | — | — | — |
 | Agda (`M2`) | ✔ constructive | — | C3 lattice `rot³ ≡ id` | — | — | — | — | — |
@@ -722,6 +796,13 @@ The pattern is the framework's division of labor: proof assistants *prove* the
 analytic core (Lean is currently the deepest), floating-point ports *re-measure*
 the ladder numbers independently, and the exact-arithmetic Haskell run crosses the
 two cultures inside one binary.
+
+Multiplicity note: every port restates the *same* §1 objects, so agreement
+across languages validates transcription of one statement layer — it does not
+multiply into eight independent proofs of the dynamics. The dynamical theory
+(§5–§11, including the Theorem 3.1/Kirchhoff boundary) is proved in Lean only;
+the other formal ports stop at §1 kinematics + anchors by their own stated
+acceptance criteria. See [`docs/AUDIT.md`](docs/AUDIT.md).
 
 ---
 
@@ -761,7 +842,7 @@ program's honest boundaries are catalogued in [`verification/README.md`](../READ
 **Q: What exactly does `#print axioms` guarantee?**
 That the printed set is the *complete* transitive dependency footprint of a
 declaration. If a proof used an unproved `sorry`, the footprint would contain
-`sorryAx`; a new `axiom` would appear by name. Here every one of the 170 printed
+`sorryAx`; a new `axiom` would appear by name. Here every one of the 177 printed
 statements shows only `propext`, `Classical.choice`, `Quot.sound`.
 
 **Q: Are the numeric tolerances (`1e-12` etc.) proven too?**
@@ -793,13 +874,16 @@ pre-verified the §9 algebra before it was formalized (57 SymPy PASS lines for �
 **Q: What is `lagrangeSol` — a theorem or a definition?**
 A definition (an instance of the `KirchhoffSol` structure) whose *membership*
 conditions are the six `lag_kx0…lag_ky2` field theorems; it is printed in the
-footprint block alongside the theorems, which is why the census counts 170
-footprints over 309 theorems plus defs.
+footprint block alongside the theorems, which is why the census counts 177 footprints over 341 theorems plus defs.
 
 **Q: Why one giant file instead of a tree of modules?**
 Reproducibility discipline: one file = one artifact = one build target = one
 footprint to audit. The lakefile comment says it directly: "the artifact is the
-single file `Trivortex.lean` at the package root".
+single file `Trivortex.lean` at the package root". Navigating the file without
+splitting it (structure hypotheses, section map, claim map, gates) is
+`docs/AUDIT.md` (§2–§3, §7, §10); a modular split would require changing the
+`check_imports.py` gate contract and is recorded there as a stated limitation,
+not hidden.
 
 **Q: How do I cite this?**
 See [§20](#20-citation-doi--license) — the repository has a version DOI and a
@@ -897,13 +981,18 @@ BibTeX and further renditions: the repository's [citation section](https://githu
 [`LICENSE.md`](https://github.com/wild8highlander/Trivortex/blob/main/LICENSE.md)
 at the repository root. SPDX headers in every source file; the repository is
 [REUSE](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml)-compliant.
+A narrow audit exception ([`LICENSE-AUDIT.md`](LICENSE-AUDIT.md)) additionally
+permits any reader to copy, build and run `verification/lean4` — and, by the
+same exception's terms, the other `verification/` ports — solely in order to
+reproduce and audit the proofs. It grants no redistribution, commercial-use or
+AI/ML-training rights beyond IPL-RP-1.0.
 
 ---
 
 ## Appendix A — full declaration census
 
 <!--CENSUS-START-->
-**Full declaration census** — 309 theorems/lemmas (170 public + 139 `private` helpers) + 60 definitions/structures. Names are verbatim Lean identifiers.
+**Full declaration census** — 341 theorems/lemmas (177 public + 165 `private` helpers) + 66 definitions/structures. Names are verbatim Lean identifiers.
 
 <details>
 <summary><b>Section 1 — Theorem 3.1: the closed form and its properties</b> — lines 114–225: 9 theorems/lemmas, 4 defs · <i>click to expand</i></summary>

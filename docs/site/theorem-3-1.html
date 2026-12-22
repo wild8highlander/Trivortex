@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theorem 3.1 — TRIVORTEX</title>
-<meta name="description" content="The closed-form rotating solution of the TRIVORTEX document: statement, reference values, what is certified and what is recorded.">
+<meta name="description" content="The closed-form breathing ansatz of Theorem 3.1: statement, reference values, and the exact certified boundary between the ansatz and classical Kirchhoff dynamics (Lean 4 §11).">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -15,13 +15,14 @@
 <main class="wrap">
 
 <h1 style="letter-spacing:2px;font-size:36px">Theorem 3.1</h1>
-<p class="muted">The closed-form rotating solution at the heart of the document —
-and exactly what the verification ladder certifies about it.</p>
+<p class="muted">The closed-form breathing ansatz at the heart of the document —
+and exactly where it sits relative to the classical Kirchhoff dynamics:
+proved in Lean 4 (§1 kinematics, §11 boundary), not asserted.</p>
 
 <h2 id="statement">Statement</h2>
 <p>For the vortex model with the Chaplygin constant <code>C_Ch</code>, the document
-constructs (Section 5) the following solution, a Lagrange-type relative equilibrium
-with radial modulation:</p>
+writes down (Section 5) the following closed-form ansatz — a would-be
+Lagrange-type relative equilibrium with radial modulation:</p>
 <div class="formula">
 r_k(t) = √C_Ch · (1 + ε·cos(ωt + 2πk/3)),&nbsp;&nbsp; k = 0, 1, 2<br>
 θ_k(t) = ω·t + 2π·k/3
@@ -33,12 +34,18 @@ with the frequency and amplitude fixed by the Chaplygin constant:
 <p>Two structural facts follow immediately from the form itself and are the subject
 of ladder check <strong>V1</strong>:</p>
 <ul>
-<li><strong>Equilateral choreography.</strong> The angular positions differ by
-exactly 2π/3 at every instant — the three vortices form an equilateral triangle
-that rotates rigidly, the vortex analogue of the classical Lagrange solution of
-the three-body problem.</li>
+<li><strong>Angular choreography.</strong> The angular positions differ by
+exactly 2π/3 at every instant (Lean: <code>theta_separation</code>). Note the
+precision: this is separation of the <em>angles</em> only. Whenever ε ≠ 0 the
+three radii <code>r_k(t)</code> are different, so the triangle is <em>not</em>
+equilateral and does <em>not</em> rotate rigidly — rigidity is recovered only
+in the modulation-free limit ε → 0, which is the classical Lagrange solution
+(see the boundary section below).</li>
 <li><strong>Periodicity.</strong> The radial modulation repeats with period
-T_r = 2π/ω; the closed form is a periodic orbit of the model.</li>
+T_r = 2π/ω (Lean: <code>r_periodic</code>, <code>theta_periodic</code>): the
+<em>formula</em> is periodic. Periodicity of an ansatz does not by itself make
+it a trajectory of the Kirchhoff equations — that question is settled
+separately, and negatively for ε &gt; 0, in Lean §11.</li>
 </ul>
 
 <h2 id="numbers">Reference values (C_Ch = 1, T = 2π)</h2>
@@ -53,6 +60,12 @@ T_r = 2π/ω; the closed form is a periodic orbit of the model.</li>
 <tr><td>periodicity residual over 100·T</td><td class="mono">≤ 9.4e-14</td>
 <td>V1, residual table</td></tr>
 </table>
+<p class="muted">Regime warning: the canonical point C_Ch = 1 lies <em>outside</em> the
+positive-radius regime. There ε ≈ 2.668 &gt; 1, so 1 + ε·cos(·) crosses zero and
+the signed radial factor changes sign. The table above pins the <em>formula</em>
+at that point to float64; the Lean positivity certificate
+(<code>rClosed_pos</code>) requires C_Ch &gt; π·ln 2 ≈ 2.178, and the §11
+Kirchhoff-boundary theorems are stated in that regime.</p>
 
 <h2 id="what-is-certified">What the ladder certifies — and what it only records</h2>
 <p>An honest boundary separates two kinds of statements about the closed form:</p>
@@ -63,18 +76,51 @@ T_r = 2π/ω; the closed form is a periodic orbit of the model.</li>
   2π/3 up to float64 argument reduction, and r_k(t + T_r) = r_k(t) up to the same
   round-off. These hold for every C_Ch &gt; 0.01, on every probed time window
   (V1), and the same quantities are pinned by independent pytest reference
-  values.</p></div>
+  values. In Lean 4 they are theorems about the formulas
+  (<code>theta_separation</code>, <code>r_periodic</code>, <code>rClosed_pos</code>
+  for C_Ch &gt; π·ln 2) — kinematics, not dynamics. The dynamical boundary is
+  certified separately in §11 (next section).</p></div>
   <div class="card"><h3 class="warn">Recorded (diagnostic)</h3>
   <p>The combination C_Ch(t) = r²(θ̇ − q·A_θ) with A_θ = 1/r <em>oscillates
   together with the radial modulation</em> — by construction of the model, not by
   a failure of conservation. Section 6 of the document records its endpoint
   drift over [0, 100·T] as a diagnostic; the window-independent conserved
-  quantities of the dynamics are the vortex integrals H, P, Q, I, certified
-  numerically in V3–V4.</p></div>
+  quantities of the Kirchhoff dynamics are the vortex integrals H, P, Q, I,
+  certified numerically in V3–V4 and proved for every Kirchhoff solution in
+  Lean §5. Along the breathing ansatz itself, P, Q, I are still constant
+  (Lean §11: <code>breath_P</code>, <code>breath_Q</code>, <code>breath_I</code>) —
+  but H is not, and that is exactly what excludes it from the Kirchhoff class.</p></div>
 </div>
 
+<h2 id="kirchhoff-boundary">The Kirchhoff boundary (Lean 4, §11)</h2>
+<p>The relation between Theorem 3.1 and the classical Kirchhoff equations is now
+itself a proved statement, in both directions:</p>
+<div class="grid">
+  <div class="card"><h3 class="pass">Rigid face: ε = 0 ⟹ Kirchhoff solution</h3>
+  <p>Switch the modulation off (constant radius R, angles ωt + 2πk/3) and the
+  ansatz <em>is</em> classical: at the Lagrange frequency
+  ω = 3Γ/(2π(R√3)²) it is a <code>KirchhoffSol</code> —
+  <code>polarKirchhoffSol</code>, the polar face of <code>lagrangeSol</code> (§6).</p></div>
+  <div class="card"><h3 class="warn">Breathing face: ε &gt; 0 ⟹ not Kirchhoff</h3>
+  <p>With ε &gt; 0 (regime C_Ch &gt; π·ln 2) and equal circulations Γ ≠ 0, the
+  breathing trajectory is <em>not</em> a Kirchhoff solution:
+  <code>breath_not_kirchhoffSol</code> — and, by
+  <code>breath_not_kirchhoffSol_any</code>, not for <em>any</em> choice of
+  circulations Γ₁, Γ₂, Γ₃: P/Q conservation under the third-period shift
+  τ = 2π/(3ω) forces Γ₁ = Γ₂ = Γ₃, and Γ = 0 is excluded since x₁ would
+  be constant while it flips sign between t = 0 and t = π/ω. The obstruction is H: it satisfies
+  H(π/ω) &lt; H(0) (<code>breathH_half_lt_zero</code>), certified by the exact
+  polynomial gap 27ε³/2 between the two dimensionless products inside the
+  logarithms — while every Kirchhoff solution has constant H (§5).</p></div>
+</div>
+<p class="muted">So Theorem 3.1 is best read as an ansatz of the document's
+Chaplygin-gauge model that <em>contains</em> the classical Lagrange solution as
+its rigid face and leaves the classical Kirchhoff class exactly when the radial
+modulation is switched on. The numerical twin below is the rigid face,
+integrated directly from the Kirchhoff equations.</p>
+
 <h2 id="numerical-twin">The numerical twin: the Lagrange triangle</h2>
-<p>Theorem 3.1 has an exact numerical counterpart that needs no closed form at all.
+<p>The rigid face of Theorem 3.1 has an exact numerical counterpart that needs no closed form at all.
 Take three <em>equal</em> point vortices on an equilateral triangle of side a and
 integrate the Kirchhoff equations with RK4. Classical theory says the triangle
 rotates rigidly with angular velocity</p>
@@ -91,12 +137,12 @@ generic triangle, where no symmetry can carry the answer.</p>
 <p>In the gravitational three-body problem, the equilateral configuration rotating
 rigidly is one of Euler–Lagrange's central configurations (1772, the <em>essai sur
 le problème des trois corps</em>); in the vortex world the same triangle is an exact
-relative equilibrium known since Kirchhoff. Theorem 3.1 is the TRIVORTEX document's
-version of this classical object, dressed in the Chaplygin gauge: the radial
-modulation ε·cos(...) is the model-specific addition that the topological integral
-controls. The resonance between the gravitational and vortex stories is the quiet
-engine of the whole document — the reason a "three-body problem" paper is allowed
-to compute Berry phases and Chern numbers on the side.</p>
+relative equilibrium known since Kirchhoff. Theorem 3.1 shares its angular
+choreography and contains it as the rigid (ε = 0) face; the radial modulation
+ε·cos(...) is the document's model-specific addition, and it is precisely this
+addition that takes the ansatz out of the classical Kirchhoff class (Lean §11
+above). Keeping the two faces apart — classical rigid core, modulated Chaplygin
+extension — is the honest statement of what is proved where.</p>
 
 </main>
 <footer class="site"><div class="wrap"><div class="cols">

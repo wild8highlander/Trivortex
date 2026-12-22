@@ -6,18 +6,18 @@
 <!-- ══════════════════════════════════════════════════════════════ -->
 <img src="assets/logo-lean-trivortex.svg" width="118" alt="Знак Lean 4 верификации: три вихревые спирали над треугольником Лагранжа"/>
 
-<img src="assets/banner-lean4-hero.svg" width="100%" alt="LEAN 4 VERIFICATION — математическая формализация TRIVORTEX: 170 аксиом замкнуты, 0 sorry, 0 axiom"/>
+<img src="assets/banner-lean4-hero.svg" width="100%" alt="LEAN 4 VERIFICATION — математическая формализация TRIVORTEX: 177 аксиом замкнуты, 0 sorry, 0 axiom"/>
 
 ### Lean 4 — проверенная машиной сердце TRIVORTEX
 
-**Слой формализации, доведённый до v7.0.** Один файл — `Trivortex.lean`, 6 589 строк —
+**Слой формализации, доведённый до v7.0.** Один файл — `Trivortex.lean`, 7 149 строк —
 выводит заново аналитическое ядро вихревой программы трёх тел внутри
 [Lean 4](https://lean-lang.org) + [Mathlib](https://github.com/leanprover-community/mathlib):
-теорема 3.1 (замкнутая лагранжева хореография), топологический интеграл Чаплыгина,
+теорема 3.1 (замкнутая хореография — кинематика в §1 и точная динамическая граница в §11: дышащая форма сохраняет P/Q/I, но не H, поэтому решением Кирхгофа не является; её жёсткое лицо — является), топологический интеграл Чаплыгина,
 законы сохранения системы Кирхгоффа, равностороннее решение Лагранжа, полная теория
 треугольника, линейная устойчивость, бифуркация при неравных циркуляциях, нелинейная
 устойчивость по Ляпунову через H/I и завершённая коллинеарная бифуркация —
-**170 инструкций `#print axioms`, ноль `sorry`, ноль `axiom`**, каждый футпринт замкнут
+**177 инструкций `#print axioms`, ноль `sorry`, ноль `axiom`**, каждый футпринт замкнут
 ровно на `propext · Classical.choice · Quot.sound`.
 
 **[Исаев Исхак Хамзатович](https://orcid.org/0009-0003-7299-0701)** · ORCID `0009-0003-7299-0701` · Independent Researcher
@@ -34,14 +34,14 @@
 <!-- ROW 2 — ФОРМАЛЬНЫЙ СТАТУС -->
 [![Lean](https://img.shields.io/badge/Lean%204-v4.6.0-blue?style=for-the-badge&logo=lean&logoColor=white)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-тег%20v4.6.0-blueviolet?style=for-the-badge&logo=bookstack)](lakefile.lean)
-[![Axioms](https://img.shields.io/badge/%23print%20axioms-170%20замкнуто-2EA043?style=for-the-badge&logo=lean)](Trivortex.lean)
+[![Axioms](https://img.shields.io/badge/%23print%20axioms-177%20замкнуто-2EA043?style=for-the-badge&logo=lean)](Trivortex.lean)
 [![sorry](https://img.shields.io/badge/sorry-0-critical?style=for-the-badge&logo=lean)](Trivortex.lean)
 [![axiom](https://img.shields.io/badge/axiom-0-critical?style=for-the-badge&logo=lean)](Trivortex.lean)
 
 <!-- ROW 3 — ВИТАЛЬНЫЕ ПОКАЗАТЕЛИ -->
 [![Status](https://img.shields.io/badge/статус-завершено%20v7.0%20(%C2%A71%E2%80%93%C2%A710.3)-gold?style=for-the-badge&label=Релиз)](#11-шкала-времени--v11--v70)
 [![Artifact](https://img.shields.io/badge/артефакт-6%2C589%20строк-1284BA?style=for-the-badge)](Trivortex.lean)
-[![Theorems](https://img.shields.io/badge/теоремы-309-9558B2?style=for-the-badge)](#приложение-a--полный-ценз-деклараций)
+[![Theorems](https://img.shields.io/badge/теоремы-341-9558B2?style=for-the-badge)](#приложение-a--полный-ценз-деклараций)
 [![Defs](https://img.shields.io/badge/определения%20%2B%20структуры-58%20%2B%202-9558B2?style=for-the-badge)](#приложение-a--полный-ценз-деклараций)
 [![Milestone](https://img.shields.io/badge/веха-M1%20%2B%20треки%20M4%2FM5%20%2B%20%C2%A710-2EA043?style=for-the-badge)](../README_RU.md)
 [![REUSE](https://img.shields.io/badge/REUSE-совместимо-2EA043?style=for-the-badge&logo=fsfe&logoColor=white)](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml)
@@ -105,16 +105,16 @@
 
 | Витальный показатель | Значение |
 |---|---|
-| **Артефакт** | [`Trivortex.lean`](Trivortex.lean) — 6 589 строк, один namespace, один файл |
-| **Секции** | §1–§10.3 (+ три блока футпринта аксиом) — см. [погружение](#6-глубокое-погружение--секция-за-секцией-110) |
-| **Декларации** | 309 теорем/лемм (170 публичных + 139 `private`-помощников) · 58 определений · 2 структуры |
-| **Машинная замкнутость** | **170 инструкций `#print axioms` — все замкнуты** на `propext`, `Classical.choice`, `Quot.sound` |
+| **Артефакт** | [`Trivortex.lean`](Trivortex.lean) — 7 149 строк, один namespace, один файл |
+| **Секции** | §1–§11 (+ три блока футпринта аксиом) — см. [погружение](#6-глубокое-погружение--секция-за-секцией-110) |
+| **Декларации** | 341 теорем/лемм (177 публичных + 165 `private`-помощников) · 64 определения · 2 структуры |
+| **Машинная замкнутость** | **177 инструкций `#print axioms` — все замкнуты** на `propext`, `Classical.choice`, `Quot.sound` |
 | **Лазейки** | **0 `sorry` · 0 `axiom`** (проверено `grep`-ом и собственным футпринт-блоком файла) |
 | **Тулчейн** | Lean 4 **v4.6.0** + Mathlib **тег v4.6.0** (оба закреплены; см. [§10](#10-закрепления-воспроизводимости)) |
-| **Статус** | ✅ **завершено — v7.0** (§1–§10.3; M1 + треки углубления M4/M5 + трек §10 устойчивость/бифуркация) |
-| **CI** | workflow [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml), работа **`formal-lean4`** |
+| **Статус** | ✅ **завершено — v7.0** (§1–§11; M1 + треки углубления M4/M5 + трек §10 устойчивость/бифуркация) |
+| **CI** | **Блокирующий гейт:** [`verification-lean.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-lean.yml) (билд + аксиомы + печать + линтер + мост — без `continue-on-error`) и [`lean-verify.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/lean-verify.yml); работа `formal-lean4` в `verification-ports.yml` — некритичный Docker-дубль того же гейта по контракту портов |
 | **Происхождение** | зеркалирует аналитический слой `verify.py` @ коммит `557bff8` (релиз M0) |
-| **Лицензия** | IPL-RP-1.0 (проприетарная) · SPDX-заголовки в каждом файле · [REUSE](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml) |
+| **Лицензия** | IPL-RP-1.0 (проприетарная) · SPDX-заголовки в каждом файле · [REUSE](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml) · узкое аудиторское исключение [`LICENSE-AUDIT.md`](LICENSE-AUDIT.md) (копирование/сборка/запуск `verification/lean4` для воспроизведения доказательств) |
 
 > **Одним предложением.** Всё, что эта папка утверждает о хореографии,
 > периодичности, положительности, сохранении, решении Лагранжа, устойчивости и
@@ -138,7 +138,7 @@
 | `elan show` | закреплённый тулчейн разрешается (`leanprover/lean4:v4.6.0`) | [`lean-toolchain`](lean-toolchain) |
 | `lake exe cache get` | подтягивается olean-кэш Mathlib закреплённого тега | [`lakefile.lean`](lakefile.lean) |
 | `lake build` ×9 | каждая секция типизируется: ни `sorry`, ни новых аксиом | §1–§9 |
-| `#print axioms` ×170 | каждое несущее утверждение печатает свой полный футпринт зависимостей | три футпринт-блока |
+| `#print axioms` ×177 | каждое несущее утверждение печатает свой полный футпринт зависимостей | блоки футпринта по секциям |
 
 Теперь — сама физика: замкнутая форма, которую файл доказывает, в движении:
 
@@ -264,7 +264,7 @@ flowchart TB
     DOC["Основной документ TRIVORTEX<br/>22 секции · исполняемый"]:::gold
     PY["verification/trivortex/python<br/>лестница V1–V4 · JSON-протокол<br/>(M0, оригинал)"]:::gold
     TESTS["verification/tests<br/>pytest-щит · 63 собранных теста"]
-    LEAN["verification/lean4<br/>Trivortex.lean · §1–§10.3<br/>170 аксиом закрыто · 0 sorry"]:::lean
+    LEAN["verification/lean4<br/>Trivortex.lean · §1–§11<br/>177 аксиом закрыто · 0 sorry"]:::lean
     COQ["verification/coq<br/>слой утверждений · ноль аксиом"]
     RUST["verification/rust<br/>плавающая точка-двойник · 14/14"]
     ISA["verification/isabelle<br/>HOL + SMT-границы"]
@@ -299,7 +299,7 @@ flowchart BT
     S7["§7 Теория треугольника<br/>навязывание · период · масштабирование"]:::s
     S8["§8 Линейная устойчивость<br/>шесть мод · границы"]:::s
     S9["§9 Нелинейное продолжение<br/>бифуркация при Π = 0"]:::s
-    FOOT["футпринт аксиом<br/>170 × #print axioms"]:::f
+    FOOT["футпринт аксиом<br/>177 × #print axioms"]:::f
 
     M --> S1 & S2 & S3 & S4 & S5
     S3 --> S5
@@ -313,7 +313,7 @@ flowchart BT
     classDef f fill:#1A3A2F,stroke:#43B78D,stroke-width:2.5px,color:#F5F1E6
 ```
 
-### 5.3 Из чего сделаны 6 589 строк
+### 5.3 Из чего сделаны 7 149 строк
 
 ```mermaid
 pie showData
@@ -327,6 +327,7 @@ pie showData
     "§3 вихревые интегралы" : 121
     "§1 теорема 3.1" : 112
     "§2 Чаплыгин + §4 спецификация" : 33
+    "§11 граница Теоремы 3.1" : 560
     "шапка · импорты · футпринт" : 277
 ```
 
@@ -335,10 +336,10 @@ pie showData
 
 ---
 
-## 6. Глубокое погружение — секция за секцией (§1–§10)
+## 6. Глубокое погружение — секция за секцией (§1–§11)
 
 Каждая секция — самодостаточная посадочная площадка: утверждение, ключевые имена и
-то, какая лестничная проверка здесь живёт. Полный список *всех* 309+ имён
+то, какая лестничная проверка здесь живёт. Полный список *всех* 341+ имён
 деклараций — в [Приложении A](#приложение-a--полный-ценз-деклараций).
 
 ### 6.1 §1 Теорема 3.1: замкнутая форма (строки 114–225)
@@ -521,7 +522,7 @@ pie showData
 непроверенная декларация — появилось бы здесь и в CI. Артефакт закрывается строкой:
 
 ```text
-170 / 170  #print axioms statements closed   ·   0 sorry   ·   0 axiom
+177 / 177  #print axioms statements closed   ·   0 sorry   ·   0 axiom
 footprint: propext · Classical.choice · Quot.sound — nothing else
 ```
 
@@ -538,12 +539,12 @@ footprint: propext · Classical.choice · Quot.sound — nothing else
 
 | Файл | Строк | Размер | Роль |
 |---|---|---|---|
-| [`Trivortex.lean`](Trivortex.lean) | 6 589 | 331 КБ | артефакт: §1–§10.3 + футпринт аксиом (см. [§6](#6-глубокое-погружение--секция-за-секцией-110)) |
+| [`Trivortex.lean`](Trivortex.lean) | 7 149 | 349 КБ | артефакт: §1–§11 + футпринт аксиом (см. [§6](#6-глубокое-погружение--секция-за-секцией-110)) |
 | [`lakefile.lean`](lakefile.lean) | 20 | 729 Б | определение пакета: `lean_lib Trivortex`, `autoImplicit false`, закрепление Mathlib |
 | [`lean-toolchain`](lean-toolchain) | 1 | 24 Б | закрепление: `leanprover/lean4:v4.6.0` |
 | [`README.md`](README.md) | — | — | этот обзор (на английском) |
 | [`README_RU.md`](README_RU.md) | — | — | тот же обзор на русском |
-| [`docs/STATEMENTS.md`](docs/STATEMENTS.md) | авто | 24 КБ | авто-индекс всех 170 теорем по секциям (регенерация: `python3 ../notes/make_statement_index.py`) |
+| [`docs/STATEMENTS.md`](docs/STATEMENTS.md) | авто | 36 КБ | авто-индекс всех 177 теорем по секциям (регенерация: `python3 ../notes/make_statement_index.py`) |
 
 Lakefile целиком — потому что каждая его строка есть решение о воспроизводимости:
 
@@ -613,17 +614,31 @@ build` *на этапе сборки образа* и по умолчанию з
 
 ### 9.3 CI
 
-Workflow [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml),
-работа **`formal-lean4`**: checkout → docker build → docker run. Работа
-некритичная (`continue-on-error: true`) по CI-контракту фреймворка; трек M4
-«блокирующие порты» переключает её в принудительный режим после трёх зелёных дней
-подряд ([§17](#17-дорожная-карта--m4m5m6-и-lean-порт)).
+Две линии, и различие существенно:
+
+- **Блокирующий гейт (Lean-сертификат):**
+  [`verification-lean.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-lean.yml)
+  гоняется на каждый push/PR, трогающий `verification/lean4/**`, **без**
+  `continue-on-error`: кэш Mathlib → полный `tools/ci_gate.sh`
+  (импорты → билд + аксиомный список → печать → линтер → мост).
+  Красный прогон блокирует изменение. Дедицированный
+  [`lean-verify.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/lean-verify.yml)
+  дополнительно охраняет футпринт аксиом и свежесть индекса утверждений —
+  оба валят прогон.
+- **Некритичный дубль (контракт портов):**
+  [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml),
+  работа **`formal-lean4`**: checkout → docker build → docker run с
+  `continue-on-error: true` по CI-контракту *портов* (порт становится
+  блокирующим после трёх зелёных дней подряд;
+  [§17](#17-дорожная-карта--m4m5m6-и-lean-порт)). Некритичность этой линии —
+  свойство фреймворка портов, а не Lean-сертификата, который обеспечивают
+  блокирующие workflow выше.
 
 ```mermaid
 flowchart LR
     A["checkout main"] --> B["docker build<br/>verification/docker/lean4<br/>elan · v4.6.0 · тег Mathlib"]
     B --> C["docker run<br/>lake build"]
-    C --> D{"проверка футпринта<br/>#print axioms × 170"}
+    C --> D{"проверка футпринта<br/>#print axioms × 177"}
     D -->|"0 sorry · 0 axiom"| E["зелёная · работа в журнале"]
     D -->|"любая утечка"| F["красная · порт заблокирован"]
 ```
@@ -642,9 +657,9 @@ get`, `lake build`, затем охрана футпринта: каждый н�
 | Тулчейн | Lean 4 **v4.6.0** ([`lean-toolchain`](lean-toolchain)) |
 | Mathlib | **тег v4.6.0** (закреплён в [`lakefile.lean`](lakefile.lean); пара 2024-06) |
 | Docker-закрепление | [`docker/lean4/Dockerfile`](../docker/lean4/Dockerfile) (ubuntu 24.04 + elan) |
-| Артефакт | [`Trivortex.lean`](Trivortex.lean) — §1–§10.3, 170 инструкций `#print axioms` |
+| Артефакт | [`Trivortex.lean`](Trivortex.lean) — §1–§11, 177 инструкций `#print axioms` |
 | Веха | M1 + треки углубления §7–§10 (теория треугольника + устойчивость + бифуркация + Ляпунов) |
-| CI-статус | некритичная работа в [`verification-ports.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-ports.yml) |
+| CI-статус | **блокирующий** [`verification-lean.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/verification-lean.yml) + [`lean-verify.yml`](https://github.com/wild8highlander/Trivortex/actions/workflows/lean-verify.yml); некритичный Docker-дубль (`formal-lean4`) в `verification-ports.yml` по контракту портов |
 
 > **Заметка о тулчейне.** В v1.1 был закреплён Lean v4.4.0 с Mathlib
 > `@ "master"` — связка, которая больше не может разрешиться (движущаяся цель +
@@ -693,7 +708,7 @@ Lean-порт — один голос в восьмиязычном хоре. К
 | [`../trivortex/`](../trivortex/README_RU.md) | Python | лестница **V1–V4** + JSON-протокол — оригинал, который зеркалят все порты | **M0** ✅ | лестница и лаборатория |
 | [`../tests/`](../tests/README.md) | pytest | щит лестницы + программы (63 собранных теста) | **M0** ✅ | pytest-щит |
 | [`../coq/`](../coq/README_RU.md) | Coq/Rocq 8.18 | `Trivortex.v` — слой утверждений, ноль аксиом | **M1** ✅ | галлиновский двойник |
-| **`./`** | **Lean 4 v4.6.0** | **`Trivortex.lean` — §1–§10.3, 170 аксиом закрыто** | **M1 + глубина** ✅ | **этот документ** |
+| **`./`** | **Lean 4 v4.6.0** | **`Trivortex.lean` — §1–§11, 177 аксиом закрыто** | **M1 + глубина** ✅ | **этот документ** |
 | [`../rust/`](../rust/README_RU.md) | Rust (stable) | двойник с плавающей точкой, 14/14 тестов, протокол закоммичен | **M1** ✅ | вторая реализация в float |
 | [`../isabelle/`](../isabelle/README_RU.md) | Isabelle/HOL 2024 | `Trivortex.thy` — границы инвариантов; SMT-сессия опциональна | **M2** ✅ | HOL-запись |
 | [`../agda/`](../agda/README_RU.md) | Agda 2.6.4 | `Trivortex.agda` — конструктивное `rot³ ≡ id` | **M2** ✅ | конструктивная решётка |
@@ -719,7 +734,7 @@ Lean-порт — один голос в восьмиязычном хоре. К
 |---|---|---|---|---|---|---|---|---|
 | Python (`M0`) | — | ✔ (оригинал) | ✔ измерено | ✔ измерено | ✔ измерено | ✔ измерено (`1e-10`) | ✔ измерено | числовое зеркало (`notes/`) |
 | Coq (`M1`) | ✔ ноль аксиом | — | ✔ доказано | слой утверждений | ✔ доказано | — | — | — |
-| **Lean 4 (M1+)** | ✔ **170 закрытых футпринтов** | — | ✔ **доказано** | ✔ **доказано** | ✔ **доказано** | ✔ **доказано (§5)** | ✔ **доказано (§6–§7)** | ✔ **доказано (§8–§10)** |
+| **Lean 4 (M1+)** | ✔ **177 закрытых футпринтов** | — | ✔ **доказано** | ✔ **доказано** | ✔ **доказано** | ✔ **доказано (§5)** | ✔ **доказано (§6–§7)** | ✔ **доказано (§8–§10)** |
 | Rust (`M1`) | — | ✔ 14/14 | ✔ измерено | ✔ измерено | ✔ измерено | ✔ измерено | ✔ измерено | — |
 | Isabelle (`M2`) | ✔ HOL | — | слой утверждений | слой утверждений | запись полос (SMT, опционально) | — | — | — |
 | Agda (`M2`) | ✔ конструктивно | — | C3-решётка `rot³ ≡ id` | — | — | — | — | — |
@@ -769,7 +784,7 @@ Lean-порт — один голос в восьмиязычном хоре. К
 **В: Что именно гарантирует `#print axioms`?**
 Что напечатанное множество — *полный* транзитивный футпринт зависимостей
 декларации. Если доказательство использовало недоказанный `sorry`, футпринт
-содержал бы `sorryAx`; новый `axiom` появился бы по имени. Здесь каждая из 170
+содержал бы `sorryAx`; новый `axiom` появился бы по имени. Здесь каждая из 177
 напечатанных инструкций показывает только `propext`, `Classical.choice`,
 `Quot.sound`.
 
@@ -803,12 +818,16 @@ CI-контракт фреймворка ([`verification/README.md`](../README.m
 **В: Что такое `lagrangeSol` — теорема или определение?**
 Определение (экземпляр структуры `KirchhoffSol`), чьи *условия принадлежности* —
 шесть теорем поля `lag_kx0…lag_ky2`; оно печатается в футпринт-блоке рядом с
-теоремами, поэтому ценз насчитывает 170 футпринтов на 309 теорем плюс определения.
+теоремами, поэтому ценз насчитывает 177 футпринтов на 341 теорем плюс определения.
 
 **В: Почему один гигантский файл вместо дерева модулей?**
 Дисциплина воспроизводимости: один файл = один артефакт = одна цель сборки = один
 футпринт для аудита. Комментарий lakefile говорит это прямо: «артефакт —
-единственный файл `Trivortex.lean` в корне пакета».
+единственный файл `Trivortex.lean` в корне пакета». Навигация по файлу без
+расщепления (карта структур и секций, карта утверждений, гейты) — в
+[`docs/AUDIT.md`](docs/AUDIT.md) §2–§3, §7, §10; само расщепление потребовало бы
+изменения гейт-контракта `check_imports.py` и потому честно зафиксировано там
+как ограничение, а не скрыто.
 
 **В: Как цитировать?**
 См. [§20](#20-цитирование-doi-и-лицензия) — у репозитория есть версионный DOI и
@@ -909,13 +928,18 @@ BibTeX и дальнейшие рендиции: [раздел цитирова�
 в корне репозитория (есть и [русская версия лицензии](https://github.com/wild8highlander/Trivortex/blob/main/LICENSE.ru.md)).
 SPDX-заголовки в каждом файле исходников; репозиторий
 [REUSE](https://github.com/wild8highlander/Trivortex/blob/main/REUSE.toml)-совместим.
+Узкое аудиторское исключение ([`LICENSE-AUDIT.md`](LICENSE-AUDIT.md)) дополнительно
+разрешает любому читателю копировать, собирать и запускать `verification/lean4`
+(и, на тех же условиях, остальные порты `verification/`) исключительно ради
+воспроизведения и аудита доказательств; оно не даёт прав на распространение,
+коммерческое использование или обучение ИИ сверх IPL-RP-1.0. Карта аудита: [`docs/AUDIT.md`](docs/AUDIT.md).
 
 ---
 
 ## Приложение A — полный ценз деклараций
 
 <!--CENSUS-START-->
-**Full declaration census** — 309 theorems/lemmas (170 public + 139 `private` helpers) + 60 definitions/structures. Names are verbatim Lean identifiers.
+**Full declaration census** — 341 theorems/lemmas (176 public + 165 `private` helpers) + 66 definitions/structures. Names are verbatim Lean identifiers.
 
 <details>
 <summary><b>Section 1 — Theorem 3.1: the closed form and its properties</b> — lines 114–225: 9 theorems/lemmas, 4 defs · <i>click to expand</i></summary>

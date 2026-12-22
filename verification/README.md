@@ -338,6 +338,21 @@ is non-blocking (`continue-on-error: true`, 8 jobs on `ubuntu-24.04`); a
 port becomes blocking after a green run on three consecutive days (flip
 `continue-on-error` in the workflow for that job).
 
+**Lean exception (clarified):** the Lean 4 certificate is *already* blocking,
+independently of the ports contract —
+[`verification-lean.yml`](../.github/workflows/verification-lean.yml) (full
+`ci_gate.sh`: build + axiom whitelist + seal + lint + bridge, no
+`continue-on-error`) and [`lean-verify.yml`](../.github/workflows/lean-verify.yml)
+enforce it on every change under `verification/lean4/**`. The
+`formal-lean4` job inside `verification-ports.yml` is a non-blocking
+Docker-route duplicate of the same gate; its status describes the ports
+framework, not the certificate. Multiplicity note: all ports mirror the same
+statement layer (`verify.py` @ `557bff8`), so cross-language agreement is a
+transcription cross-check, not eight independent verifications of the
+dynamics — see the claim map in [`lean4/docs/AUDIT.md`](lean4/docs/AUDIT.md)
+(only Lean proves the Kirchhoff-level theory §5–§11, including the
+Theorem 3.1/Kirchhoff boundary).
+
 ### 7.1 What is next — the M4+ roadmap
 
 With M0–M3 landed, the program shifts from *breadth* (more languages)
@@ -352,7 +367,9 @@ already exists; no new science.
 1. **Blocking ports.** After three consecutive green days of
    `verification-ports.yml`, flip every port job to blocking
    (`continue-on-error: false`). Acceptance: all nine port jobs green
-   *and* enforced on `main`.
+   *and* enforced on `main`. (The Lean certificate is already enforced by
+   its dedicated blocking workflows; this flip concerns the remaining
+   ports jobs and the Docker duplicate.)
 2. **Isabelle SMT online.** Ship Z3 inside the pinned Isabelle image
    and move `Trivortex_SMT.thy` from the optional session into the
    default `ROOT` build. Acceptance: the SMT session appears green in
@@ -637,7 +654,7 @@ and the CI workflows [`ci.yml`](../.github/workflows/ci.yml) and
 
 - **`verification/`** — независимый контур проверки TRIVORTEX: лестница V1–V4 на Python (`trivortex/python/verify.py`, 469 строк, зависимость — только numpy), интерактивная лаборатория `lab.py` и pytest-щит из 63 тестов (~30 с).
 - Каждая проверка привязана к запуску: JSON-протокол с снимком параметров, невязкой и допуском; допуски (1e-12 / 1e-10 / 1e-6) зарегистрированы в README заранее.
-- Восемь портов приземлены (M0–M3): Coq и Lean 4 (доказано, без нетривиальных аксиом), Rust (числовой двойник), Isabelle и Agda (M2), C++ и Haskell (M3); CI-задания — `verification-ports.yml`, пока non-blocking.
+- Восемь портов приземлены (M0–M3): Coq и Lean 4 (доказано, без нетривиальных аксиом), Rust (числовой двойник), Isabelle и Agda (M2), C++ и Haskell (M3); CI-задания портов — `verification-ports.yml`, пока non-blocking, **но** Lean-сертификат уже блокирующий: его enforced dedicated workflows `verification-lean.yml` и `lean-verify.yml` (без `continue-on-error`). Множественность портов — перекрёстная проверка одного слоя утверждений, а не восемь независимых верификаций динамики; карта утверждений — в `lean4/docs/AUDIT.md` (динамику уровня Кирхгофа §5–§11, включая границу Теоремы 3.1/Кирхгофа из §11, доказывает только Lean).
 - Семь Docker-образов фиксируют тулчейны (Coq 8.18, Lean v4.6.0, Isabelle 2024, Agda 2.6.4, Rust 1.77, GCC 13, GHC 9.4); сборка — `make docker-build`.
 - Честность зафиксирована в §13: диагностика C_Ch(t) записывается, но не сертифицируется; консервируемые величины H, P, Q, I — то, что проверяют V3/V4.
 - Дорожная карта M4–M6 (hardening → depth → widening) предварительно зарегистрирована: критерии приёмки нельзя ослаблять после приземления артефактов.
