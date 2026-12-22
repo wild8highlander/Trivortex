@@ -1,0 +1,40 @@
+========================================================================
+FREE MORPHOLOGICAL MEMBER — numerical certification (v8.1)
+========================================================================
+C=3.0, g=1.0, eps=0.625591263861
+omega_K (matched)  = 0.053051647697
+omega_F (T = 2pi)  = 2.598487795095
+
+[A] rigid face: R_k = 0, solver finds G0 = 0:
+    t=0: |6-vec residual| = 2.449e-15,  G0 = 1.275e-14
+    t=1: |6-vec residual| = 1.343e-15,  G0 = 6.514e-15
+    t=2: |6-vec residual| = 5.562e-16,  G0 = 2.337e-15
+    -> PASS
+
+[B] t=0 residuals at matched omega:
+    R0x = -1.546e-17  (Lean: exactly 0)
+    R0y = +0.063857742657127
+    formula = +0.063857742657127   diff = 1.388e-17
+    -> PASS
+
+[C] free member at t=0: min over (u,v,G0) of the 6-equation system
+    (in units of g/(2 pi sqrt C); 0 would mean an exact member)
+    matched omegaK: min residual = 8.941953e-01   at (u,v,G0) = (-0.637, -0.000, -0.408)sqrtC,g
+    closed-form omegaF: min residual = 5.030468e+00   at (u,v,G0) = (+0.904, +0.000, +57.207)sqrtC,g
+    -> the member cannot absorb the residual (min >> 0): PASS
+
+[D] omega-scan at t=0 (residual minimum over (u,v,G0)):
+    best omega/omegaK = 0.3714: min residual = 3.969200e-02
+    two-instant consistency (t=0 and t*=pi/2om, same G0): min = 4.594301e-03
+    -> no persistent free member at any frequency: PASS
+
+[E] full 3+1 dynamics from breathing initial data (T_r period):
+    G0 = 0.00g, center start [ 0.  -0.5]sqrtC: triangle deviation after T_r = 0.2299 sqrtC
+    G0 = 0.50g, center start [ 0.  -0.5]sqrtC: triangle deviation after T_r = 0.3859 sqrtC
+    G0 = 0.50g, center start [0. 0.]sqrtC: triangle deviation after T_r = 0.3631 sqrtC
+    -> the central vortex does not stabilize the breathing form
+
+========================================================================
+ALL FREE-MEMBER CHECKS PASSED
+========================================================================
+exit=0

@@ -4,11 +4,11 @@
 
 | Metric | Value |
 |---|---|
-| Theorems indexed | **176** |
-| `#print axioms` statements | **177** |
+| Theorems indexed | **211** |
+| `#print axioms` statements | **190** |
 | `sorry` occurrences | **0** (must stay 0) |
 | `axiom` declarations | **0** (must stay 0) |
-| Top-level sections | 12 |
+| Top-level sections | 13 |
 
 **Axiom footprint:** every theorem resolves to `[propext, Classical.choice, Quot.sound]` — Mathlib's classical foundations only.
 
@@ -68,7 +68,17 @@
   - the Hamiltonian along the breathing trajectory — 2
   - no choice of circulations saves the breathing form — 1
   - the rigid polar form IS a Kirchhoff solution — 0
-  - Section 11 axiom footprint — 0
+- **Section 12 — the central pendulum: the 3+1 Kirchhoff extension (v8.0)** — 35 theorems
+  - the rotation-group identity of the extended system — 9
+  - the central pendulum solution — 0
+  - the conservation laws of the extended system — 8
+  - the anchors hold along the central pendulum solution for all time — 5
+  - the symmetric class cannot breathe — 1
+  - no breathing with a pinned central vortex — 2
+  - the residual estimate at t = 0 — 8
+  - the free morphological member is frozen (v8.1) — 2
+  - Section 12 axiom footprint — 0
+  - Section 12 axiom footprint — 0
   - Section 9 axiom footprint — 0
   - Section 10 axiom footprint — 0
 
@@ -470,7 +480,83 @@
 
 ### the rigid polar form IS a Kirchhoff solution
 
-### Section 11 axiom footprint
+## Section 12 — the central pendulum: the 3+1 Kirchhoff extension (v8.0)
+
+### the rotation-group identity of the extended system
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`d2_lag_origin`](../Trivortex.lean) | Circumradius distance: the squared distance from the origin to a vertex of the rotating triangle of side `a` is `a²/3`. -/ vertex of the rotating triangle of… |
+| [`symm_field_x1`](../Trivortex.lean) | **Rotation-group identity, x-velocity of triangle vortex 1.** At a symmetric configuration — equilateral triangle of side `a` centered at the origin, central… |
+| [`symm_field_y1`](../Trivortex.lean) | Rotation-group identity, y-velocity of triangle vortex 1. |
+| [`symm_field_x2`](../Trivortex.lean) | Rotation-group identity, x-velocity of triangle vortex 2. |
+| [`symm_field_y2`](../Trivortex.lean) | Rotation-group identity, y-velocity of triangle vortex 2. |
+| [`symm_field_x3`](../Trivortex.lean) | Rotation-group identity, x-velocity of triangle vortex 3. |
+| [`symm_field_y3`](../Trivortex.lean) | Rotation-group identity, y-velocity of triangle vortex 3. |
+| [`symm_field_x0`](../Trivortex.lean) | Rotation-group identity, x-velocity of the central vortex: at a symmetric configuration with equal triangle circulations the central vortex does not move (th… |
+| [`symm_field_y0`](../Trivortex.lean) | Rotation-group identity, y-velocity of the central vortex. |
+
+### the central pendulum solution
+
+### the conservation laws of the extended system
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`H4_kirchhoff_deriv`](../Trivortex.lean) | **V3/V4 formal core of the 3+1 system, the Hamiltonian.** Along any central-pendulum solution `Hvortex4` has identically zero derivative. -/ central-pendulum… |
+| [`H4_kirchhoff_conserved`](../Trivortex.lean) | **H4 is constant along any 3+1 solution: ΔH ≡ 0 in the extended system.** This is the positive counterpart of `breathH_half_lt_zero` (Section 11): the breath… |
+| [`P4_kirchhoff_deriv`](../Trivortex.lean) | **The linear impulse P₄ is conserved along any 3+1 solution.** |
+| [`P4_kirchhoff_conserved`](../Trivortex.lean) | P₄ is constant along any 3+1 solution. |
+| [`Q4_kirchhoff_deriv`](../Trivortex.lean) | **The linear impulse Q₄ is conserved along any 3+1 solution.** |
+| [`Q4_kirchhoff_conserved`](../Trivortex.lean) | Q₄ is constant along any 3+1 solution. |
+| [`I4_kirchhoff_deriv`](../Trivortex.lean) | **The angular impulse I₄ is conserved along any 3+1 solution.** |
+| [`I4_kirchhoff_conserved`](../Trivortex.lean) | I₄ is constant along any 3+1 solution. |
+
+### the anchors hold along the central pendulum solution for all time
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`central_anchor_H4`](../Trivortex.lean) | **Exact anchor: H₄ = −(1/2π)(3g²·ln a + 3g·g₀·ln(a/√3))** along the central pendulum solution at every time (all six pair distances are constant in time). -/… |
+| [`central_anchor_I4`](../Trivortex.lean) | **Exact anchor: I₄ = g·a²** along the central pendulum solution (the triangle contributes 3g·(a²/3), the pinned center contributes `g₀·0`). -/ `g₀·0`). |
+| [`central_anchor_P4`](../Trivortex.lean) | **Exact anchor: P₄ = Q₄ = 0** along the central pendulum solution (the centroid of the triangle is the origin and the center sits there). -/ (the centroid of… |
+| [`central_anchor_Q4`](../Trivortex.lean) | Exact anchor: Q₄ = 0. |
+| [`central_deltaH_zero`](../Trivortex.lean) | **THE ΔH ≡ 0 THEOREM for the central pendulum.** Along the exact 3+1 relative equilibrium the full Hamiltonian takes the same value at every pair of instants… |
+
+### the symmetric class cannot breathe
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`symm_radius_frozen`](../Trivortex.lean) | **THE FREEZING THEOREM (no breathing in the symmetric 3+1 class).** Along any solution of the extended system that stays in the symmetric class — equilateral… |
+
+### no breathing with a pinned central vortex
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`k4x0_origin`](../Trivortex.lean) | Pinned-central x-velocity: with the central vortex at the origin and equal triangle circulations `g`, the Kirchhoff field on the center is `(1/2π)·g·Σₖ yₖ/\|… |
+| [`breath_not_pinned_centralSol`](../Trivortex.lean) | **THE PINNED-CENTRAL OBSTRUCTION.** No `CentralPendulumSol` with the central vortex pinned at the origin realizes the breathing closed form of Theorem 3.1 (e… |
+
+### the residual estimate at t = 0
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`omega_matched`](../Trivortex.lean) | With the matched period the closed-form frequency is the Kirchhoff frequency `g/(2πC)`. -/ frequency `g/(2πC)`. |
+| [`breathX0_deriv`](../Trivortex.lean) | The breathing ansatz starts with zero x-velocity at the apex vortex (the radial law has zero derivative at `t = 0` since `sin 0 = 0`). -/ (the radial law has… |
+| [`breathY0_deriv`](../Trivortex.lean) | The breathing ansatz's y-velocity at the apex vortex at `t = 0`: `√C·(1+ε)·ω` (pure rotation, the radial part vanishes). -/ `√C·(1+ε)·ω` (pure rotation, the … |
+| [`breath_field_x0`](../Trivortex.lean) | The Kirchhoff x-velocity of the apex vortex on the breathing configuration at `t = 0`: zero by the mirror symmetry of the configuration. -/ configuration. |
+| [`breath_field_y0`](../Trivortex.lean) | The Kirchhoff y-velocity of the apex vortex on the breathing configuration at `t = 0`: `g/(π√C)·(2+ε)/(ε²+2ε+4)`. -/ configuration at `t = 0`: `g/(π√C)·(2+ε)… |
+| [`breath_residual_x_zero`](../Trivortex.lean) | **The horizontal residual of the breathing ansatz at `t = 0` is zero:** the ansatz x-velocity vanishes (`breathX0_deriv`) and the Kirchhoff x-field vanishes … |
+| [`breath_residual_y_eq`](../Trivortex.lean) | **THE RESIDUAL ESTIMATE, exact form (the positive/оценочная theorem of the ΔH plan).** With the Kirchhoff-matched period (`T = matchedT C g`, i.e. `ω = g/(2π… |
+| [`breath_residual_y_le`](../Trivortex.lean) | **THE RESIDUAL BOUND:** the vertical residual at `t = 0` is at most `(g/(π√C))·ε`, since `(ε²+3ε+4)/(ε²+2ε+4) ≤ 2` (the difference is `ε² + ε + 4 ≥ 0`). -/ `… |
+
+### the free morphological member is frozen (v8.1)
+
+| Theorem | Statement (docstring, first line) |
+|---|---|
+| [`breath_not_free_zero_centralSol`](../Trivortex.lean) | **No free morphological member with `Γ₀ = 0`.** Without a central vortex the extended system reduces to the trio, and the breathing triangle would have to be… |
+| [`breath_free_member_frozen`](../Trivortex.lean) | **THE FREE MORPHOLOGICAL MEMBER IS FROZEN.** If the breathing triangle is completed by a free central member — a genuine `CentralPendulumSol` whose center is… |
+
+### Section 12 axiom footprint
+
+### Section 12 axiom footprint
 
 ### Section 9 axiom footprint
 

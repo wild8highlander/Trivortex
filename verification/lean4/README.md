@@ -546,6 +546,78 @@ keeping P, Q, I. Every §1 statement about Theorem 3.1 should be read with this
 boundary attached (cf. root README §4).
 
 
+### 6.12 §12 The central pendulum: the 3+1 Kirchhoff extension (v8.0)
+
+Section 12 answers the ΔH question left open by §11: the gap `27ε³/2` is not
+estimated away — it is *removed* by adding the missing degree of freedom, a
+fourth CENTRAL vortex of circulation `Γ₀` resting at the centroid of the
+equilateral triangle ("the central pendulum"):
+
+- **The extended system.** `k4x1…k4y0` (three-vortex Kirchhoff field plus the
+  central contribution `cx`/`cy`), the integrals `Hvortex4`, `Pvortex4`,
+  `Qvortex4`, `Ivortex4`, and the solution structure `CentralPendulumSol`
+  (four differentiable trajectories, six non-collision hypotheses).
+- **The rotation-group identity.** `symm_field_x1…symm_field_y0`: on the
+  symmetric class — equilateral triangle of side `a` centered at the origin,
+  central vortex at the origin — the extended field is exactly the rigid
+  rotation at `centralOmega g0 g a = 3(g+g0)/(2πa²)` (the Lagrange frequency
+  of the *total* circulation; `g0 = 0` recovers §6), and the central vortex
+  does not move.
+- **THE CENTRAL PENDULUM SOLUTION.** `centralPendulumSol g0 g a`: triangle +
+  pinned center is an exact `CentralPendulumSol`.
+- **ΔH ≡ 0 in the extended system.** `H4_kirchhoff_conserved` (and
+  `P4/Q4/I4_kirchhoff_conserved`): the full Hamiltonian of the 3+1 system is
+  constant along EVERY solution — the structural answer to the §11 gap, exact
+  rather than an ε-power estimate. Anchors: `central_anchor_H4`:
+  `H₄ = −(1/2π)(3g²ln a + 3g·g₀·ln(a/√3))`; `central_anchor_I4`: `I₄ = g·a²`;
+  `central_deltaH_zero`: `H₄(s) = H₄(t)` for all `s, t`.
+- **The honest boundary.** `symm_radius_frozen`: inside the symmetric class
+  the field is purely tangential, so the circumradius cannot breathe — the
+  3+1 extension does not reintroduce the kinematic breathing of Theorem 3.1.
+  `breath_not_pinned_centralSol`: no `CentralPendulumSol` with a pinned
+  center realizes the breathing closed form — at `t* = π/(2ω)` the Kirchhoff
+  field drives the center out of rest with velocity
+  `−(g/(2π√C))·(3ε²/4)/(1−3ε²/4) ≠ 0` (the "swing sum" identity). Pulsating
+  regimes exist, but OUTSIDE the symmetric class.
+- **The residual estimate (positive/оценочная theorem).** `matchedT` /
+  `omega_matched`: with the period matched to the Kirchhoff scale
+  (`ω = g/(2πC)`), `breath_residual_y_eq` computes the velocity residual of
+  the breathing ansatz at `t = 0` exactly:
+  `(g/(2π√C))·ε·(ε²+3ε+4)/(ε²+2ε+4)`, and `breath_residual_y_le` bounds it
+  by `(g/(π√C))·ε`; `breath_residual_x_zero` kills the horizontal part. So
+  the breathing ansatz is an O(ε) approximate Kirchhoff solution at the probe
+  instant, complementing the O(ε³) Hamiltonian gap of §11.
+
+Numerical companion: [`../trivortex/python/central_pendulum_check.py`]
+(../trivortex/python/central_pendulum_check.py) — all six blocks of the plan
+(relative equilibrium, central-vortex swing with angular-impulse exchange in
+antiphase, `27ε³/2` + `ε³/2` product identities, residual formula, pinned-
+central obstruction, symmetric freezing) verified to machine zero; log:
+[`../notes/numeric_mirror_s12.log`](../notes/numeric_mirror_s12.log).
+
+**v8.1 — the free morphological member is frozen.** The freest reading of the
+morphological idea — the pendulum as a FREE member of the breathing
+configuration (any trajectory `z₀(t)`, any circulation `Γ₀`) — is answered by
+the conservation laws themselves: the breathing triangle keeps `P₄`'s triangle
+part constant (`breath_P`) and `Q₄`'s triangle part zero (`breath_Q`), so
+`P₄ = const + Γ₀·x₀` and `Q₄ = Γ₀·y₀` force `x₀`, `y₀` to be constant in time
+(`breath_free_member_frozen` — with `Γ₀ ≠ 0` the "free" member is pinned), and
+with `Γ₀ = 0` the triangle would have to be a trio Kirchhoff solution, refuted
+in §11 (`breath_not_free_zero_centralSol`).  Numerically
+([`../trivortex/python/free_member_check.py`]
+(../trivortex/python/free_member_check.py), log
+[`../notes/numeric_mirror_s12_free.log`](../notes/numeric_mirror_s12_free.log)):
+the 6-equation fit of a free member at `t = 0` bottoms out at `0.894` and
+`5.03` units of `g/(2π√C)` for the matched and closed-form frequencies (an
+exact member would give 0), no frequency on a 41-point scan admits a
+persistent member, and full 3+1 integrations from breathing initial data
+depart from the breathing form just as fast with a central vortex as without
+it. The residual O(ε) estimate of §12 is therefore sharp in spirit: the
+breathing form cannot be completed to an exact 3+1 solution by ANY central
+member, free or pinned — the honest 3+1 answer is the exact relative
+equilibrium `centralPendulumSol` with `ΔH ≡ 0`.
+
+
 ---
 
 ## 7. The axiom footprint — nothing but classical foundations
@@ -725,6 +797,7 @@ timeline
     v5.0 : Section 9 — nonlinear continuation : general-circulation family s9_rel_eq : exact mode persistence : bifurcation at Π = 0 with explicit instances
     v6.0 : Section 10 — Lyapunov stability via H/I : coercive certificate Γ²/(12π) : energy–Casimir criticality : collinear pitchfork at γ = −5/4
     v7.0 : §10.3 — bifurcation completed : pitchfork triple root : degenerate γ = −1, −2 : second rational asymmetric RE (1, −9/5, −16/5) · ω = 25/(168π)
+    v8.0 : §12 — the central pendulum : 3+1 Kirchhoff extension centralPendulumSol : ΔH ≡ 0 (H4 conserved) : freezing + pinned-central obstruction : residual estimate ≤ (g/π√C)·ε
 ```
 
 | Release | Section(s) | Headline | Statement layer after release |
@@ -736,6 +809,7 @@ timeline
 | v5.0 | §9 | nonlinear continuation + bifurcation | instability across `Π = 0`, proven |
 | v6.0 | §10.1–§10.2 | nonlinear Lyapunov stability + the collinear bifurcation | coercive certificate, energy–Casimir criticality, pitchfork, asymmetric RE |
 | v7.0 | §10.3 | the bifurcation picture completed | pitchfork triple root, degenerate circulations, both rational asymmetric REs |
+| v8.0 | §12 | the central pendulum — ΔH closed exactly in the 3+1 system | `centralPendulumSol`, `H4` conserved (ΔH ≡ 0), freezing + pinned-central obstruction, residual `≤ (g/(π√C))·ε` |
 
 ---
 

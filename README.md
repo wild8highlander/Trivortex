@@ -307,6 +307,26 @@ now theorem-level statements in Lean (§11 of `verification/lean4/Trivortex.lean
 
 </div>
 
+- **The ΔH gap is closed exactly in the 3+1 extension (§12, v8.0).** Adding a
+  fourth, CENTRAL vortex of circulation `Γ₀` at the centroid ("the central
+  pendulum") produces the extended system `CentralPendulumSol` whose full
+  Hamiltonian `H₄` is conserved along *every* solution
+  (`H4_kirchhoff_conserved`) — the gap is replaced by an exact zero, with the
+  exact relative equilibrium `centralPendulumSol` (triangle + pinned center at
+  `ω₄ = 3(g+g₀)/(2πa²)`, the Lagrange frequency of the total circulation) and
+  anchors `H₄ = −(1/2π)(3g²ln a + 3g·g₀·ln(a/√3))`, `I₄ = g·a²`. The honest
+  boundary is proved too: the symmetric class cannot breathe
+  (`symm_radius_frozen`), the breathing form is incompatible with a pinned
+  center (`breath_not_pinned_centralSol`), and with the Kirchhoff-matched
+  period (`matchedT`, ω = g/(2πC)) the breathing ansatz's velocity residual is
+  O(ε): `breath_residual_y_eq`/`breath_residual_y_le` give
+  `‖ż − F_K(z)‖(0) = (g/(2π√C))·ε·(ε²+3ε+4)/(ε²+2ε+4) ≤ (g/(π√C))·ε`.
+  Even the freest morphological reading — the pendulum as a FREE member of
+  the breathing configuration — is closed by the conservation laws
+  (`breath_free_member_frozen`: `P₄ = const + Γ₀·x₀`, `Q₄ = Γ₀·y₀` freeze the
+  member; `Γ₀ = 0` reduces to the §11 refutation), and numerically no
+  frequency admits a persistent free member (`free_member_check.py`).
+
 Two structural properties follow from the form itself and are what the
 verification ladder certifies:
 

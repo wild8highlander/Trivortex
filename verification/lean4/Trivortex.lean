@@ -4,7 +4,7 @@ SPDX-License-Identifier: LicenseRef-Proprietary-Wild8Highlander-1.0
 -/
 /-
 ==========================================================================
-TRIVORTEX — LEAN 4 FORMALIZATION: THE FULL STATEMENT LAYER (v7.0)
+TRIVORTEX — LEAN 4 FORMALIZATION: THE FULL STATEMENT LAYER (v8.0)
 ==========================================================================
 Milestone M4/M5 artifact: `verification/lean4/Trivortex.lean`.
 
@@ -117,6 +117,36 @@ release still left to the numerical ladders only:
      Section 1 certifies the
      kinematics of the formula; Section 11 settles its dynamics.
 
+  8'. Section 12 (v8.0): THE CENTRAL PENDULUM — the 3+1 Kirchhoff
+     extension that closes the ΔH plan with an exact zero.  A fourth,
+     CENTRAL vortex of circulation `Γ₀` is added at the centroid of the
+     equilateral triangle ("the central pendulum"):
+       • the extended field `k4x*`/`k4y*`, integrals `Hvortex4`, `P4`,
+         `Q4`, `I4`, and the solution structure `CentralPendulumSol`;
+       • the rotation-group identity `symm_field_*`: on the symmetric
+         class the extended field is the rigid rotation at
+         `centralOmega g0 g a = 3(g+g0)/(2πa²)` and the center does not
+         move;
+       • THE CENTRAL PENDULUM SOLUTION `centralPendulumSol` — triangle +
+         pinned center is an EXACT solution of the extended system
+         (reduces to `lagrangeSol`/`polarKirchhoffSol` at `g0 = 0`);
+       • the conservation laws along ANY `CentralPendulumSol`:
+         `H4/P4/Q4/I4` constant (`H4_kirchhoff_conserved` — ΔH ≡ 0 in
+         the extended system), with the exact anchors
+         `H₄ = −(1/2π)(3g²ln a + 3g·g₀·ln(a/√3))`, `I₄ = g·a²`;
+       • the FREEZING THEOREM `symm_radius_frozen`: the symmetric class
+         cannot breathe (the field is purely tangential there), and the
+         PINNED-CENTRAL OBSTRUCTION `breath_not_pinned_centralSol`: no
+         3+1 solution with a pinned center realizes the breathing form
+         (at `t* = π/(2ω)` the field drives the center out of rest by
+         `−(g/(2π√C))·(3ε²/4)/(1−3ε²/4) ≠ 0`);
+       • the RESIDUAL ESTIMATE `breath_residual_*`: with the
+         Kirchhoff-matched period (`matchedT`, ω = g/(2πC)) the velocity
+         residual of the breathing ansatz at `t = 0` is exactly
+         `(g/(2π√C))·ε·(ε²+3ε+4)/(ε²+2ε+4) ≤ (g/(π√C))·ε`.
+     Numerical companion:
+     `verification/trivortex/python/central_pendulum_check.py`.
+
 AXIOM FOOTPRINT: no `axiom`/`sorry` anywhere — `#print axioms` at the
 bottom demonstrates that every theorem depends only on Mathlib's standard
 classical foundations (propext, Classical.choice, Quot.sound).
@@ -139,6 +169,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 namespace Trivortex
+
+set_option maxHeartbeats 1000000
 
 /-! ## Section 1 — Theorem 3.1: the closed form and its properties -/
 
@@ -7267,7 +7299,1538 @@ noncomputable def polarKirchhoffSol (g R : ℝ) (hR : 0 < R) : KirchhoffSol g g 
       (mul_pos hR (by positivity : (0:ℝ) < Real.sqrt 3))).hd23 t
     simpa only [polarX_eq_lagX, polarY_eq_lagY] using hd
 
-/-! ### Section 11 axiom footprint -/
+/-! ## Section 12 — the central pendulum: the 3+1 Kirchhoff extension (v8.0)
+
+    The plan for closing the ΔH gap of Section 11: keep the exact-zero
+    ΔH by adding the missing degree of freedom — a FOURTH, CENTRAL vortex
+    of circulation `Γ₀` resting at the centroid of the equilateral triangle
+    ("the central pendulum").  The extended system is again an autonomous
+    Hamiltonian point-vortex system, so its full Hamiltonian `Hvortex4`
+    is conserved along EVERY solution (`H4_kirchhoff_conserved`) — the
+    gap `ΔH = 27ε³/2` is replaced by an exact zero.  The section delivers:
+
+    * the extended field `k4x*`/`k4y*` (three-vortex Kirchhoff field plus
+      the central-vortex contribution `cx`/`cy`), the extended integrals
+      `Hvortex4`, `Pvortex4`, `Qvortex4`, `Ivortex4`, and the solution
+      structure `CentralPendulumSol`;
+    * the rotation-group identity of the extended system (`symm_field_*`):
+      on the symmetric class — equilateral triangle of side `a` centered
+      at the origin, central vortex at the origin — the field is exactly
+      the rigid rotation at `ω₄ = centralOmega g0 g a = 3(g+g0)/(2πa²)`
+      and the central velocity vanishes;
+    * THE CENTRAL PENDULUM SOLUTION `centralPendulumSol`: triangle +
+      pinned center is an EXACT `CentralPendulumSol`; at `g0 = 0` it
+      reduces to `polarKirchhoffSol`/`lagrangeSol` (Section 6/11);
+    * the conservation laws along any `CentralPendulumSol`:
+      `H4/P4/Q4/I4` are all constant (`ΔH ≡ 0` in the extended system);
+      the anchors `H4 = −(1/2π)(3g²ln a + 3g·g0·ln(a/√3))`, `I4 = g·a²`;
+    * the FREEZING THEOREM `symm_radius_frozen`: inside the symmetric
+      class the circumradius cannot breathe — `d/dt|z_k|² = 0` — so no
+      logarithmic breathing exists in the 3+1 symmetric manifold either;
+    * the PINNED-CENTRAL OBSTRUCTION `breath_not_pinned_centralSol`:
+      no `CentralPendulumSol` with the center pinned at the origin
+      realizes the breathing closed form of Theorem 3.1 — at
+      `t* = π/(2ω)` the Kirchhoff field drives the center out of rest
+      with velocity `(g/2π)·Σₖ sinθₖ/rₖ = −(g/(2π√C))·(3ε²/4)/(1−3ε²/4)`
+      (the swing is genuinely nonzero for `ε > 0`);
+    * THE RESIDUAL ESTIMATE `breath_residual_*` (the positive/оценочная
+      theorem of the plan): with the period matched to the Kirchhoff
+      scale (`T = matchedT C g`, i.e. `ω = g/(2πC)`), the velocity
+      residual of the breathing ansatz at `t = 0` is exactly
+      `(0, (g/(2π√C))·ε·(ε²+3ε+4)/(ε²+2ε+4))`, hence
+      `‖ż − F_K(z)‖ ≤ (g/(π√C))·ε` — an O(ε) bound with the exact
+      polynomial factor, complementing the O(ε³) Hamiltonian gap.
+
+    Numerical companion: `verification/trivortex/python/central_pendulum_check.py`. -/
+
+/-- Angular velocity of the symmetric 3+1 relative equilibrium: the
+    triangle of side `a` with circulations `g` and the central vortex of
+    circulation `g0` frozen at the centroid rotate rigidly at
+    `ω₄ = 3(g+g0)/(2πa²)` — the Lagrange frequency of the TOTAL
+    circulation.  At `g0 = 0` this is `lagrangeOmega g a`. -/
+noncomputable def centralOmega (g0 g a : ℝ) : ℝ := 3 * (g + g0) / (2 * Real.pi * a ^ 2)
+
+/-- Central-vortex contribution to the x-velocity of a triangle vortex
+    at `(x, y)` when the central vortex of circulation `g0` sits at
+    `(x0, y0)`: `−(1/2π)·Γ₀·Δy/r²` — the repository Kirchhoff form. -/
+noncomputable def cx (g0 x y x0 y0 : ℝ) : ℝ :=
+  -(1 / (2 * Real.pi)) * g0 * (y - y0) / d2 x y x0 y0
+
+/-- Central-vortex contribution to the y-velocity. -/
+noncomputable def cy (g0 x y x0 y0 : ℝ) : ℝ :=
+  (1 / (2 * Real.pi)) * g0 * (x - x0) / d2 x y x0 y0
+
+/-- x-velocity of triangle vortex 1 in the 3+1 system: the three-vortex
+    Kirchhoff field plus the central contribution. -/
+noncomputable def k4x1 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  kx1 g1 g2 g3 x1 y1 x2 y2 x3 y3 + cx g0 x1 y1 x0 y0
+
+/-- y-velocity of triangle vortex 1 in the 3+1 system. -/
+noncomputable def k4y1 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  ky1 g1 g2 g3 x1 y1 x2 y2 x3 y3 + cy g0 x1 y1 x0 y0
+
+/-- x-velocity of triangle vortex 2 in the 3+1 system. -/
+noncomputable def k4x2 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  kx2 g1 g2 g3 x1 y1 x2 y2 x3 y3 + cx g0 x2 y2 x0 y0
+
+/-- y-velocity of triangle vortex 2 in the 3+1 system. -/
+noncomputable def k4y2 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  ky2 g1 g2 g3 x1 y1 x2 y2 x3 y3 + cy g0 x2 y2 x0 y0
+
+/-- x-velocity of triangle vortex 3 in the 3+1 system. -/
+noncomputable def k4x3 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  kx3 g1 g2 g3 x1 y1 x2 y2 x3 y3 + cx g0 x3 y3 x0 y0
+
+/-- y-velocity of triangle vortex 3 in the 3+1 system. -/
+noncomputable def k4y3 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  ky3 g1 g2 g3 x1 y1 x2 y2 x3 y3 + cy g0 x3 y3 x0 y0
+
+/-- x-velocity of the CENTRAL vortex (partners: the three triangle
+    vortices). -/
+noncomputable def k4x0 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  -(1 / (2 * Real.pi)) * (g1 * (y0 - y1) / d2 x0 y0 x1 y1
+    + g2 * (y0 - y2) / d2 x0 y0 x2 y2
+    + g3 * (y0 - y3) / d2 x0 y0 x3 y3)
+
+/-- y-velocity of the CENTRAL vortex. -/
+noncomputable def k4y0 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  (1 / (2 * Real.pi)) * (g1 * (x0 - x1) / d2 x0 y0 x1 y1
+    + g2 * (x0 - x2) / d2 x0 y0 x2 y2
+    + g3 * (x0 - x3) / d2 x0 y0 x3 y3)
+
+/-- **The Hamiltonian of the 3+1 system:** the three triangle pair terms
+    (`Hvortex`) plus the three center-triangle pair terms. -/
+noncomputable def Hvortex4 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  Hvortex g1 g2 g3 x1 y1 x2 y2 x3 y3
+    - (1 / (2 * Real.pi)) * (g0 * g1 * Real.log (vortexDist x0 y0 x1 y1)
+      + g0 * g2 * Real.log (vortexDist x0 y0 x2 y2)
+      + g0 * g3 * Real.log (vortexDist x0 y0 x3 y3))
+
+/-- Linear impulse P of the 3+1 system. -/
+noncomputable def Pvortex4 (g0 g1 g2 g3 x1 x2 x3 x0 : ℝ) : ℝ :=
+  Pvortex g1 g2 g3 x1 x2 x3 + g0 * x0
+
+/-- Linear impulse Q of the 3+1 system. -/
+noncomputable def Qvortex4 (g0 g1 g2 g3 y1 y2 y3 y0 : ℝ) : ℝ :=
+  Qvortex g1 g2 g3 y1 y2 y3 + g0 * y0
+
+/-- Angular impulse I of the 3+1 system: the triangle terms (`Ivortex`)
+    plus `Γ₀·|z₀|²`. -/
+noncomputable def Ivortex4 (g0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) : ℝ :=
+  Ivortex g1 g2 g3 x1 y1 x2 y2 x3 y3 + g0 * (x0 ^ 2 + y0 ^ 2)
+
+/-- **A solution of the 3+1 Kirchhoff system (the central pendulum).**
+    Four differentiable plane trajectories — three triangle vortices and
+    the central vortex — obeying the extended point-vortex equations, with
+    no two of the four vortices ever colliding (so the right-hand side is
+    defined for all t). -/
+structure CentralPendulumSol (g0 g1 g2 g3 : ℝ) where
+  x1 : ℝ → ℝ
+  y1 : ℝ → ℝ
+  x2 : ℝ → ℝ
+  y2 : ℝ → ℝ
+  x3 : ℝ → ℝ
+  y3 : ℝ → ℝ
+  x0 : ℝ → ℝ
+  y0 : ℝ → ℝ
+  hx1 : ∀ t, HasDerivAt (x1) (k4x1 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hy1 : ∀ t, HasDerivAt (y1) (k4y1 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hx2 : ∀ t, HasDerivAt (x2) (k4x2 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hy2 : ∀ t, HasDerivAt (y2) (k4y2 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hx3 : ∀ t, HasDerivAt (x3) (k4x3 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hy3 : ∀ t, HasDerivAt (y3) (k4y3 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hx0 : ∀ t, HasDerivAt (x0) (k4x0 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hy0 : ∀ t, HasDerivAt (y0) (k4y0 g0 g1 g2 g3 (x1 t) (y1 t) (x2 t) (y2 t) (x3 t) (y3 t)
+    (x0 t) (y0 t)) t
+  hd12 : ∀ t, d2 (x1 t) (y1 t) (x2 t) (y2 t) ≠ 0
+  hd13 : ∀ t, d2 (x1 t) (y1 t) (x3 t) (y3 t) ≠ 0
+  hd23 : ∀ t, d2 (x2 t) (y2 t) (x3 t) (y3 t) ≠ 0
+  hd01 : ∀ t, d2 (x0 t) (y0 t) (x1 t) (y1 t) ≠ 0
+  hd02 : ∀ t, d2 (x0 t) (y0 t) (x2 t) (y2 t) ≠ 0
+  hd03 : ∀ t, d2 (x0 t) (y0 t) (x3 t) (y3 t) ≠ 0
+
+/-! ### the rotation-group identity of the extended system -/
+
+/-- Circumradius distance: the squared distance from the origin to a
+    vertex of the rotating triangle of side `a` is `a²/3`. -/
+theorem d2_lag_origin (a ω t : ℝ) (k : ℕ) :
+    d2 (lagX a ω t k) (lagY a ω t k) 0 0 = a ^ 2 / 3 := by
+  have h3 : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hs2 : Real.sqrt 3 * Real.sqrt 3 = 3 := by linear_combination h3
+  have hcc : (a / Real.sqrt 3) * (a / Real.sqrt 3) = a ^ 2 / 3 := by
+    rw [show (a / Real.sqrt 3) * (a / Real.sqrt 3)
+        = a * a / (Real.sqrt 3 * Real.sqrt 3) from by ring, hs2]
+    ring
+  have hsq : Real.sin (ω * t + 2 * Real.pi * k / 3) ^ 2
+      + Real.cos (ω * t + 2 * Real.pi * k / 3) ^ 2 = 1 :=
+    Real.sin_sq_add_cos_sq _
+  unfold d2 lagX lagY
+  have hexp : ((a / Real.sqrt 3) * Real.cos (ω * t + 2 * Real.pi * k / 3) - 0) ^ 2
+      + ((a / Real.sqrt 3) * Real.sin (ω * t + 2 * Real.pi * k / 3) - 0) ^ 2
+      = (a / Real.sqrt 3) * (a / Real.sqrt 3)
+        * (Real.sin (ω * t + 2 * Real.pi * k / 3) ^ 2
+          + Real.cos (ω * t + 2 * Real.pi * k / 3) ^ 2) := by ring
+  rw [hexp, hsq, hcc]
+  ring
+
+/-- **Rotation-group identity, x-velocity of triangle vortex 1.** At a
+    symmetric configuration — equilateral triangle of side `a` centered at
+    the origin, central vortex of circulation `g0` at the origin — the 3+1
+    field on vortex 1 is exactly the rigid rotation at the frequency
+    `3(g+g0)/(2πa²)`. -/
+theorem symm_field_x1 (g0 g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hy : y1 + y2 + y3 = 0)
+    (h12 : d2 x1 y1 x2 y2 = a ^ 2) (h13 : d2 x1 y1 x3 y3 = a ^ 2)
+    (h01 : d2 x1 y1 0 0 = a ^ 2 / 3) :
+    k4x1 g0 g g g x1 y1 x2 y2 x3 y3 0 0
+      = -(3 * (g + g0) / (2 * Real.pi * a ^ 2)) * y1 := by
+  have htri : g * (y1 - y2) + g * (y1 - y3) = 3 * g * y1 := by
+    linear_combination (-g) * hy
+  have hc : cx g0 x1 y1 0 0 = -(3 * g0 / (2 * Real.pi * a ^ 2)) * y1 := by
+    unfold cx
+    rw [h01]
+    ring
+  unfold k4x1 kx1
+  rw [h12, h13,
+    show g * (y1 - y2) / a ^ 2 + g * (y1 - y3) / a ^ 2
+      = (g * (y1 - y2) + g * (y1 - y3)) / a ^ 2 from by ring, htri, hc]
+  ring
+
+/-- Rotation-group identity, y-velocity of triangle vortex 1. -/
+theorem symm_field_y1 (g0 g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hx : x1 + x2 + x3 = 0)
+    (h12 : d2 x1 y1 x2 y2 = a ^ 2) (h13 : d2 x1 y1 x3 y3 = a ^ 2)
+    (h01 : d2 x1 y1 0 0 = a ^ 2 / 3) :
+    k4y1 g0 g g g x1 y1 x2 y2 x3 y3 0 0
+      = (3 * (g + g0) / (2 * Real.pi * a ^ 2)) * x1 := by
+  have htri : g * (x1 - x2) + g * (x1 - x3) = 3 * g * x1 := by
+    linear_combination (-g) * hx
+  have hc : cy g0 x1 y1 0 0 = (3 * g0 / (2 * Real.pi * a ^ 2)) * x1 := by
+    unfold cy
+    rw [h01]
+    ring
+  unfold k4y1 ky1
+  rw [h12, h13,
+    show g * (x1 - x2) / a ^ 2 + g * (x1 - x3) / a ^ 2
+      = (g * (x1 - x2) + g * (x1 - x3)) / a ^ 2 from by ring, htri, hc]
+  ring
+
+/-- Rotation-group identity, x-velocity of triangle vortex 2. -/
+theorem symm_field_x2 (g0 g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hy : y1 + y2 + y3 = 0)
+    (h12 : d2 x1 y1 x2 y2 = a ^ 2) (h23 : d2 x2 y2 x3 y3 = a ^ 2)
+    (h02 : d2 x2 y2 0 0 = a ^ 2 / 3) :
+    k4x2 g0 g g g x1 y1 x2 y2 x3 y3 0 0
+      = -(3 * (g + g0) / (2 * Real.pi * a ^ 2)) * y2 := by
+  have htri : g * (y2 - y1) + g * (y2 - y3) = 3 * g * y2 := by
+    linear_combination (-g) * hy
+  have hc : cx g0 x2 y2 0 0 = -(3 * g0 / (2 * Real.pi * a ^ 2)) * y2 := by
+    unfold cx
+    rw [h02]
+    ring
+  unfold k4x2 kx2
+  rw [h12, h23,
+    show g * (y2 - y1) / a ^ 2 + g * (y2 - y3) / a ^ 2
+      = (g * (y2 - y1) + g * (y2 - y3)) / a ^ 2 from by ring, htri, hc]
+  ring
+
+/-- Rotation-group identity, y-velocity of triangle vortex 2. -/
+theorem symm_field_y2 (g0 g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hx : x1 + x2 + x3 = 0)
+    (h12 : d2 x1 y1 x2 y2 = a ^ 2) (h23 : d2 x2 y2 x3 y3 = a ^ 2)
+    (h02 : d2 x2 y2 0 0 = a ^ 2 / 3) :
+    k4y2 g0 g g g x1 y1 x2 y2 x3 y3 0 0
+      = (3 * (g + g0) / (2 * Real.pi * a ^ 2)) * x2 := by
+  have htri : g * (x2 - x1) + g * (x2 - x3) = 3 * g * x2 := by
+    linear_combination (-g) * hx
+  have hc : cy g0 x2 y2 0 0 = (3 * g0 / (2 * Real.pi * a ^ 2)) * x2 := by
+    unfold cy
+    rw [h02]
+    ring
+  unfold k4y2 ky2
+  rw [h12, h23,
+    show g * (x2 - x1) / a ^ 2 + g * (x2 - x3) / a ^ 2
+      = (g * (x2 - x1) + g * (x2 - x3)) / a ^ 2 from by ring, htri, hc]
+  ring
+
+/-- Rotation-group identity, x-velocity of triangle vortex 3. -/
+theorem symm_field_x3 (g0 g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hy : y1 + y2 + y3 = 0)
+    (h13 : d2 x1 y1 x3 y3 = a ^ 2) (h23 : d2 x2 y2 x3 y3 = a ^ 2)
+    (h03 : d2 x3 y3 0 0 = a ^ 2 / 3) :
+    k4x3 g0 g g g x1 y1 x2 y2 x3 y3 0 0
+      = -(3 * (g + g0) / (2 * Real.pi * a ^ 2)) * y3 := by
+  have htri : g * (y3 - y1) + g * (y3 - y2) = 3 * g * y3 := by
+    linear_combination (-g) * hy
+  have hc : cx g0 x3 y3 0 0 = -(3 * g0 / (2 * Real.pi * a ^ 2)) * y3 := by
+    unfold cx
+    rw [h03]
+    ring
+  unfold k4x3 kx3
+  rw [h13, h23,
+    show g * (y3 - y1) / a ^ 2 + g * (y3 - y2) / a ^ 2
+      = (g * (y3 - y1) + g * (y3 - y2)) / a ^ 2 from by ring, htri, hc]
+  ring
+
+/-- Rotation-group identity, y-velocity of triangle vortex 3. -/
+theorem symm_field_y3 (g0 g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hx : x1 + x2 + x3 = 0)
+    (h13 : d2 x1 y1 x3 y3 = a ^ 2) (h23 : d2 x2 y2 x3 y3 = a ^ 2)
+    (h03 : d2 x3 y3 0 0 = a ^ 2 / 3) :
+    k4y3 g0 g g g x1 y1 x2 y2 x3 y3 0 0
+      = (3 * (g + g0) / (2 * Real.pi * a ^ 2)) * x3 := by
+  have htri : g * (x3 - x1) + g * (x3 - x2) = 3 * g * x3 := by
+    linear_combination (-g) * hx
+  have hc : cy g0 x3 y3 0 0 = (3 * g0 / (2 * Real.pi * a ^ 2)) * x3 := by
+    unfold cy
+    rw [h03]
+    ring
+  unfold k4y3 ky3
+  rw [h13, h23,
+    show g * (x3 - x1) / a ^ 2 + g * (x3 - x2) / a ^ 2
+      = (g * (x3 - x1) + g * (x3 - x2)) / a ^ 2 from by ring, htri, hc]
+  ring
+
+/-- Rotation-group identity, x-velocity of the central vortex: at a
+    symmetric configuration with equal triangle circulations the central
+    vortex does not move (the three contributions cancel through the
+    vanishing centroid sum). -/
+theorem symm_field_x0 (g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hy : y1 + y2 + y3 = 0)
+    (h01 : d2 x1 y1 0 0 = a ^ 2 / 3) (h02 : d2 x2 y2 0 0 = a ^ 2 / 3)
+    (h03 : d2 x3 y3 0 0 = a ^ 2 / 3) :
+    k4x0 g g g g x1 y1 x2 y2 x3 y3 0 0 = 0 := by
+  have hs01 : d2 0 0 x1 y1 = a ^ 2 / 3 := by
+    rw [show d2 0 0 x1 y1 = d2 x1 y1 0 0 from by unfold d2; ring]
+    exact h01
+  have hs02 : d2 0 0 x2 y2 = a ^ 2 / 3 := by
+    rw [show d2 0 0 x2 y2 = d2 x2 y2 0 0 from by unfold d2; ring]
+    exact h02
+  have hs03 : d2 0 0 x3 y3 = a ^ 2 / 3 := by
+    rw [show d2 0 0 x3 y3 = d2 x3 y3 0 0 from by unfold d2; ring]
+    exact h03
+  unfold k4x0
+  rw [hs01, hs02, hs03,
+    show g * (0 - y1) / (a ^ 2 / 3) + g * (0 - y2) / (a ^ 2 / 3)
+        + g * (0 - y3) / (a ^ 2 / 3)
+      = (g * (0 - y1) + g * (0 - y2) + g * (0 - y3)) / (a ^ 2 / 3) from by ring,
+    show g * (0 - y1) + g * (0 - y2) + g * (0 - y3) = -g * (y1 + y2 + y3) from by ring, hy]
+  ring
+
+/-- Rotation-group identity, y-velocity of the central vortex. -/
+theorem symm_field_y0 (g a x1 y1 x2 y2 x3 y3 : ℝ)
+    (hx : x1 + x2 + x3 = 0)
+    (h01 : d2 x1 y1 0 0 = a ^ 2 / 3) (h02 : d2 x2 y2 0 0 = a ^ 2 / 3)
+    (h03 : d2 x3 y3 0 0 = a ^ 2 / 3) :
+    k4y0 g g g g x1 y1 x2 y2 x3 y3 0 0 = 0 := by
+  have hs01 : d2 0 0 x1 y1 = a ^ 2 / 3 := by
+    rw [show d2 0 0 x1 y1 = d2 x1 y1 0 0 from by unfold d2; ring]
+    exact h01
+  have hs02 : d2 0 0 x2 y2 = a ^ 2 / 3 := by
+    rw [show d2 0 0 x2 y2 = d2 x2 y2 0 0 from by unfold d2; ring]
+    exact h02
+  have hs03 : d2 0 0 x3 y3 = a ^ 2 / 3 := by
+    rw [show d2 0 0 x3 y3 = d2 x3 y3 0 0 from by unfold d2; ring]
+    exact h03
+  unfold k4y0
+  rw [hs01, hs02, hs03,
+    show g * (0 - x1) / (a ^ 2 / 3) + g * (0 - x2) / (a ^ 2 / 3)
+        + g * (0 - x3) / (a ^ 2 / 3)
+      = (g * (0 - x1) + g * (0 - x2) + g * (0 - x3)) / (a ^ 2 / 3) from by ring,
+    show g * (0 - x1) + g * (0 - x2) + g * (0 - x3) = -g * (x1 + x2 + x3) from by ring, hx]
+  ring
+
+/-! ### the central pendulum solution -/
+
+/-- **THE CENTRAL PENDULUM SOLUTION (the exact 3+1 relative equilibrium).**
+    The equilateral triangle of side `a` with equal circulations `g`,
+    rotating rigidly at `ω₄ = centralOmega g0 g a = 3(g+g0)/(2πa²)`, with
+    the central vortex of circulation `g0` resting at the centroid — is an
+    exact solution of the extended 4-vortex Kirchhoff system.  At `g0 = 0`
+    the central vortex is a passive tracer at the origin and the solution
+    coincides with the Lagrange face of Section 6. -/
+noncomputable def centralPendulumSol (g0 g a : ℝ) (ha : 0 < a) :
+    CentralPendulumSol g0 g g g where
+  x1 := fun s => lagX a (centralOmega g0 g a) s 0
+  y1 := fun s => lagY a (centralOmega g0 g a) s 0
+  x2 := fun s => lagX a (centralOmega g0 g a) s 1
+  y2 := fun s => lagY a (centralOmega g0 g a) s 1
+  x3 := fun s => lagX a (centralOmega g0 g a) s 2
+  y3 := fun s => lagY a (centralOmega g0 g a) s 2
+  x0 := fun _ => 0
+  y0 := fun _ => 0
+  hx1 := fun t => by
+    have hd := lagX_deriv a (centralOmega g0 g a) t 0
+    refine hd.congr_deriv ?_
+    rw [symm_field_x1 g0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagY_sum a _ t) (d2_lag01 a _ t)
+      (d2_lag02 a _ t) (d2_lag_origin a _ t 0)]
+    simp only [lagX, lagY, centralOmega]
+    rw [phase0_eq]
+    ring
+  hy1 := fun t => by
+    have hd := lagY_deriv a (centralOmega g0 g a) t 0
+    refine hd.congr_deriv ?_
+    rw [symm_field_y1 g0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagX_sum a _ t) (d2_lag01 a _ t)
+      (d2_lag02 a _ t) (d2_lag_origin a _ t 0)]
+    simp only [lagX, lagY, centralOmega]
+    rw [phase0_eq]
+    ring
+  hx2 := fun t => by
+    have hd := lagX_deriv a (centralOmega g0 g a) t 1
+    refine hd.congr_deriv ?_
+    rw [symm_field_x2 g0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagY_sum a _ t) (d2_lag01 a _ t)
+      (d2_lag12 a _ t) (d2_lag_origin a _ t 1)]
+    simp only [lagX, lagY, centralOmega]
+    rw [phase1_eq]
+    ring
+  hy2 := fun t => by
+    have hd := lagY_deriv a (centralOmega g0 g a) t 1
+    refine hd.congr_deriv ?_
+    rw [symm_field_y2 g0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagX_sum a _ t) (d2_lag01 a _ t)
+      (d2_lag12 a _ t) (d2_lag_origin a _ t 1)]
+    simp only [lagX, lagY, centralOmega]
+    rw [phase1_eq]
+    ring
+  hx3 := fun t => by
+    have hd := lagX_deriv a (centralOmega g0 g a) t 2
+    refine hd.congr_deriv ?_
+    rw [symm_field_x3 g0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagY_sum a _ t) (d2_lag02 a _ t)
+      (d2_lag12 a _ t) (d2_lag_origin a _ t 2)]
+    simp only [lagX, lagY, centralOmega]
+    rw [phase2_eq]
+    ring
+  hy3 := fun t => by
+    have hd := lagY_deriv a (centralOmega g0 g a) t 2
+    refine hd.congr_deriv ?_
+    rw [symm_field_y3 g0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagX_sum a _ t) (d2_lag02 a _ t)
+      (d2_lag12 a _ t) (d2_lag_origin a _ t 2)]
+    simp only [lagX, lagY, centralOmega]
+    rw [phase2_eq]
+    ring
+  hx0 := fun t => by
+    refine (hasDerivAt_const t (0:ℝ)).congr_deriv ?_
+    exact (symm_field_x0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagY_sum a _ t) (d2_lag_origin a _ t 0)
+      (d2_lag_origin a _ t 1) (d2_lag_origin a _ t 2)).symm
+  hy0 := fun t => by
+    refine (hasDerivAt_const t (0:ℝ)).congr_deriv ?_
+    exact (symm_field_y0 g a (lagX a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 0) (lagX a (centralOmega g0 g a) t 1)
+      (lagY a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2)
+      (lagY a (centralOmega g0 g a) t 2) (lagX_sum a _ t) (d2_lag_origin a _ t 0)
+      (d2_lag_origin a _ t 1) (d2_lag_origin a _ t 2)).symm
+  hd12 := fun t => by
+    rw [d2_lag01 a (centralOmega g0 g a) t]
+    positivity
+  hd13 := fun t => by
+    rw [d2_lag02 a (centralOmega g0 g a) t]
+    positivity
+  hd23 := fun t => by
+    rw [d2_lag12 a (centralOmega g0 g a) t]
+    positivity
+  hd01 := fun t => by
+    rw [show d2 0 0 (lagX a (centralOmega g0 g a) t 0)
+        (lagY a (centralOmega g0 g a) t 0)
+        = d2 (lagX a (centralOmega g0 g a) t 0) (lagY a (centralOmega g0 g a) t 0) 0 0
+        from by unfold d2; ring, d2_lag_origin a (centralOmega g0 g a) t 0]
+    positivity
+  hd02 := fun t => by
+    rw [show d2 0 0 (lagX a (centralOmega g0 g a) t 1)
+        (lagY a (centralOmega g0 g a) t 1)
+        = d2 (lagX a (centralOmega g0 g a) t 1) (lagY a (centralOmega g0 g a) t 1) 0 0
+        from by unfold d2; ring, d2_lag_origin a (centralOmega g0 g a) t 1]
+    positivity
+  hd03 := fun t => by
+    rw [show d2 0 0 (lagX a (centralOmega g0 g a) t 2)
+        (lagY a (centralOmega g0 g a) t 2)
+        = d2 (lagX a (centralOmega g0 g a) t 2) (lagY a (centralOmega g0 g a) t 2) 0 0
+        from by unfold d2; ring, d2_lag_origin a (centralOmega g0 g a) t 2]
+    positivity
+
+/-! ### the conservation laws of the extended system -/
+
+/-! The full Hamiltonian `Hvortex4` is conserved along EVERY solution of
+    the 3+1 system — the extended system is again an autonomous Hamiltonian
+    point-vortex system.  This is the structural answer to the ΔH gap of
+    Section 11: in the extended system `ΔH ≡ 0`, not by an ε-power
+    estimate but exactly. -/
+
+/-- **V3/V4 formal core of the 3+1 system, the Hamiltonian.** Along any
+    central-pendulum solution `Hvortex4` has identically zero derivative. -/
+theorem H4_kirchhoff_deriv (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3) (t : ℝ) :
+    HasDerivAt (fun s => Hvortex4 g0 g1 g2 g3 (sol.x1 s) (sol.y1 s) (sol.x2 s) (sol.y2 s)
+      (sol.x3 s) (sol.y3 s) (sol.x0 s) (sol.y0 s)) 0 t := by
+  have hA := deriv_log_dist (sol.hx1 t) (sol.hy1 t) (sol.hx2 t) (sol.hy2 t) (sol.hd12 t)
+  have hB := deriv_log_dist (sol.hx1 t) (sol.hy1 t) (sol.hx3 t) (sol.hy3 t) (sol.hd13 t)
+  have hC := deriv_log_dist (sol.hx2 t) (sol.hy2 t) (sol.hx3 t) (sol.hy3 t) (sol.hd23 t)
+  have hD := deriv_log_dist (sol.hx0 t) (sol.hy0 t) (sol.hx1 t) (sol.hy1 t) (sol.hd01 t)
+  have hE := deriv_log_dist (sol.hx0 t) (sol.hy0 t) (sol.hx2 t) (sol.hy2 t) (sol.hd02 t)
+  have hF := deriv_log_dist (sol.hx0 t) (sol.hy0 t) (sol.hx3 t) (sol.hy3 t) (sol.hd03 t)
+  have vA := deriv_mul_const_left hA (c := g1 * g2)
+  have vB := deriv_mul_const_left hB (c := g1 * g3)
+  have vC := deriv_mul_const_left hC (c := g2 * g3)
+  have vD := deriv_mul_const_left hD (c := g0 * g1)
+  have vE := deriv_mul_const_left hE (c := g0 * g2)
+  have vF := deriv_mul_const_left hF (c := g0 * g3)
+  have hInner := (((((vA.add vB).add vC).add vD).add vE).add vF)
+  have hOuter := deriv_mul_const_left hInner (c := -(1 / (2 * Real.pi)))
+  have hzero :
+      -(1 / (2 * Real.pi)) * (g1 * g2 * (((sol.x1 t - sol.x2 t)
+          * (k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+            (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t))
+          + (sol.y1 t - sol.y2 t) * (k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t)
+            (sol.y2 t) (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+        / d2 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t))
+      + g1 * g3 * (((sol.x1 t - sol.x3 t)
+          * (k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+            (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t))
+          + (sol.y1 t - sol.y3 t) * (k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t)
+            (sol.y2 t) (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+        / d2 (sol.x1 t) (sol.y1 t) (sol.x3 t) (sol.y3 t))
+      + g2 * g3 * (((sol.x2 t - sol.x3 t)
+          * (k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+            (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t))
+          + (sol.y2 t - sol.y3 t) * (k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t)
+            (sol.y2 t) (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+        / d2 (sol.x2 t) (sol.y2 t) (sol.x3 t) (sol.y3 t))
+      + g0 * g1 * (((sol.x0 t - sol.x1 t)
+          * (k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+            (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t))
+          + (sol.y0 t - sol.y1 t) * (k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t)
+            (sol.y2 t) (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+        / d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t))
+      + g0 * g2 * (((sol.x0 t - sol.x2 t)
+          * (k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+            (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t))
+          + (sol.y0 t - sol.y2 t) * (k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t)
+            (sol.y2 t) (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+        / d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t))
+      + g0 * g3 * (((sol.x0 t - sol.x3 t)
+          * (k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+            (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t))
+          + (sol.y0 t - sol.y3 t) * (k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t)
+            (sol.y2 t) (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+            - k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+              (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+        / d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t))) = 0 := by
+    have e12 := sol.hd12 t
+    have e13 := sol.hd13 t
+    have e23 := sol.hd23 t
+    have e01 := sol.hd01 t
+    have e02 := sol.hd02 t
+    have e03 := sol.hd03 t
+    have e10 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) from by unfold d2; ring]
+      exact sol.hd01 t
+    have e20 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) from by unfold d2; ring]
+      exact sol.hd02 t
+    have e30 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) from by unfold d2; ring]
+      exact sol.hd03 t
+    have hsym01 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) := by
+      unfold d2; ring
+    have hsym02 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) := by
+      unfold d2; ring
+    have hsym03 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) := by
+      unfold d2; ring
+    simp only [k4x1, k4y1, k4x2, k4y2, k4x3, k4y3, k4x0, k4y0, kx1, ky1, kx2, ky2,
+      kx3, ky3, cx, cy, hsym01, hsym02, hsym03]
+    field_simp
+    ring
+  rw [hzero] at hOuter
+  exact deriv_congr hOuter fun s => by unfold Hvortex4 Hvortex; ring
+
+/-- **H4 is constant along any 3+1 solution: ΔH ≡ 0 in the extended
+    system.**  This is the positive counterpart of `breathH_half_lt_zero`
+    (Section 11): the breathing ansatz loses `27ε³/2` of Hamiltonian
+    because it is not a solution; every genuine 3+1 trajectory keeps the
+    full Hamiltonian exactly. -/
+theorem H4_kirchhoff_conserved (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3)
+    (s t : ℝ) :
+    Hvortex4 g0 g1 g2 g3 (sol.x1 s) (sol.y1 s) (sol.x2 s) (sol.y2 s) (sol.x3 s) (sol.y3 s)
+      (sol.x0 s) (sol.y0 s)
+      = Hvortex4 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) := by
+  have h : ∀ u, HasDerivAt (fun r => Hvortex4 g0 g1 g2 g3 (sol.x1 r) (sol.y1 r)
+      (sol.x2 r) (sol.y2 r) (sol.x3 r) (sol.y3 r) (sol.x0 r) (sol.y0 r)) 0 u :=
+    fun u => H4_kirchhoff_deriv g0 g1 g2 g3 sol u
+  exact is_const_of_deriv_eq_zero (fun u => (h u).differentiableAt)
+    (fun u => (h u).deriv) s t
+
+/-- **The linear impulse P₄ is conserved along any 3+1 solution.** -/
+theorem P4_kirchhoff_deriv (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3) (t : ℝ) :
+    HasDerivAt (fun s => Pvortex4 g0 g1 g2 g3 (sol.x1 s) (sol.x2 s) (sol.x3 s) (sol.x0 s)) 0 t := by
+  have h0 := deriv_mul_const_left (sol.hx0 t) (c := g0)
+  have h1 := deriv_mul_const_left (sol.hx1 t) (c := g1)
+  have h2 := deriv_mul_const_left (sol.hx2 t) (c := g2)
+  have h3 := deriv_mul_const_left (sol.hx3 t) (c := g3)
+  have hsum := ((h0.add h1).add h2).add h3
+  have hzero : g0 * k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + g1 * k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + g2 * k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + g3 * k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) = 0 := by
+    have e12 := sol.hd12 t
+    have e13 := sol.hd13 t
+    have e23 := sol.hd23 t
+    have e01 := sol.hd01 t
+    have e02 := sol.hd02 t
+    have e03 := sol.hd03 t
+    have e10 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) from by unfold d2; ring]
+      exact sol.hd01 t
+    have e20 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) from by unfold d2; ring]
+      exact sol.hd02 t
+    have e30 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) from by unfold d2; ring]
+      exact sol.hd03 t
+    have hsym01 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) := by
+      unfold d2; ring
+    have hsym02 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) := by
+      unfold d2; ring
+    have hsym03 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) := by
+      unfold d2; ring
+    simp only [k4x0, k4x1, k4x2, k4x3, kx1, kx2, kx3, cx, hsym01, hsym02, hsym03]
+    field_simp
+    ring
+  rw [hzero] at hsum
+  exact deriv_congr hsum fun s => by unfold Pvortex4 Pvortex; ring
+
+/-- P₄ is constant along any 3+1 solution. -/
+theorem P4_kirchhoff_conserved (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3)
+    (s t : ℝ) :
+    Pvortex4 g0 g1 g2 g3 (sol.x1 s) (sol.x2 s) (sol.x3 s) (sol.x0 s)
+      = Pvortex4 g0 g1 g2 g3 (sol.x1 t) (sol.x2 t) (sol.x3 t) (sol.x0 t) := by
+  have h : ∀ u, HasDerivAt (fun r => Pvortex4 g0 g1 g2 g3 (sol.x1 r) (sol.x2 r)
+      (sol.x3 r) (sol.x0 r)) 0 u :=
+    fun u => P4_kirchhoff_deriv g0 g1 g2 g3 sol u
+  exact is_const_of_deriv_eq_zero (fun u => (h u).differentiableAt)
+    (fun u => (h u).deriv) s t
+
+/-- **The linear impulse Q₄ is conserved along any 3+1 solution.** -/
+theorem Q4_kirchhoff_deriv (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3) (t : ℝ) :
+    HasDerivAt (fun s => Qvortex4 g0 g1 g2 g3 (sol.y1 s) (sol.y2 s) (sol.y3 s) (sol.y0 s)) 0 t := by
+  have h0 := deriv_mul_const_left (sol.hy0 t) (c := g0)
+  have h1 := deriv_mul_const_left (sol.hy1 t) (c := g1)
+  have h2 := deriv_mul_const_left (sol.hy2 t) (c := g2)
+  have h3 := deriv_mul_const_left (sol.hy3 t) (c := g3)
+  have hsum := ((h0.add h1).add h2).add h3
+  have hzero : g0 * k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + g1 * k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + g2 * k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + g3 * k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) = 0 := by
+    have e12 := sol.hd12 t
+    have e13 := sol.hd13 t
+    have e23 := sol.hd23 t
+    have e01 := sol.hd01 t
+    have e02 := sol.hd02 t
+    have e03 := sol.hd03 t
+    have e10 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) from by unfold d2; ring]
+      exact sol.hd01 t
+    have e20 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) from by unfold d2; ring]
+      exact sol.hd02 t
+    have e30 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) from by unfold d2; ring]
+      exact sol.hd03 t
+    have hsym01 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) := by
+      unfold d2; ring
+    have hsym02 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) := by
+      unfold d2; ring
+    have hsym03 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) := by
+      unfold d2; ring
+    simp only [k4y0, k4y1, k4y2, k4y3, ky1, ky2, ky3, cy, hsym01, hsym02, hsym03]
+    field_simp
+    ring
+  rw [hzero] at hsum
+  exact deriv_congr hsum fun s => by unfold Qvortex4 Qvortex; ring
+
+/-- Q₄ is constant along any 3+1 solution. -/
+theorem Q4_kirchhoff_conserved (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3)
+    (s t : ℝ) :
+    Qvortex4 g0 g1 g2 g3 (sol.y1 s) (sol.y2 s) (sol.y3 s) (sol.y0 s)
+      = Qvortex4 g0 g1 g2 g3 (sol.y1 t) (sol.y2 t) (sol.y3 t) (sol.y0 t) := by
+  have h : ∀ u, HasDerivAt (fun r => Qvortex4 g0 g1 g2 g3 (sol.y1 r) (sol.y2 r)
+      (sol.y3 r) (sol.y0 r)) 0 u :=
+    fun u => Q4_kirchhoff_deriv g0 g1 g2 g3 sol u
+  exact is_const_of_deriv_eq_zero (fun u => (h u).differentiableAt)
+    (fun u => (h u).deriv) s t
+
+/-- **The angular impulse I₄ is conserved along any 3+1 solution.** -/
+theorem I4_kirchhoff_deriv (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3) (t : ℝ) :
+    HasDerivAt (fun s => Ivortex4 g0 g1 g2 g3 (sol.x1 s) (sol.y1 s) (sol.x2 s) (sol.y2 s)
+      (sol.x3 s) (sol.y3 s) (sol.x0 s) (sol.y0 s)) 0 t := by
+  have sq1 : HasDerivAt (fun s => sol.x1 s * sol.x1 s + sol.y1 s * sol.y1 s)
+      (k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t) (sol.y3 t)
+        (sol.x0 t) (sol.y0 t) * sol.x1 t
+        + sol.x1 t * k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + (k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+        (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y1 t
+        + sol.y1 t * k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t))) t :=
+    ((sol.hx1 t).mul (sol.hx1 t)).add ((sol.hy1 t).mul (sol.hy1 t))
+  have sq2 : HasDerivAt (fun s => sol.x2 s * sol.x2 s + sol.y2 s * sol.y2 s)
+      (k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t) (sol.y3 t)
+        (sol.x0 t) (sol.y0 t) * sol.x2 t
+        + sol.x2 t * k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + (k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+        (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y2 t
+        + sol.y2 t * k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t))) t :=
+    ((sol.hx2 t).mul (sol.hx2 t)).add ((sol.hy2 t).mul (sol.hy2 t))
+  have sq3 : HasDerivAt (fun s => sol.x3 s * sol.x3 s + sol.y3 s * sol.y3 s)
+      (k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t) (sol.y3 t)
+        (sol.x0 t) (sol.y0 t) * sol.x3 t
+        + sol.x3 t * k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + (k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+        (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y3 t
+        + sol.y3 t * k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t))) t :=
+    ((sol.hx3 t).mul (sol.hx3 t)).add ((sol.hy3 t).mul (sol.hy3 t))
+  have sq0 : HasDerivAt (fun s => sol.x0 s * sol.x0 s + sol.y0 s * sol.y0 s)
+      (k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t) (sol.y3 t)
+        (sol.x0 t) (sol.y0 t) * sol.x0 t
+        + sol.x0 t * k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+      + (k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+        (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y0 t
+        + sol.y0 t * k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t))) t :=
+    ((sol.hx0 t).mul (sol.hx0 t)).add ((sol.hy0 t).mul (sol.hy0 t))
+  have v1 := deriv_mul_const_left sq1 (c := g1)
+  have v2 := deriv_mul_const_left sq2 (c := g2)
+  have v3 := deriv_mul_const_left sq3 (c := g3)
+  have v0 := deriv_mul_const_left sq0 (c := g0)
+  have hsum := ((v0.add v1).add v2).add v3
+  have hzero :
+      g0 * (k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.x0 t
+        + sol.x0 t * k4x0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        + (k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y0 t
+        + sol.y0 t * k4y0 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+      + g1 * (k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.x1 t
+        + sol.x1 t * k4x1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        + (k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y1 t
+        + sol.y1 t * k4y1 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+      + g2 * (k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.x2 t
+        + sol.x2 t * k4x2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        + (k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y2 t
+        + sol.y2 t * k4y2 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)))
+      + g3 * (k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.x3 t
+        + sol.x3 t * k4x3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        + (k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) (sol.x3 t)
+          (sol.y3 t) (sol.x0 t) (sol.y0 t) * sol.y3 t
+        + sol.y3 t * k4y3 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+          (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t))) = 0 := by
+    have e12 := sol.hd12 t
+    have e13 := sol.hd13 t
+    have e23 := sol.hd23 t
+    have e01 := sol.hd01 t
+    have e02 := sol.hd02 t
+    have e03 := sol.hd03 t
+    have e10 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) from by unfold d2; ring]
+      exact sol.hd01 t
+    have e20 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) from by unfold d2; ring]
+      exact sol.hd02 t
+    have e30 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) ≠ 0 := by
+      rw [show d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+          = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) from by unfold d2; ring]
+      exact sol.hd03 t
+    have hsym01 : d2 (sol.x1 t) (sol.y1 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x1 t) (sol.y1 t) := by
+      unfold d2; ring
+    have hsym02 : d2 (sol.x2 t) (sol.y2 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x2 t) (sol.y2 t) := by
+      unfold d2; ring
+    have hsym03 : d2 (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t)
+        = d2 (sol.x0 t) (sol.y0 t) (sol.x3 t) (sol.y3 t) := by
+      unfold d2; ring
+    simp only [k4x0, k4y0, k4x1, k4y1, k4x2, k4y2, k4x3, k4y3, kx1, ky1, kx2, ky2,
+      kx3, ky3, cx, cy, hsym01, hsym02, hsym03]
+    field_simp
+    ring
+  rw [hzero] at hsum
+  exact deriv_congr hsum fun s => by unfold Ivortex4 Ivortex; ring
+
+/-- I₄ is constant along any 3+1 solution. -/
+theorem I4_kirchhoff_conserved (g0 g1 g2 g3 : ℝ) (sol : CentralPendulumSol g0 g1 g2 g3)
+    (s t : ℝ) :
+    Ivortex4 g0 g1 g2 g3 (sol.x1 s) (sol.y1 s) (sol.x2 s) (sol.y2 s) (sol.x3 s) (sol.y3 s)
+      (sol.x0 s) (sol.y0 s)
+      = Ivortex4 g0 g1 g2 g3 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t)
+        (sol.x3 t) (sol.y3 t) (sol.x0 t) (sol.y0 t) := by
+  have h : ∀ u, HasDerivAt (fun r => Ivortex4 g0 g1 g2 g3 (sol.x1 r) (sol.y1 r)
+      (sol.x2 r) (sol.y2 r) (sol.x3 r) (sol.y3 r) (sol.x0 r) (sol.y0 r)) 0 u :=
+    fun u => I4_kirchhoff_deriv g0 g1 g2 g3 sol u
+  exact is_const_of_deriv_eq_zero (fun u => (h u).differentiableAt)
+    (fun u => (h u).deriv) s t
+
+/-! ### the anchors hold along the central pendulum solution for all time -/
+
+/-- **Exact anchor: H₄ = −(1/2π)(3g²·ln a + 3g·g₀·ln(a/√3))** along the
+    central pendulum solution at every time (all six pair distances are
+    constant in time). -/
+theorem central_anchor_H4 (g0 g a : ℝ) (ha : 0 < a) (t : ℝ) :
+    Hvortex4 g0 g g g (lagX a (centralOmega g0 g a) t 0) (lagY a (centralOmega g0 g a) t 0)
+      (lagX a (centralOmega g0 g a) t 1) (lagY a (centralOmega g0 g a) t 1)
+      (lagX a (centralOmega g0 g a) t 2) (lagY a (centralOmega g0 g a) t 2) 0 0
+      = -(3 * g ^ 2 * Real.log a + 3 * g * g0 * Real.log (a / Real.sqrt 3))
+        / (2 * Real.pi) := by
+  set w := centralOmega g0 g a with hwdef
+  have h3 : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hA : vortexDist (lagX a w t 0) (lagY a w t 0) (lagX a w t 1) (lagY a w t 1) = a := by
+    simp only [vortexDist_eq, d2_lag01 a w t, Real.sqrt_sq ha.le]
+  have hB : vortexDist (lagX a w t 0) (lagY a w t 0) (lagX a w t 2) (lagY a w t 2) = a := by
+    simp only [vortexDist_eq, d2_lag02 a w t, Real.sqrt_sq ha.le]
+  have hC : vortexDist (lagX a w t 1) (lagY a w t 1) (lagX a w t 2) (lagY a w t 2) = a := by
+    simp only [vortexDist_eq, d2_lag12 a w t, Real.sqrt_sq ha.le]
+  have hRpos : (0:ℝ) ≤ a / Real.sqrt 3 :=
+    div_nonneg ha.le (le_of_lt (by positivity : (0:ℝ) < Real.sqrt 3))
+  have hsq : (a / Real.sqrt 3) ^ 2 = a ^ 2 / 3 := by
+    have hs2 : Real.sqrt 3 * Real.sqrt 3 = 3 := by linear_combination h3
+    rw [show (a / Real.sqrt 3) ^ 2 = a * a / (Real.sqrt 3 * Real.sqrt 3) from by ring, hs2]
+    ring
+  have hD : vortexDist 0 0 (lagX a w t 0) (lagY a w t 0) = a / Real.sqrt 3 := by
+    simp only [vortexDist_eq, show d2 0 0 (lagX a w t 0) (lagY a w t 0)
+        = d2 (lagX a w t 0) (lagY a w t 0) 0 0 from by unfold d2; ring,
+      d2_lag_origin a w t 0, ← hsq, Real.sqrt_sq hRpos]
+  have hE : vortexDist 0 0 (lagX a w t 1) (lagY a w t 1) = a / Real.sqrt 3 := by
+    simp only [vortexDist_eq, show d2 0 0 (lagX a w t 1) (lagY a w t 1)
+        = d2 (lagX a w t 1) (lagY a w t 1) 0 0 from by unfold d2; ring,
+      d2_lag_origin a w t 1, ← hsq, Real.sqrt_sq hRpos]
+  have hF : vortexDist 0 0 (lagX a w t 2) (lagY a w t 2) = a / Real.sqrt 3 := by
+    simp only [vortexDist_eq, show d2 0 0 (lagX a w t 2) (lagY a w t 2)
+        = d2 (lagX a w t 2) (lagY a w t 2) 0 0 from by unfold d2; ring,
+      d2_lag_origin a w t 2, ← hsq, Real.sqrt_sq hRpos]
+  unfold Hvortex4 Hvortex
+  rw [hA, hB, hC, hD, hE, hF]
+  ring
+
+/-- **Exact anchor: I₄ = g·a²** along the central pendulum solution
+    (the triangle contributes 3g·(a²/3), the pinned center contributes
+    `g₀·0`). -/
+theorem central_anchor_I4 (g0 g a : ℝ) (ha : 0 < a) (t : ℝ) :
+    Ivortex4 g0 g g g (lagX a (centralOmega g0 g a) t 0) (lagY a (centralOmega g0 g a) t 0)
+      (lagX a (centralOmega g0 g a) t 1) (lagY a (centralOmega g0 g a) t 1)
+      (lagX a (centralOmega g0 g a) t 2) (lagY a (centralOmega g0 g a) t 2) 0 0
+      = g * a ^ 2 := by
+  have hsq : ∀ k : ℕ, (lagX a (centralOmega g0 g a) t k) ^ 2
+      + (lagY a (centralOmega g0 g a) t k) ^ 2 = a ^ 2 / 3 := by
+    intro k
+    have h := d2_lag_origin a (centralOmega g0 g a) t k
+    unfold d2 at h
+    rw [sub_zero, sub_zero] at h
+    exact h
+  unfold Ivortex4 Ivortex
+  simp only [hsq 0, hsq 1, hsq 2]
+  ring
+
+/-- **Exact anchor: P₄ = Q₄ = 0** along the central pendulum solution
+    (the centroid of the triangle is the origin and the center sits there). -/
+theorem central_anchor_P4 (g0 g a : ℝ) (ha : 0 < a) (t : ℝ) :
+    Pvortex4 g0 g g g (lagX a (centralOmega g0 g a) t 0)
+      (lagX a (centralOmega g0 g a) t 1) (lagX a (centralOmega g0 g a) t 2) 0 = 0 := by
+  unfold Pvortex4 Pvortex
+  linear_combination g * lagX_sum a (centralOmega g0 g a) t
+
+/-- Exact anchor: Q₄ = 0. -/
+theorem central_anchor_Q4 (g0 g a : ℝ) (ha : 0 < a) (t : ℝ) :
+    Qvortex4 g0 g g g (lagY a (centralOmega g0 g a) t 0)
+      (lagY a (centralOmega g0 g a) t 1) (lagY a (centralOmega g0 g a) t 2) 0 = 0 := by
+  unfold Qvortex4 Qvortex
+  linear_combination g * lagY_sum a (centralOmega g0 g a) t
+
+/-- **THE ΔH ≡ 0 THEOREM for the central pendulum.** Along the exact 3+1
+    relative equilibrium the full Hamiltonian takes the same value at every
+    pair of instants: the gap `ΔH = 27ε³/2` of the breathing form
+    (Section 11) becomes an exact zero in the extended system. -/
+theorem central_deltaH_zero (g0 g a : ℝ) (ha : 0 < a) (s t : ℝ) :
+    Hvortex4 g0 g g g (lagX a (centralOmega g0 g a) s 0) (lagY a (centralOmega g0 g a) s 0)
+      (lagX a (centralOmega g0 g a) s 1) (lagY a (centralOmega g0 g a) s 1)
+      (lagX a (centralOmega g0 g a) s 2) (lagY a (centralOmega g0 g a) s 2) 0 0
+      = Hvortex4 g0 g g g (lagX a (centralOmega g0 g a) t 0) (lagY a (centralOmega g0 g a) t 0)
+        (lagX a (centralOmega g0 g a) t 1) (lagY a (centralOmega g0 g a) t 1)
+        (lagX a (centralOmega g0 g a) t 2) (lagY a (centralOmega g0 g a) t 2) 0 0 := by
+  rw [central_anchor_H4 g0 g a ha s, central_anchor_H4 g0 g a ha t]
+
+/-! ### the symmetric class cannot breathe -/
+
+/-- **THE FREEZING THEOREM (no breathing in the symmetric 3+1 class).**
+    Along any solution of the extended system that stays in the symmetric
+    class — equilateral triangle of side `a` centered at the origin, central
+    vortex of equal-triangle circulation pinned at the origin — the
+    circumradius is constant: the Kirchhoff field on the symmetric class is
+    exactly tangential, so `d/dt|z₁|² = 0`.  The 3+1 extension therefore
+    does NOT reintroduce the logarithmic breathing of Theorem 3.1 inside
+    the symmetric manifold: the pendulum hangs still (relative equilibrium)
+    or the configuration leaves the symmetric class (pulsations outside
+    it — see the numerical companion). -/
+theorem symm_radius_frozen (g0 g a : ℝ) (sol : CentralPendulumSol g0 g g g)
+    (hsymm : ∀ t, sol.x1 t + sol.x2 t + sol.x3 t = 0
+      ∧ sol.y1 t + sol.y2 t + sol.y3 t = 0
+      ∧ d2 (sol.x1 t) (sol.y1 t) (sol.x2 t) (sol.y2 t) = a ^ 2
+      ∧ d2 (sol.x1 t) (sol.y1 t) (sol.x3 t) (sol.y3 t) = a ^ 2
+      ∧ d2 (sol.x2 t) (sol.y2 t) (sol.x3 t) (sol.y3 t) = a ^ 2
+      ∧ sol.x0 t = 0 ∧ sol.y0 t = 0
+      ∧ d2 (sol.x1 t) (sol.y1 t) 0 0 = a ^ 2 / 3
+      ∧ d2 (sol.x2 t) (sol.y2 t) 0 0 = a ^ 2 / 3
+      ∧ d2 (sol.x3 t) (sol.y3 t) 0 0 = a ^ 2 / 3)
+    (s t : ℝ) : sol.x1 s ^ 2 + sol.y1 s ^ 2 = sol.x1 t ^ 2 + sol.y1 t ^ 2 := by
+  have hzero : ∀ u, HasDerivAt (fun r => sol.x1 r ^ 2 + sol.y1 r ^ 2) 0 u := by
+    intro u
+    obtain ⟨hx, hy, h12, h13, h23, hx0z, hy0z, h01, h02, h03⟩ := hsymm u
+    have sq : HasDerivAt (fun r => sol.x1 r * sol.x1 r + sol.y1 r * sol.y1 r)
+        (k4x1 g0 g g g (sol.x1 u) (sol.y1 u) (sol.x2 u) (sol.y2 u) (sol.x3 u) (sol.y3 u)
+          (sol.x0 u) (sol.y0 u) * sol.x1 u
+        + sol.x1 u * k4x1 g0 g g g (sol.x1 u) (sol.y1 u) (sol.x2 u) (sol.y2 u)
+          (sol.x3 u) (sol.y3 u) (sol.x0 u) (sol.y0 u)
+        + (k4y1 g0 g g g (sol.x1 u) (sol.y1 u) (sol.x2 u) (sol.y2 u) (sol.x3 u)
+          (sol.y3 u) (sol.x0 u) (sol.y0 u) * sol.y1 u
+        + sol.y1 u * k4y1 g0 g g g (sol.x1 u) (sol.y1 u) (sol.x2 u) (sol.y2 u)
+          (sol.x3 u) (sol.y3 u) (sol.x0 u) (sol.y0 u))) u :=
+      ((sol.hx1 u).mul (sol.hx1 u)).add ((sol.hy1 u).mul (sol.hy1 u))
+    rw [hx0z, hy0z] at sq
+    have hfx := symm_field_x1 g0 g a (sol.x1 u) (sol.y1 u) (sol.x2 u) (sol.y2 u)
+      (sol.x3 u) (sol.y3 u) hy h12 h13 h01
+    have hfy := symm_field_y1 g0 g a (sol.x1 u) (sol.y1 u) (sol.x2 u) (sol.y2 u)
+      (sol.x3 u) (sol.y3 u) hx h12 h13 h01
+    rw [hfx, hfy] at sq
+    have sq0 : HasDerivAt (fun r => sol.x1 r * sol.x1 r + sol.y1 r * sol.y1 r) 0 u :=
+      sq.congr_deriv (by ring)
+    exact deriv_congr sq0 fun r => by ring
+  exact is_const_of_deriv_eq_zero (fun u => (hzero u).differentiableAt)
+    (fun u => (hzero u).deriv) s t
+
+/-! ### no breathing with a pinned central vortex -/
+
+/-- Pinned-central x-velocity: with the central vortex at the origin and
+    equal triangle circulations `g`, the Kirchhoff field on the center is
+    `(1/2π)·g·Σₖ yₖ/|zₖ|²`. -/
+theorem k4x0_origin (g0 g x1 y1 x2 y2 x3 y3 : ℝ) :
+    k4x0 g0 g g g x1 y1 x2 y2 x3 y3 0 0
+      = (1 / (2 * Real.pi)) * (g * (y1 / (x1 ^ 2 + y1 ^ 2)
+        + y2 / (x2 ^ 2 + y2 ^ 2) + y3 / (x3 ^ 2 + y3 ^ 2))) := by
+  unfold k4x0 d2
+  rw [show (0:ℝ) - y1 = -y1 from by ring, show (0:ℝ) - y2 = -y2 from by ring,
+    show (0:ℝ) - y3 = -y3 from by ring]
+  ring
+
+/-- The swing sum at the probe instant `t* = π/(2ω)`: with `A > 0`,
+    `0 < u`, `u² < 1`,
+    `A/A² + A(1−u)(−1/2)/(A²(1−u)²) + A(1+u)(−1/2)/(A²(1+u)²)
+    = −u²/(A(1−u²))`. -/
+private theorem swing_sum (A u : ℝ) (hA : 0 < A) (hu : 0 < u) (hu2 : u ^ 2 < 1) :
+    A / A ^ 2 + A * (1 - u) * (-(1 / 2)) / (A ^ 2 * (1 - u) ^ 2)
+      + A * (1 + u) * (-(1 / 2)) / (A ^ 2 * (1 + u) ^ 2)
+      = -(u ^ 2) / (A * (1 - u ^ 2)) := by
+  have hAne : A ≠ 0 := ne_of_gt hA
+  have hu1 : u < 1 := by
+    by_contra hcon
+    have h2 : (1:ℝ) ≤ u := by linarith
+    have h5 : (1:ℝ) ≤ u ^ 2 := by nlinarith
+    linarith
+  have hne1 : (1 - u) ≠ 0 := by linarith
+  have hne2 : (1 + u) ≠ 0 := by linarith
+  have hne : (1 - u ^ 2) ≠ 0 := by
+    have hpos : (0:ℝ) < 1 - u ^ 2 := by nlinarith
+    exact ne_of_gt hpos
+  field_simp
+  ring
+
+/-- Cosine of `π/2 + u`: `cos(π/2 + u) = −sin u`. -/
+private theorem cos_add_pi_half (u : ℝ) : Real.cos (Real.pi / 2 + u) = -Real.sin u := by
+  rw [Real.cos_add, Real.cos_pi_div_two, Real.sin_pi_div_two]
+  ring
+
+/-- Sine of `π/2 + u`: `sin(π/2 + u) = cos u`. -/
+private theorem sin_add_pi_half (u : ℝ) : Real.sin (Real.pi / 2 + u) = Real.cos u := by
+  rw [Real.sin_add, Real.sin_pi_div_two, Real.cos_pi_div_two]
+  ring
+
+/-- **THE PINNED-CENTRAL OBSTRUCTION.** No `CentralPendulumSol` with the
+    central vortex pinned at the origin realizes the breathing closed form
+    of Theorem 3.1 (equal nonzero triangle circulations `g`, regime
+    `π·ln 2 < C_Ch`, `T > 0`).  Proof: at the probe instant
+    `t* = π/(2ω)` the extended Kirchhoff field drives the center with
+    x-velocity `(g/2π)·Σₖ sinθₖ/rₖ = −(g/(2π√C))·(3ε²/4)/(1−3ε²/4) ≠ 0`
+    (each term computed from `sin(π/2+2πk/3) = cos 2πk/3`,
+    `rₖ = √C(1 − ε·sin 2πk/3)`), while a pinned center has identically zero
+    velocity.  The central pendulum therefore answers the ΔH plan with the
+    exact relative equilibrium (`centralPendulumSol`, `ΔH ≡ 0`) and with
+    pulsations OUTSIDE the symmetric class, never with the kinematic
+    breathing. -/
+theorem breath_not_pinned_centralSol {C T g g0 : ℝ} (hT : 0 < T)
+    (hC : Real.pi * Real.log 2 < C) (hg : g ≠ 0)
+    (sol : CentralPendulumSol g0 g g g)
+    (hx0 : ∀ t, sol.x0 t = 0) (hy0 : ∀ t, sol.y0 t = 0)
+    (hx1 : ∀ t, sol.x1 t = breathX C T t 0)
+    (hy1 : ∀ t, sol.y1 t = breathY C T t 0)
+    (hx2 : ∀ t, sol.x2 t = breathX C T t 1)
+    (hy2 : ∀ t, sol.y2 t = breathY C T t 1)
+    (hx3 : ∀ t, sol.x3 t = breathX C T t 2)
+    (hy3 : ∀ t, sol.y3 t = breathY C T t 2) : False := by
+  have hC0 : 0 < C := by
+    have hpos : (0:ℝ) < Real.pi * Real.log 2 :=
+      mul_pos Real.pi_pos (Real.log_pos (by norm_num))
+    linarith
+  have hε0 : 0 < eps C := eps_pos hC0
+  have hε1 : eps C < 1 := eps_lt_one hC
+  have hw : omega C T ≠ 0 := omega_ne_zero hC0 hT
+  set tstar : ℝ := Real.pi / (2 * omega C T) with htdef
+  have hωt : omega C T * tstar = Real.pi / 2 := by
+    rw [htdef]; field_simp [hw]; ring
+  -- radii at t*: rₖ = √C(1 − ε·sin(2πk/3)) with phases π/2 + 2πk/3
+  have hr0 : rClosed C T tstar 0 = Real.sqrt C := by
+    unfold rClosed
+    rw [phase0_eq, hωt, Real.cos_pi_div_two]
+    ring
+  have hr1 : rClosed C T tstar 1 = Real.sqrt C * (1 - eps C * Real.sqrt 3 / 2) := by
+    unfold rClosed
+    rw [phase1_eq, hωt, cos_add_pi_half, sin_two_pi_div_three]
+    ring
+  have hr2 : rClosed C T tstar 2 = Real.sqrt C * (1 + eps C * Real.sqrt 3 / 2) := by
+    unfold rClosed
+    rw [phase2_eq, hωt, cos_add_pi_half, sin_four_pi_div_three]
+    ring
+  have hsC : (0:ℝ) < Real.sqrt C := Real.sqrt_pos.mpr hC0
+  have hsqrt3 : (0:ℝ) < Real.sqrt 3 := by positivity
+  have hu : (0:ℝ) < eps C * Real.sqrt 3 / 2 :=
+    div_pos (mul_pos hε0 hsqrt3) (by norm_num)
+  have hu2 : (eps C * Real.sqrt 3 / 2) ^ 2 < 1 := by
+    have h3 : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    have hsq : (eps C * Real.sqrt 3 / 2) ^ 2 = 3 * (eps C) ^ 2 / 4 := by
+      rw [show (eps C * Real.sqrt 3 / 2) ^ 2
+          = (eps C) ^ 2 * ((Real.sqrt 3) ^ 2) / 4 from by ring, h3]
+      ring
+    rw [hsq]
+    nlinarith
+  have hsqpos : ∀ k : ℕ, (breathX C T tstar k) ^ 2 + (breathY C T tstar k) ^ 2
+      = (rClosed C T tstar k) ^ 2 := by
+    intro k
+    unfold breathX breathY
+    have h := Real.sin_sq_add_cos_sq (thetaClosed C T tstar k)
+    linear_combination ((rClosed C T tstar k) ^ 2) * h
+  have hsq0 : breathX C T tstar 0 ^ 2 + breathY C T tstar 0 ^ 2 = C := by
+    rw [hsqpos 0, hr0, show (Real.sqrt C) ^ 2 = C from Real.sq_sqrt hC0.le]
+  have hsq1 : breathX C T tstar 1 ^ 2 + breathY C T tstar 1 ^ 2
+      = C * (1 - eps C * Real.sqrt 3 / 2) ^ 2 := by
+    rw [hsqpos 1, hr1, mul_pow, show (Real.sqrt C) ^ 2 = C from Real.sq_sqrt hC0.le]
+  have hsq2 : breathX C T tstar 2 ^ 2 + breathY C T tstar 2 ^ 2
+      = C * (1 + eps C * Real.sqrt 3 / 2) ^ 2 := by
+    rw [hsqpos 2, hr2, mul_pow, show (Real.sqrt C) ^ 2 = C from Real.sq_sqrt hC0.le]
+  have hy0v : breathY C T tstar 0 = Real.sqrt C := by
+    unfold breathY thetaClosed
+    rw [phase0_eq, hωt, Real.sin_pi_div_two, hr0]
+    ring
+  have hy1v : breathY C T tstar 1
+      = Real.sqrt C * (1 - eps C * Real.sqrt 3 / 2) * (-(1 / 2)) := by
+    unfold breathY thetaClosed
+    rw [hr1, phase1_eq, hωt, sin_add_pi_half, cos_two_pi_div_three]
+  have hy2v : breathY C T tstar 2
+      = Real.sqrt C * (1 + eps C * Real.sqrt 3 / 2) * (-(1 / 2)) := by
+    unfold breathY thetaClosed
+    rw [hr2, phase2_eq, hωt, sin_add_pi_half, cos_four_pi_div_three]
+  -- the field drives the center out of rest
+  have hx0t := sol.hx0 tstar
+  simp only [hx0, hy0, hx1, hy1, hx2, hy2, hx3, hy3] at hx0t
+  have h2 : HasDerivAt sol.x0 0 tstar := by
+    have heq : sol.x0 = fun _ : ℝ => (0:ℝ) := funext hx0
+    rw [heq]
+    exact hasDerivAt_const tstar 0
+  have hVzero : k4x0 g0 g g g (breathX C T tstar 0) (breathY C T tstar 0)
+      (breathX C T tstar 1) (breathY C T tstar 1) (breathX C T tstar 2)
+      (breathY C T tstar 2) 0 0 = 0 :=
+    hx0t.deriv.symm.trans h2.deriv
+  -- evaluate the pinned-center velocity on the breathing configuration
+  rw [k4x0_origin, hsq0, hsq1, hsq2, hy0v, hy1v, hy2v] at hVzero
+  -- the swing sum identity (convert (√C)² to C inside `swing_sum`)
+  have hC2 : (Real.sqrt C) ^ 2 = C := Real.sq_sqrt hC0.le
+  have hsum := swing_sum (Real.sqrt C) (eps C * Real.sqrt 3 / 2) hsC hu hu2
+  rw [hC2] at hsum
+  rw [hsum] at hVzero
+  -- the factor is nonzero: 1/2π ≠ 0, g ≠ 0, −u²/(√C(1−u²)) ≠ 0
+  have hw2pos : (0:ℝ) < (eps C * Real.sqrt 3 / 2) ^ 2 := pow_pos hu 2
+  have hw2lt : (0:ℝ) < 1 - (eps C * Real.sqrt 3 / 2) ^ 2 := by linarith [hu2]
+  have hden : (0:ℝ) < Real.sqrt C * (1 - (eps C * Real.sqrt 3 / 2) ^ 2) :=
+    mul_pos hsC hw2lt
+  have hquot : (eps C * Real.sqrt 3 / 2) ^ 2
+      / (Real.sqrt C * (1 - (eps C * Real.sqrt 3 / 2) ^ 2)) ≠ 0 :=
+    div_ne_zero (ne_of_gt hw2pos) (ne_of_gt hden)
+  have hnegnum : -(eps C * Real.sqrt 3 / 2) ^ 2 ≠ 0 :=
+    neg_ne_zero.mpr (pow_ne_zero 2 (ne_of_gt hu))
+  have hdenne : Real.sqrt C * (1 - (eps C * Real.sqrt 3 / 2) ^ 2) ≠ 0 := ne_of_gt hden
+  have hnonzero : (1 / (2 * Real.pi)) * (g * (-(eps C * Real.sqrt 3 / 2) ^ 2
+      / (Real.sqrt C * (1 - (eps C * Real.sqrt 3 / 2) ^ 2)))) ≠ 0 :=
+    mul_ne_zero (by positivity) (mul_ne_zero hg (div_ne_zero hnegnum hdenne))
+  exact absurd hVzero hnonzero
+
+/-! ### the residual estimate at t = 0 -/
+
+/-- The Kirchhoff-matched period: `T* = 4π²·e^{C/π}·C/g` makes the
+    closed-form frequency equal the Lagrange frequency `g/(2πC)` of the
+    mean-radius triangle (circumradius `√C`). -/
+noncomputable def matchedT (C g : ℝ) : ℝ :=
+  4 * Real.pi ^ 2 * Real.exp (C / Real.pi) * C / g
+
+/-- With the matched period the closed-form frequency is the Kirchhoff
+    frequency `g/(2πC)`. -/
+theorem omega_matched (C g : ℝ) (hC : 0 < C) (hg : g ≠ 0) :
+    omega C (matchedT C g) = g / (2 * Real.pi * C) := by
+  have hCne : C ≠ 0 := ne_of_gt hC
+  unfold omega matchedT
+  field_simp
+  ring
+
+/-- Radial law of the closed form: `r_k(s) = √C·(1 + ε·cos(ωs + 2πk/3))`
+    has derivative `−√C·ε·ω·sin(ωt + 2πk/3)`. -/
+private theorem rClosed_deriv (C T t : ℝ) (k : ℕ) :
+    HasDerivAt (fun s => rClosed C T s k)
+      (-(Real.sqrt C * eps C * omega C T * Real.sin (omega C T * t
+        + 2 * Real.pi * k / 3))) t := by
+  have hlin : HasDerivAt (fun s => omega C T * s + 2 * Real.pi * k / 3) (omega C T) t := by
+    have hmul : HasDerivAt (fun s => omega C T * s) (omega C T) t :=
+      ((hasDerivAt_const (c := omega C T) (x := t)).mul
+        (hasDerivAt_id (𝕜 := ℝ) (x := t))).congr_deriv (by ring)
+    exact (hmul.add (hasDerivAt_const (c := 2 * Real.pi * k / 3) (x := t))).congr_deriv (by ring)
+  have hcos' : HasDerivAt (fun s => Real.cos (omega C T * s + 2 * Real.pi * k / 3))
+      (-(Real.sin (omega C T * t + 2 * Real.pi * k / 3)) * omega C T) t :=
+    HasDerivAt.comp (𝕜 := ℝ) t (Real.hasDerivAt_cos (omega C T * t + 2 * Real.pi * k / 3))
+      hlin
+  exact (deriv_mul_const_left
+      ((hasDerivAt_const t (1:ℝ)).add (deriv_mul_const_left hcos' (c := eps C)))
+      (c := Real.sqrt C)).congr_deriv (by ring)
+
+/-- Phase law of the closed form: `θ_k(s) = ωs + 2πk/3` has derivative `ω`. -/
+private theorem thetaClosed_deriv (C T t : ℝ) (k : ℕ) :
+    HasDerivAt (fun s => thetaClosed C T s k) (omega C T) t := by
+  have hmul : HasDerivAt (fun s => omega C T * s) (omega C T) t :=
+    ((hasDerivAt_const (c := omega C T) (x := t)).mul
+      (hasDerivAt_id (𝕜 := ℝ) (x := t))).congr_deriv (by ring)
+  exact (hmul.add (hasDerivAt_const (c := 2 * Real.pi * k / 3) (x := t))).congr_deriv (by ring)
+
+/-! #### coordinates of the breathing form at t = 0 -/
+
+private theorem breathX_zero0 (C T : ℝ) : breathX C T 0 0 = Real.sqrt C * (1 + eps C) := by
+  unfold breathX thetaClosed
+  rw [rClosed_zero0 C T, phase0_eq, mul_zero, Real.cos_zero, mul_one]
+
+private theorem breathY_zero0 (C T : ℝ) : breathY C T 0 0 = 0 := by
+  unfold breathY thetaClosed
+  rw [rClosed_zero0 C T, phase0_eq, mul_zero, Real.sin_zero, mul_zero]
+
+private theorem breathX_zero1 (C T : ℝ) :
+    breathX C T 0 1 = Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) := by
+  unfold breathX thetaClosed
+  rw [rClosed_zero1 C T, phase1_eq, mul_zero, zero_add, cos_two_pi_div_three]
+
+private theorem breathY_zero1 (C T : ℝ) :
+    breathY C T 0 1 = Real.sqrt C * (1 - eps C / 2) * (Real.sqrt 3 / 2) := by
+  unfold breathY thetaClosed
+  rw [rClosed_zero1 C T, phase1_eq, mul_zero, zero_add, sin_two_pi_div_three]
+
+private theorem breathX_zero2 (C T : ℝ) :
+    breathX C T 0 2 = Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)) := by
+  unfold breathX thetaClosed
+  rw [rClosed_zero2 C T, phase2_eq, mul_zero, zero_add, cos_four_pi_div_three]
+
+private theorem breathY_zero2 (C T : ℝ) :
+    breathY C T 0 2 = Real.sqrt C * (1 - eps C / 2) * (-(Real.sqrt 3 / 2)) := by
+  unfold breathY thetaClosed
+  rw [rClosed_zero2 C T, phase2_eq, mul_zero, zero_add, sin_four_pi_div_three]
+
+/-! #### the ansatz velocity and the Kirchhoff field at t = 0 -/
+
+/-- The breathing ansatz starts with zero x-velocity at the apex vortex
+    (the radial law has zero derivative at `t = 0` since `sin 0 = 0`). -/
+theorem breathX0_deriv (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    HasDerivAt (fun s => breathX C T s 0) 0 0 := by
+  have hr := rClosed_deriv C T 0 0
+  have hth := thetaClosed_deriv C T 0 0
+  have hc : HasDerivAt (fun s => Real.cos (thetaClosed C T s 0))
+      (-(Real.sin (thetaClosed C T 0 0)) * omega C T) 0 :=
+    HasDerivAt.comp (𝕜 := ℝ) 0 (Real.hasDerivAt_cos (thetaClosed C T 0 0)) hth
+  have hθ0 : thetaClosed C T 0 0 = 0 := by
+    unfold thetaClosed
+    rw [phase0_eq, mul_zero]
+  have hval : (-(Real.sqrt C * eps C * omega C T * Real.sin (omega C T * 0
+        + 2 * Real.pi * (0:ℕ) / 3)) * Real.cos (thetaClosed C T 0 0)
+      + rClosed C T 0 0 * (-(Real.sin (thetaClosed C T 0 0)) * omega C T)) = 0 := by
+    rw [show Real.sin (omega C T * 0 + 2 * Real.pi * (0:ℕ) / 3) = 0 from by
+        rw [phase0_eq, mul_zero, Real.sin_zero],
+      show Real.cos (thetaClosed C T 0 0) = 1 from by rw [hθ0, Real.cos_zero],
+      show Real.sin (thetaClosed C T 0 0) = 0 from by rw [hθ0, Real.sin_zero],
+      rClosed_zero0 C T]
+    ring
+  exact deriv_congr (hr.mul hc |>.congr_deriv hval) fun s => rfl
+
+/-- The breathing ansatz's y-velocity at the apex vortex at `t = 0`:
+    `√C·(1+ε)·ω` (pure rotation, the radial part vanishes). -/
+theorem breathY0_deriv (C T : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    HasDerivAt (fun s => breathY C T s 0) (Real.sqrt C * (1 + eps C) * omega C T) 0 := by
+  have hr := rClosed_deriv C T 0 0
+  have hth := thetaClosed_deriv C T 0 0
+  have hc : HasDerivAt (fun s => Real.sin (thetaClosed C T s 0))
+      (Real.cos (thetaClosed C T 0 0) * omega C T) 0 :=
+    HasDerivAt.comp (𝕜 := ℝ) 0 (Real.hasDerivAt_sin (thetaClosed C T 0 0)) hth
+  have hθ0 : thetaClosed C T 0 0 = 0 := by
+    unfold thetaClosed
+    rw [phase0_eq, mul_zero]
+  have hval : (-(Real.sqrt C * eps C * omega C T * Real.sin (omega C T * 0
+        + 2 * Real.pi * (0:ℕ) / 3)) * Real.sin (thetaClosed C T 0 0)
+      + rClosed C T 0 0 * (Real.cos (thetaClosed C T 0 0) * omega C T))
+      = Real.sqrt C * (1 + eps C) * omega C T := by
+    rw [show Real.sin (omega C T * 0 + 2 * Real.pi * (0:ℕ) / 3) = 0 from by
+        rw [phase0_eq, mul_zero, Real.sin_zero],
+      show Real.cos (thetaClosed C T 0 0) = 1 from by rw [hθ0, Real.cos_zero],
+      show Real.sin (thetaClosed C T 0 0) = 0 from by rw [hθ0, Real.sin_zero],
+      rClosed_zero0 C T]
+    ring
+  exact deriv_congr (hr.mul hc |>.congr_deriv hval) fun s => rfl
+
+/-- The Kirchhoff x-velocity of the apex vortex on the breathing
+    configuration at `t = 0`: zero by the mirror symmetry of the
+    configuration. -/
+theorem breath_field_x0 (C T g : ℝ) (hC : 0 ≤ C) :
+    kx1 g g g (breathX C T 0 0) (breathY C T 0 0) (breathX C T 0 1)
+      (breathY C T 0 1) (breathX C T 0 2) (breathY C T 0 2) = 0 := by
+  unfold kx1
+  rw [d2_breath_zero01 C T hC, d2_breath_zero02 C T hC, breathY_zero0 C T,
+    breathY_zero1 C T, breathY_zero2 C T]
+  ring
+
+/-- The squared circumradius equals `C`. -/
+private theorem sqrtC_sq_eq (C : ℝ) (hC : 0 ≤ C) : Real.sqrt C ^ 2 = C := by
+  rw [pow_two, Real.mul_self_sqrt hC]
+
+/-- Pure-algebra core of `breath_field_y0`: `D` cancels, so the identity
+    holds for any nonzero `D` (in particular for `ε² + 2ε + 4`). -/
+private theorem field_y0_core (g E S D : ℝ) (hS : S ≠ 0) (hD : D ≠ 0) :
+    (1 / (2 * Real.pi)) * (2 * g * (S * (3 / 2 + 3 / 4 * E)) / (S ^ 2 * ((3 / 4) * D)))
+      = g / (Real.pi * S) * (2 + E) / D := by
+  field_simp
+  ring
+
+/-- Pure-algebra core of `breath_residual_y_eq`: with the Kirchhoff-matched
+    frequency `g/(2πS²)` the residual identity holds verbatim. -/
+private theorem residual_core (g E S : ℝ) (hS : S ≠ 0) :
+    S * (1 + E) * (g / (2 * Real.pi * S ^ 2))
+      - g / (Real.pi * S) * (2 + E) / ((E ^ 2 + 2 * E + 4))
+      = g / (2 * Real.pi * S) * E * (E ^ 2 + 3 * E + 4) / (E ^ 2 + 2 * E + 4) := by
+  have hsqne : S ^ 2 ≠ 0 := pow_ne_zero 2 hS
+  have hDne : (E ^ 2 + 2 * E + 4) ≠ 0 := by
+    have h3 : (0:ℝ) < (E + 1) ^ 2 + 3 := by nlinarith [sq_nonneg (E + 1)]
+    nlinarith [h3]
+  field_simp
+  ring
+
+/-- The Kirchhoff y-velocity of the apex vortex on the breathing
+    configuration at `t = 0`: `g/(π√C)·(2+ε)/(ε²+2ε+4)`. -/
+theorem breath_field_y0 (C T g : ℝ) (hC : 0 < C) :
+    ky1 g g g (breathX C T 0 0) (breathY C T 0 0) (breathX C T 0 1)
+      (breathY C T 0 1) (breathX C T 0 2) (breathY C T 0 2)
+      = g / (Real.pi * Real.sqrt C) * (2 + eps C) / ((eps C) ^ 2 + 2 * eps C + 4) := by
+  unfold ky1
+  rw [d2_breath_zero01 C T hC.le, d2_breath_zero02 C T hC.le,
+    breathX_zero0 C T, breathX_zero1 C T, breathX_zero2 C T]
+  rw [show g * (Real.sqrt C * (1 + eps C) - Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)))
+        / (C * ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)))
+      + g * (Real.sqrt C * (1 + eps C) - Real.sqrt C * (1 - eps C / 2) * (-(1 / 2)))
+        / (C * ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)))
+      = 2 * g * (Real.sqrt C * (3 / 2 + 3 / 4 * eps C))
+        / (C * ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4))) from by ring]
+  rw [show C * ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4))
+      = Real.sqrt C ^ 2 * ((3 / 4) * ((eps C) ^ 2 + 2 * eps C + 4)) from by
+      rw [sqrtC_sq_eq C hC.le]]
+  have hSCne : Real.sqrt C ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hC)
+  have hD : (0:ℝ) < (eps C) ^ 2 + 2 * eps C + 4 := by
+    have h3 : (0:ℝ) < (eps C + 1) ^ 2 + 3 := by nlinarith [sq_nonneg (eps C + 1)]
+    nlinarith [h3]
+  have hDne : (eps C) ^ 2 + 2 * eps C + 4 ≠ 0 := ne_of_gt hD
+  exact field_y0_core g (eps C) (Real.sqrt C) ((eps C) ^ 2 + 2 * eps C + 4) hSCne hDne
+
+/-! #### the residual of the ansatz against the Kirchhoff field -/
+
+/-- **The horizontal residual of the breathing ansatz at `t = 0` is
+    zero:** the ansatz x-velocity vanishes (`breathX0_deriv`) and the
+    Kirchhoff x-field vanishes (`breath_field_x0`). -/
+theorem breath_residual_x_zero (C T g : ℝ) (hC : 0 < C) (hT : 0 < T) :
+    0 - kx1 g g g (breathX C T 0 0) (breathY C T 0 0) (breathX C T 0 1)
+        (breathY C T 0 1) (breathX C T 0 2) (breathY C T 0 2) = 0 := by
+  rw [breath_field_x0 C T g hC.le]
+  ring
+
+/-- **THE RESIDUAL ESTIMATE, exact form (the positive/оценочная theorem
+    of the ΔH plan).** With the Kirchhoff-matched period
+    (`T = matchedT C g`, i.e. `ω = g/(2πC)`), the vertical velocity
+    residual of the breathing ansatz at `t = 0` is exactly
+    `(g/(2π√C))·ε·(ε²+3ε+4)/(ε²+2ε+4)` — the ansatz is an O(ε)
+    approximate Kirchhoff solution at the probe instant, with the exact
+    polynomial factor.  Together with `breath_residual_x_zero` this is
+    `‖ż − F_K(z)‖(0) = (g/(2π√C))·ε·(ε²+3ε+4)/(ε²+2ε+4)`. -/
+theorem breath_residual_y_eq (C T g : ℝ) (hC : 0 < C) (hT : 0 < T) (hg : g ≠ 0)
+    (hmatch : T = matchedT C g) :
+    Real.sqrt C * (1 + eps C) * omega C T
+      - ky1 g g g (breathX C T 0 0) (breathY C T 0 0) (breathX C T 0 1)
+        (breathY C T 0 1) (breathX C T 0 2) (breathY C T 0 2)
+      = g / (2 * Real.pi * Real.sqrt C) * eps C * ((eps C) ^ 2 + 3 * eps C + 4)
+        / ((eps C) ^ 2 + 2 * eps C + 4) := by
+  rw [hmatch, omega_matched C g hC hg, breath_field_y0 C (matchedT C g) g hC]
+  have hSCne : Real.sqrt C ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hC)
+  have hsqne : Real.sqrt C ^ 2 ≠ 0 := pow_ne_zero 2 hSCne
+  have hD : (0:ℝ) < (eps C) ^ 2 + 2 * eps C + 4 := by
+    have h3 : (0:ℝ) < (eps C + 1) ^ 2 + 3 := by nlinarith [sq_nonneg (eps C + 1)]
+    nlinarith [h3]
+  have hDne : (eps C) ^ 2 + 2 * eps C + 4 ≠ 0 := ne_of_gt hD
+  rw [show (2 * Real.pi) * C = (2 * Real.pi) * Real.sqrt C ^ 2 from by
+      rw [sqrtC_sq_eq C hC.le]]
+  exact residual_core g (eps C) (Real.sqrt C) hSCne
+
+/-- **THE RESIDUAL BOUND:** the vertical residual at `t = 0` is at most
+    `(g/(π√C))·ε`, since `(ε²+3ε+4)/(ε²+2ε+4) ≤ 2` (the difference is
+    `ε² + ε + 4 ≥ 0`). -/
+theorem breath_residual_y_le (C g : ℝ) (hC : 0 < C) (hg : 0 < g) :
+    g / (2 * Real.pi * Real.sqrt C) * eps C * ((eps C) ^ 2 + 3 * eps C + 4)
+      / ((eps C) ^ 2 + 2 * eps C + 4)
+      ≤ g / (Real.pi * Real.sqrt C) * eps C := by
+  have hD : (0:ℝ) < (eps C) ^ 2 + 2 * eps C + 4 := by
+    have h3 : (0:ℝ) < (eps C + 1) ^ 2 + 3 := by nlinarith [sq_nonneg (eps C + 1)]
+    nlinarith [h3]
+  have hkey : (eps C) ^ 2 + 3 * eps C + 4 ≤ 2 * ((eps C) ^ 2 + 2 * eps C + 4) := by
+    nlinarith
+  have h1 : ((eps C) ^ 2 + 3 * eps C + 4) / ((eps C) ^ 2 + 2 * eps C + 4) ≤ 2 := by
+    rw [div_le_iff hD]
+    linarith
+  have hfac : (0:ℝ) ≤ g / (2 * Real.pi * Real.sqrt C) * eps C := by
+    apply mul_nonneg
+    · exact div_nonneg hg.le (by positivity)
+    · exact le_of_lt (eps_pos hC)
+  calc g / (2 * Real.pi * Real.sqrt C) * eps C * ((eps C) ^ 2 + 3 * eps C + 4)
+        / ((eps C) ^ 2 + 2 * eps C + 4)
+      = g / (2 * Real.pi * Real.sqrt C) * eps C
+          * (((eps C) ^ 2 + 3 * eps C + 4) / ((eps C) ^ 2 + 2 * eps C + 4)) := by ring
+    _ ≤ g / (2 * Real.pi * Real.sqrt C) * eps C * 2 :=
+        mul_le_mul_of_nonneg_left h1 hfac
+    _ = g / (Real.pi * Real.sqrt C) * eps C := by ring
+
+/-! ### the free morphological member is frozen (v8.1)
+
+    The 3+1 extension of Section 12 pins the central pendulum at the
+    centroid.  The freest possible reading of the morphological idea — the
+    pendulum as a FREE member of the breathing configuration: any
+    trajectory `z₀(t)`, any circulation `Γ₀` — is answered by the
+    conservation laws themselves.  The breathing triangle keeps `P₄`'s
+    triangle part constant (`breath_P`) and `Q₄`'s triangle part zero
+    (`breath_Q`), so `P₄ = const + Γ₀·x₀` and `Q₄ = Γ₀·y₀` freeze the
+    member: with `Γ₀ ≠ 0` it is automatically pinned (`x₀`, `y₀` constant
+    in time), and with `Γ₀ = 0` the triangle would have to be a Kirchhoff
+    solution on its own — refuted in §11 for arbitrary circulations.  A
+    free morphological member therefore cannot absorb the ΔH mismatch:
+    the only freedom left is WHERE to pin it, and pinned members are
+    obstructed (`breath_not_pinned_centralSol` at the origin;
+    `free_member_check.py` numerically at every probe point). -/
+
+/-- Central contribution vanishes at zero circulation (x-velocity, vortex 1). -/
+private theorem k4x1_zero (g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) :
+    k4x1 0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 = kx1 g1 g2 g3 x1 y1 x2 y2 x3 y3 := by
+  unfold k4x1 cx
+  ring
+
+/-- Central contribution vanishes at zero circulation (y-velocity, vortex 1). -/
+private theorem k4y1_zero (g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) :
+    k4y1 0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 = ky1 g1 g2 g3 x1 y1 x2 y2 x3 y3 := by
+  unfold k4y1 cy
+  ring
+
+/-- Central contribution vanishes at zero circulation (x-velocity, vortex 2). -/
+private theorem k4x2_zero (g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) :
+    k4x2 0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 = kx2 g1 g2 g3 x1 y1 x2 y2 x3 y3 := by
+  unfold k4x2 cx
+  ring
+
+/-- Central contribution vanishes at zero circulation (y-velocity, vortex 2). -/
+private theorem k4y2_zero (g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) :
+    k4y2 0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 = ky2 g1 g2 g3 x1 y1 x2 y2 x3 y3 := by
+  unfold k4y2 cy
+  ring
+
+/-- Central contribution vanishes at zero circulation (x-velocity, vortex 3). -/
+private theorem k4x3_zero (g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) :
+    k4x3 0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 = kx3 g1 g2 g3 x1 y1 x2 y2 x3 y3 := by
+  unfold k4x3 cx
+  ring
+
+/-- Central contribution vanishes at zero circulation (y-velocity, vortex 3). -/
+private theorem k4y3_zero (g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 : ℝ) :
+    k4y3 0 g1 g2 g3 x1 y1 x2 y2 x3 y3 x0 y0 = ky3 g1 g2 g3 x1 y1 x2 y2 x3 y3 := by
+  unfold k4y3 cy
+  ring
+
+/-- **No free morphological member with `Γ₀ = 0`.**  Without a central
+    vortex the extended system reduces to the trio, and the breathing
+    triangle would have to be a Kirchhoff solution on its own — refuted
+    in §11 for arbitrary circulations. -/
+theorem breath_not_free_zero_centralSol {C T g : ℝ} (hT : 0 < T)
+    (hC : Real.pi * Real.log 2 < C)
+    (sol : CentralPendulumSol 0 g g g)
+    (hx1 : ∀ t, sol.x1 t = breathX C T t 0) (hy1 : ∀ t, sol.y1 t = breathY C T t 0)
+    (hx2 : ∀ t, sol.x2 t = breathX C T t 1) (hy2 : ∀ t, sol.y2 t = breathY C T t 1)
+    (hx3 : ∀ t, sol.x3 t = breathX C T t 2) (hy3 : ∀ t, sol.y3 t = breathY C T t 2) :
+    False := by
+  exact breath_not_kirchhoffSol_any hT hC
+    (KirchhoffSol.mk sol.x1 sol.y1 sol.x2 sol.y2 sol.x3 sol.y3
+      (fun t => (sol.hx1 t).congr_deriv (by rw [k4x1_zero]))
+      (fun t => (sol.hy1 t).congr_deriv (by rw [k4y1_zero]))
+      (fun t => (sol.hx2 t).congr_deriv (by rw [k4x2_zero]))
+      (fun t => (sol.hy2 t).congr_deriv (by rw [k4y2_zero]))
+      (fun t => (sol.hx3 t).congr_deriv (by rw [k4x3_zero]))
+      (fun t => (sol.hy3 t).congr_deriv (by rw [k4y3_zero]))
+      sol.hd12 sol.hd13 sol.hd23)
+    hx1 hy1 hx2 hy2 hx3 hy3
+
+/-- **THE FREE MORPHOLOGICAL MEMBER IS FROZEN.**  If the breathing triangle
+    is completed by a free central member — a genuine `CentralPendulumSol`
+    whose center is NOT pinned — then either the member is absent
+    (`Γ₀ = 0`, refuted in `breath_not_free_zero_centralSol`) or the
+    conservation laws pin it: `P₄ = const + Γ₀·x₀` (the triangle part
+    `breath_P` is constant) and `Q₄ = Γ₀·y₀` (the triangle part
+    `breath_Q` is zero) force `x₀` and `y₀` to be constant in time.  The
+    "free" morphological member is a pinned member; the only remaining
+    freedom is the pinning point, obstructed at the origin in Lean and
+    numerically everywhere else. -/
+theorem breath_free_member_frozen {C T g g0 : ℝ} (hT : 0 < T)
+    (hC : Real.pi * Real.log 2 < C) (hg : g ≠ 0)
+    (sol : CentralPendulumSol g0 g g g)
+    (hx1 : ∀ t, sol.x1 t = breathX C T t 0) (hy1 : ∀ t, sol.y1 t = breathY C T t 0)
+    (hx2 : ∀ t, sol.x2 t = breathX C T t 1) (hy2 : ∀ t, sol.y2 t = breathY C T t 1)
+    (hx3 : ∀ t, sol.x3 t = breathX C T t 2) (hy3 : ∀ t, sol.y3 t = breathY C T t 2) :
+    g0 = 0 ∨ ∀ s t, sol.x0 s = sol.x0 t ∧ sol.y0 s = sol.y0 t := by
+  rcases eq_or_ne g0 0 with h0 | h0
+  · exact Or.inl h0
+  · refine Or.inr fun s t => ?_
+    have hP := P4_kirchhoff_conserved g0 g g g sol s t
+    have hQ := Q4_kirchhoff_conserved g0 g g g sol s t
+    simp only [Pvortex4, Qvortex4] at hP hQ
+    rw [hx1 s, hx2 s, hx3 s, hx1 t, hx2 t, hx3 t] at hP
+    rw [breath_P C T g s, breath_P C T g t] at hP
+    rw [hy1 s, hy2 s, hy3 s, hy1 t, hy2 t, hy3 t] at hQ
+    rw [breath_Q C T g s, breath_Q C T g t] at hQ
+    constructor
+    · exact mul_left_cancel₀ h0 (by linarith)
+    · exact mul_left_cancel₀ h0 (by linarith)
+
+/-! ### Section 12 axiom footprint -/
+/-! ### Section 12 axiom footprint -/
+
+#print axioms centralPendulumSol
+#print axioms H4_kirchhoff_conserved
+#print axioms P4_kirchhoff_conserved
+#print axioms Q4_kirchhoff_conserved
+#print axioms I4_kirchhoff_conserved
+#print axioms central_anchor_H4
+#print axioms central_deltaH_zero
+#print axioms symm_radius_frozen
+#print axioms breath_not_pinned_centralSol
+#print axioms breath_residual_y_eq
+#print axioms breath_residual_y_le
+#print axioms breath_not_free_zero_centralSol
+#print axioms breath_free_member_frozen
 
 #print axioms breath_P
 #print axioms breath_Q

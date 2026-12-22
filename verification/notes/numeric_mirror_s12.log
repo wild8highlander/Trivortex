@@ -1,0 +1,86 @@
+========================================================================
+A. exact 3+1 relative equilibrium (centralPendulumSol): rigid rotation
+========================================================================
+omega4 (exact)  = 0.254647908947   (lagrangeOmega (g+g0) a = 0.254647908947)
+[OK ] measured omega - omega4: -2.132e-14 (tol 1.0e-10)
+[OK ] H4 drift  (Delta H_4): -6.378e-14 (tol 1.0e-12)
+[OK ] P4 drift: 2.109e-15 (tol 1.0e-12)
+[OK ] Q4 drift: -4.663e-15 (tol 1.0e-12)
+[OK ] I4 drift: 5.005e-13 (tol 1.0e-12)
+H4 anchor  = -0.262274364425  exact formula -(1/2pi)[3g^2 ln a + 3 g g0 ln R] = -0.262274364425
+[OK ] H4 anchor vs formula: 0.000e+00 (tol 1.0e-12)
+I4 anchor  = 3.000000000000  exact g*a^2 = 3.000000000000
+[OK ] I4 anchor vs g*a^2: 4.441e-16 (tol 1.0e-12)
+[OK ] central vortex stayed at origin: 2.274e-15 (tol 1.0e-09)
+
+========================================================================
+B. the central pendulum: displaced central vortex swings through origin
+========================================================================
+[OK ] H4 drift along the swing: -5.024e-14 (tol 1.0e-12)
+[OK ] P4 drift along the swing: -3.053e-15 (tol 1.0e-12)
+[OK ] Q4 drift along the swing: -4.441e-15 (tol 1.0e-12)
+[OK ] I4 drift along the swing: 2.625e-13 (tol 1.0e-12)
+central |z0(t)|: min 4.1003e-02, max 1.4373  (starts 0.1500); sign crossings of x0(t): 9
+triangle angular impulse oscillates between 1.774015 and 3.012491 (mean 2.496770; constant value would be 3.000000)
+[OK ] pendulum swing: x0(t) crosses the origin repeatedly: 9.000e+00 > 2.0e+00
+[OK ] pendulum swing is nonlinear (|z0| exceeds 2*delta): 1.437e+00 > 3.0e-01
+[OK ] impulse exchange with the triangle (antiphase, not frozen): 1.238e+00 > 5.0e-01
+antiphase check: corr(triangle I, Gamma0*|z0|^2) = -1.0000 (negative = exchange)
+
+========================================================================
+C. the Theorem 3.1 breathing gap: 27 eps^3 / 2, and cubic scaling
+========================================================================
+[OK ] C=  3.0: P1lean - P0lean - 27/2*eps^3: -6.661e-15 (tol 1.0e-09)
+[OK ] C=  3.0: Q0 - Q1 - eps^3/2: 2.082e-16 (tol 1.0e-09)
+[OK ] C=  3.0: H(0) - H(pi/w) > 0 (breathing loses Hamiltonian): 9.745e-03 > 0.0e+00
+        eps = 6.256e-01,  H(0)-H(pi/w) = 9.745e-03  ~ eps^3 (gap/eps^3 = 0.040)
+[OK ] C=  5.0: P1lean - P0lean - 27/2*eps^3: 2.331e-15 (tol 1.0e-09)
+[OK ] C=  5.0: Q0 - Q1 - eps^3/2: 2.429e-17 (tol 1.0e-09)
+[OK ] C=  5.0: H(0) - H(pi/w) > 0 (breathing loses Hamiltonian): 6.649e-04 > 0.0e+00
+        eps = 2.557e-01,  H(0)-H(pi/w) = 6.649e-04  ~ eps^3 (gap/eps^3 = 0.040)
+[OK ] C=  8.0: P1lean - P0lean - 27/2*eps^3: 1.683e-15 (tol 1.0e-09)
+[OK ] C=  8.0: Q0 - Q1 - eps^3/2: 2.432e-16 (tol 1.0e-09)
+[OK ] C=  8.0: H(0) - H(pi/w) > 0 (breathing loses Hamiltonian): 2.445e-05 > 0.0e+00
+        eps = 8.502e-02,  H(0)-H(pi/w) = 2.445e-05  ~ eps^3 (gap/eps^3 = 0.040)
+[OK ] C= 30.0: P1lean - P0lean - 27/2*eps^3: -1.002e-14 (tol 1.0e-09)
+[OK ] C= 30.0: Q0 - Q1 - eps^3/2: 6.476e-17 (tol 1.0e-09)
+[OK ] C= 30.0: H(0) - H(pi/w) > 0 (breathing loses Hamiltonian): 1.443e-14 > 0.0e+00
+        eps = 7.126e-05,  H(0)-H(pi/w) = 1.443e-14  ~ eps^3 (gap/eps^3 = 0.040)
+
+========================================================================
+D. velocity residual of the breathing ansatz at t = 0 (matched period)
+========================================================================
+[OK ] C=  3.0: residual_x(v0) = 0: -1.546e-17 (tol 1.0e-12)
+[OK ] C=  3.0: residual_y(v0) - formula: -4.163e-17 (tol 1.0e-09)
+[OK ] C=  3.0: |res(v0)| <= (g/(pi*sqrt C))*eps (slack): 5.111e-02 > 0.0e+00
+        max over vortices of |res|/((g/(pi*sqrt C))*eps) = 0.594
+[OK ] C=  5.0: residual_x(v0) = 0: -1.767e-17 (tol 1.0e-12)
+[OK ] C=  5.0: residual_y(v0) - formula: 1.735e-17 (tol 1.0e-09)
+[OK ] C=  5.0: |res(v0)| <= (g/(pi*sqrt C))*eps (slack): 1.718e-02 > 0.0e+00
+        max over vortices of |res|/((g/(pi*sqrt C))*eps) = 0.534
+[OK ] C=  8.0: residual_x(v0) = 0: -8.835e-18 (tol 1.0e-12)
+[OK ] C=  8.0: residual_y(v0) - formula: 1.301e-17 (tol 1.0e-09)
+[OK ] C=  8.0: |res(v0)| <= (g/(pi*sqrt C))*eps (slack): 4.687e-03 > 0.0e+00
+        max over vortices of |res|/((g/(pi*sqrt C))*eps) = 0.511
+
+========================================================================
+E. pinned-central obstruction: the center will NOT stay put
+========================================================================
+[OK ] C=  3.0: sum sin/r - formula: 5.551e-17 (tol 1.0e-09)
+[OK ] C=  3.0: k4x0 at t* (would-be d/dt x0): |-3.818e-02| >= 1.0e-06
+        k4x0(t*) = -3.817722e-02  => pinned central vortex is inconsistent
+[OK ] C=  8.0: sum sin/r - formula: -7.199e-17 (tol 1.0e-09)
+[OK ] C=  8.0: k4x0 at t* (would-be d/dt x0): |-3.067e-04| >= 1.0e-06
+        k4x0(t*) = -3.067102e-04  => pinned central vortex is inconsistent
+
+========================================================================
+F. symmetric manifold is frozen; pulsations live outside it
+========================================================================
+[OK ] symmetric start: circumradius frozen (max deviation): 5.684e-14 (tol 1.0e-09)
+perturbed start: side length varies in [1.4763, 1.7148] (start 1.6974)  -> pulsation outside the symmetric class
+[OK ] pulsating regime: side length oscillates: 2.384e-01 > 1.0e-02
+[OK ] pulsating regime: H4 still conserved: -1.082e-14 (tol 1.0e-12)
+[OK ] pulsating regime: I4 conserved: 8.127e-14 (tol 1.0e-12)
+
+========================================================================
+ALL NUMERICAL CHECKS PASSED
