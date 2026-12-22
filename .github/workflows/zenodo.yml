@@ -1,4 +1,3 @@
----
 name: Publish to Zenodo on release
 
 # Automatically uploads the repository archive to Zenodo when a new
@@ -15,6 +14,12 @@ name: Publish to Zenodo on release
 #   3. Add it as a GitHub Actions secret named ZENODO_TOKEN.
 #   4. (Optional) To reuse one Zenodo record across releases, also add
 #      ZENODO_RECORD_ID with the numeric ID of the existing deposit.
+#
+# NOTE ON METADATA: this block is kept in sync with .zenodo.json (creator
+# name spelling, ORCID, keywords, license, related identifiers).
+# If Zenodo rejects the custom license id (HTTP 400 at the metadata step),
+# replace "license" with "other-open", or publish the release archive
+# manually via the Zenodo web UI, which supports custom license names.
 
 on:
   release:
@@ -127,18 +132,47 @@ jobs:
           {
             "metadata": {
               "title": "TRIVORTEX: The Three-Body (and N-Body) Problem in the Vortex Model with the Chaplygin Topological Integral (${RELEASE_TAG})",
-              "description": "<p>TRIVORTEX — a research repository by <strong>Iskhak Khamzatovich Isaev</strong>: the three-body (and N-body) problem in the vortex model with the Chaplygin topological integral; executable document, verification ladder V1\u2013V4, documentation site.</p><p>Release: ${RELEASE_TAG}. Source archive uploaded for permanent citable DOI.</p><p>GitHub: <a href=\"https://github.com/wild8highlander/Trivortex\">https://github.com/wild8highlander/Trivortex</a></p>",
-              "upload_type": "publication",
-              "publication_type": "article",
+              "description": "<p>TRIVORTEX — a research repository by <strong>Iskhak Khamzatovich Isaev</strong> (ORCID 0009-0003-7299-0701): the three-body (and N-body) problem in the vortex model with the Chaplygin topological integral; executable document, verification ladder V1\u2013V4, documentation site.</p><p>Release: ${RELEASE_TAG}. Source archive uploaded for permanent citable DOI.</p><p>GitHub: <a href=\"https://github.com/wild8highlander/Trivortex\">https://github.com/wild8highlander/Trivortex</a> · Documentation: <a href=\"https://wild8highlander.github.io/Trivortex\">https://wild8highlander.github.io/Trivortex</a></p>",
+              "upload_type": "software",
               "version": "${RELEASE_TAG}",
               "language": "eng",
               "creators": [
                 {
-                  "name": "Isaev, Iskhak Hamzatovich",
-                  "affiliation": "Independent researcher, Russia"
+                  "name": "Isaev, Iskhak Khamzatovich",
+                  "affiliation": "Independent researcher, Russia",
+                  "orcid": "0009-0003-7299-0701"
                 }
               ],
-              "keywords": ["three-body-problem", "N-body-problem", "vortex-dynamics", "Chaplygin-integral", "Lagrange-solution", "choreographic-solutions", "Kirchhoff-equations", "Hofstadter-Hamiltonian", "Theorem-3.1", "TRIVORTEX", "verification-ladder", "mathematical-physics", "celestial-mechanics", "reproducible-research", "open-science"],
+              "keywords": [
+                "three-body-problem",
+                "N-body-problem",
+                "vortex-dynamics",
+                "point-vortex",
+                "Chaplygin-integral",
+                "topological-integral",
+                "Lagrange-solution",
+                "choreographic-solutions",
+                "relative-equilibria",
+                "Kirchhoff-equations",
+                "Hofstadter-Hamiltonian",
+                "Aharonov-Bohm",
+                "Theorem-3.1",
+                "TRIVORTEX",
+                "spectral-statistics",
+                "GUE",
+                "Berry-phase",
+                "Chern-number",
+                "Lyapunov-exponent",
+                "verification-ladder",
+                "reproducible-research",
+                "mathematical-physics",
+                "celestial-mechanics",
+                "open-science",
+                "laser-optics",
+                "Efimov-effect",
+                "optical-vortices",
+                "light-sail"
+              ],
               "license": "LicenseRef-Proprietary-Wild8Highlander-1.0",
               "access_right": "open",
               "related_identifiers": [
@@ -147,6 +181,11 @@ jobs:
                   "relation": "isSupplementTo",
                   "resource_type": "software",
                   "scheme": "url"
+                },
+                {
+                  "identifier": "https://wild8highlander.github.io/Trivortex",
+                  "relation": "isDocumentedBy",
+                  "scheme": "url"
                 }
               ]
             }
@@ -154,11 +193,18 @@ jobs:
           EOF
           )
 
-          curl -sS -X PUT \
+          HTTP_CODE=$(curl -sS -w "%{http_code}" -o /tmp/metadata_response.txt \
+            -X PUT \
             -H "Content-Type: application/json" \
             -d "$METADATA" \
-            "https://zenodo.org/api/deposit/depositions/$DEPOSIT_ID?access_token=$ZENODO_TOKEN" \
-            | jq . > /dev/null
+            "https://zenodo.org/api/deposit/depositions/$DEPOSIT_ID?access_token=$ZENODO_TOKEN")
+
+          echo "Metadata update HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" != "200" ]; then
+            echo "::error::Metadata update failed with HTTP $HTTP_CODE. A rejected custom license id is a common cause - try \"other-open\", or publish via the Zenodo web UI."
+            cat /tmp/metadata_response.txt | jq . 2>/dev/null || cat /tmp/metadata_response.txt
+            exit 1
+          fi
           echo "Metadata updated."
 
       - name: Upload archive via bucket URL
@@ -169,7 +215,7 @@ jobs:
           BUCKET_URL=${{ steps.deposit.outputs.bucket_url }}
           ARCHIVE=${{ steps.archive.outputs.path }}
           FILENAME=${{ steps.archive.outputs.filename }}
-          echo "Uploading $ARCHIVE ($FILESIZE) to bucket $BUCKET_URL ..."
+          echo "Uploading $ARCHIVE to bucket $BUCKET_URL ..."
 
           # Modern Invenio file upload: PUT to /api/files/{bucket_id}/{filename}
           # Supports files up to 50 GB; uses multipart data-binary, not form.
