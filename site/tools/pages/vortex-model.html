@@ -1,0 +1,73 @@
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">The physics layer</div>
+    <h1 style="margin-top:0">The vortex model</h1>
+    <p class="lead measure">Bodies become point vortices with circulations and topological charges. The dynamics
+    become a first-order Hamiltonian system whose special solutions are algebraically sharp. This page states
+    the model; the <a href="theory.html">theory page</a> derives it line by line.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split-wide-left">
+      <div class="reveal">
+        <h2 style="margin-top:0">The ingredients</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ingredient</th><th>Classical source</th><th>Role in the model</th></tr></thead>
+            <tbody>
+              <tr><td>Point vortices with circulations Γ<sub>k</sub></td><td>Kirchhoff (1876), Helmholtz (1858)</td><td>the "bodies" of the problem</td></tr>
+              <tr><td class="mono">H = −Σ ΓᵢΓⱼ ln rᵢⱼ / 2π</td><td>Kirchhoff–Onsager</td><td>conserved energy of the dynamics</td></tr>
+              <tr><td>Linear impulses P = Σ Γx, Q = Σ Γy</td><td>classical vortex theory</td><td>translation invariants (V3)</td></tr>
+              <tr><td>Angular impulse I = Σ Γ|r|²</td><td>classical vortex theory</td><td>rotation invariant (V3)</td></tr>
+              <tr><td>Aharonov–Bohm flux per vortex</td><td>quantum AB effect (1959)</td><td>gauge dressing of each vortex</td></tr>
+              <tr><td class="mono">C_Ch = r²(θ̇ − qA_θ)</td><td>Chaplygin's invariants</td><td>the topological control knob</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>The four observables</h2>
+        <p>Everything the model measures is one of four kinds of number: the <strong>energy</strong> H, the two
+        <strong>linear impulses</strong> P and Q, the <strong>angular impulse</strong> I, and the
+        <strong>topological combination</strong> C<sub>Ch</sub>. The first four are conserved; the fifth is
+        the model's control parameter and oscillates with the radial modulation by construction.</p>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-1" data-scene="flow" data-bloom="0.6"></div>
+        <div class="viewer-bar"><span class="small muted">The velocity field of a single point vortex —
+          the primitive the whole model is built on.</span></div>
+        <div class="note blue" style="margin-top:18px">
+          <div class="note-title">Why it is a model, not a description</div>
+          <p>The point-vortex model keeps the vorticity transport that makes the classical solutions exact and
+          throws away everything else. In particular it does not describe extended gravitating bodies. The
+          program is explicit: its claims are claims <em>about the model</em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-top:0">The five layers around one kernel</h2>
+    <div class="grid" style="margin-top:26px">
+      <div class="card reveal"><div class="card-num">04</div><h3>Hamiltonian lattice</h3>
+        <p class="small">An L×L Hofstadter matrix with N vortices: Peierls phases from the uniform flux α,
+        vortex-induced Aharonov–Bohm phases, charge-weighted core potentials, Hermitian symmetrisation.</p></div>
+      <div class="card reveal"><div class="card-num">07</div><h3>Spectral statistics</h3>
+        <p class="small">Unfolding, the ⟨r⟩ level-spacing statistic against GUE, GOE and Poisson references,
+        the Kolmogorov–Smirnov test, number variance and the spectral form factor.</p></div>
+      <div class="card reveal"><div class="card-num">16</div><h3>Quantum topology</h3>
+        <p class="small">Berry phases on the lattice, Chern numbers by the Fukui–Hatsugai–Suzuki scheme, TKNN
+        Hall conductance and Dirac-cone analysis.</p></div>
+      <div class="card reveal"><div class="card-num">22</div><h3>Chaos layer</h3>
+        <p class="small">Lyapunov exponents, permutation entropy, KAM statistics and Poincaré sections — the
+        window-dependent diagnostics kept deliberately outside the certified core.</p></div>
+    </div>
+    <div class="grid" style="margin-top:18px">
+      <a class="btn btn-primary" href="theory.html">Read the full derivations</a>
+      <a class="btn" href="theorem-3-1.html">Theorem 3.1</a>
+      <a class="btn" href="visualizations.html">See it in 3D</a>
+    </div>
+  </div>
+</section>

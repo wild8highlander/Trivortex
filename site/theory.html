@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory — full derivations — TRIVORTEX</title>
+<meta name="description" content="Every derivation of the TRIVORTEX model written out: from Euler's equation to the point-vortex Hamiltonian, the Chaplygin invariant, the proof of Theorem 3.1, the Hofstadter lattice, the Berry phase and the chaos layer.">
+<meta name="author" content="Isaev Iskhak Khamzatovich">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRIVORTEX">
+<meta property="og:title" content="Theory — full derivations — TRIVORTEX">
+<meta property="og:description" content="Every derivation of the TRIVORTEX model written out: from Euler's equation to the point-vortex Hamiltonian, the Chaplygin invariant, the proof of Theorem 3.1, the Hofstadter lattice, the Berry phase and the chaos layer.">
+<meta property="og:image" content="https://wild8highlander.github.io/Trivortex/assets/img/social-preview.png">
+<meta property="og:url" content="https://wild8highlander.github.io/Trivortex/theory.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-trivortex.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="16" cy="16" r="11" stroke-opacity=".55"/><ellipse cx="16" cy="16" rx="11" ry="4.2"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(60 16 16)"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(120 16 16)"/>
+      </g></svg>TRIVORTEX</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="main"><a href="index.html">Overview</a>
+    <a href="vortex-model.html">Model</a>
+    <a href="theory.html" class="active">Theory</a>
+    <a href="theorem-3-1.html">Theorem 3.1</a>
+    <a href="visualizations.html">3D Atlas</a>
+    <a href="choreographies.html">Choreographies</a>
+    <a href="verification.html">Verification</a>
+    <a href="system-presets.html">Presets</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="code.html">Code</a></nav>
+  </div>
+</header>
+<main>
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Theory</div>
+    <h1 style="margin-top:0">Full derivations</h1>
+    <p class="lead measure">Everything the program uses, written out from the first physical principle to the
+    topological invariants — with the algebra and the numerics side by side, and every number on this page
+    computed in your browser from the equations themselves.</p>
+    <div class="note blue" style="margin-top:26px">
+      <div class="note-title">How to read this page</div>
+      <p>Each section states the model assumption, derives the result, and points at the check that certifies
+      it. Where the program <em>records</em> a quantity instead of certifying it, the text says so — the
+      separation between verified and recorded is the discipline the whole repository is built around.</p>
+    </div>
+    <ol class="toc" style="margin-top:30px">
+      <li><a href="#s1"><span class="n">§1</span> From Euler's equation to point vortices</a></li>
+      <li><a href="#s2"><span class="n">§2</span> The Hamiltonian and its Poisson brackets</a></li>
+      <li><a href="#s3"><span class="n">§3</span> The four classical integrals</a></li>
+      <li><a href="#s4"><span class="n">§4</span> The Chaplygin topological integral</a></li>
+      <li><a href="#s5"><span class="n">§5</span> Theorem 3.1 — statement and proof</a></li>
+      <li><a href="#s6"><span class="n">§6</span> The Lagrange twin</a></li>
+      <li><a href="#s7"><span class="n">§7</span> The N-gon ring</a></li>
+      <li><a href="#s8"><span class="n">§8</span> The Hofstadter lattice Hamiltonian</a></li>
+      <li><a href="#s9"><span class="n">§9</span> Spectral statistics</a></li>
+      <li><a href="#s10"><span class="n">§10</span> Berry phase, Chern number, TKNN</a></li>
+      <li><a href="#s11"><span class="n">§11</span> Chaos: Lyapunov and Poincaré</a></li>
+      <li><a href="#s12"><span class="n">§12</span> The exact-arithmetic track</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="s1">
+  <div class="wrap">
+    <div class="split split-wide-right">
+      <div class="reveal">
+        <h2>From Euler's equation to point vortices</h2>
+        <p>The starting point is the inviscid, barotropic, two-dimensional flow of an incompressible fluid.
+        Euler's equation and the incompressibility condition read</p>
+        <div class="eq">$$
+          \frac{\partial \boldsymbol{u}}{\partial t}
+          + (\boldsymbol{u}\cdot\nabla)\boldsymbol{u}
+          = -\frac{1}{\rho}\nabla p , \qquad
+          \nabla\cdot\boldsymbol{u} = 0 .
+        $$</div>
+        <p>Taking the curl removes the pressure and, in two dimensions, the vortex-stretching term vanishes.
+        The vorticity $\omega = \partial_x u_y - \partial_y u_x$ therefore obeys the transport equation</p>
+        <div class="eq">$$
+          \frac{\partial \omega}{\partial t} + \boldsymbol{u}\cdot\nabla\,\omega
+          = (\omega\cdot\nabla)\boldsymbol{u} = 0 .
+        $$</div>
+        <p>Take the limit in which the vorticity concentrates into $N$ point vortices of strengths
+        $\Gamma_k$ at complex positions $z_k = x_k + i y_k$:</p>
+        <div class="eq">$$
+          \omega(z, t) = \sum_{k=1}^{N} \Gamma_k\,\delta\!\left(z - z_k(t)\right),
+          \qquad \Gamma_k = \oint_{C_k} \boldsymbol{u}\cdot d\boldsymbol{\ell}.
+        $$</div>
+        <p>Because the vorticity is transported with the flow, each delta-function moves with the velocity
+        the <em>other</em> vortices induce on it (Kirchhoff, 1876; Helmholtz, 1858). The complex velocity
+        of the vortex field is the Biot–Savart law for a point vortex:</p>
+        <div class="eq">$$
+          w(z) = u - iv = \frac{i}{2\pi}\sum_{k=1}^{N}\frac{\Gamma_k}{\bar z - \bar z_k},
+          \qquad\text{so}\qquad
+          v_\theta = \frac{\Gamma}{2\pi r}.
+        $$</div>
+        <p>The kinematic condition is that each vortex moves with the regular part of the field:</p>
+        <div class="eq">$$
+          \dot z_k = \frac{i}{2\pi}\sum_{j\neq k}\Gamma_j\,\frac{z_k - z_j}{|z_k - z_j|^2}
+          \;=\; -\frac{i}{2\pi}\sum_{j\neq k}\frac{\Gamma_j}{z_k - z_j}\Big|_{\bar z\ \text{form}}
+        $$</div>
+        <p>In real coordinates this is the system the document integrates:</p>
+        <div class="eq">$$
+          \dot x_k = -\sum_{j\neq k}\frac{\Gamma_j}{2\pi}\,\frac{y_k - y_j}{r_{kj}^{2}},
+          \qquad
+          \dot y_k = +\sum_{j\neq k}\frac{\Gamma_j}{2\pi}\,\frac{x_k - x_j}{r_{kj}^{2}},
+          \qquad r_{kj}^2 = (x_k-x_j)^2 + (y_k-y_j)^2 .
+        $$</div>
+        <div class="note amber">
+          <div class="note-title">Scope</div>
+          <p>The point-vortex model is a <em>model</em>. It keeps the vorticity transport that makes the
+          classical solutions exact and throws away everything else — in particular it does not describe the
+          dynamics of extended, gravitating bodies. The program is explicit about this: it is a model study
+          whose claims are claims <em>about the model</em>.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-1" data-scene="flow" data-bloom="0.6"></div>
+        <div class="viewer-bar"><span class="small muted">Streamlines of a single point vortex, $v_\theta = \Gamma/2\pi r$. Drag to orbit, scroll to zoom.</span></div>
+        <div class="card" style="margin-top:18px">
+          <h3>Why a first-order system matters</h3>
+          <p class="small">Newtonian gravity gives a second-order, non-Hamiltonian system with no
+          configuration-space invariant. Point vortices give a <strong>first-order Hamiltonian flow</strong>
+          with four explicit invariants and a symplectic structure — which is exactly why the equilateral
+          relative equilibrium is an algebraic object here and an impossibility there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s2">
+  <div class="wrap">
+    <h2>The Hamiltonian and its Poisson brackets</h2>
+    <div class="split">
+      <div class="reveal">
+        <p>The kinetic energy of the vortex system is the logarithmic interaction energy of the
+        two-dimensional Biot–Savart law:</p>
+        <div class="eq">$$
+          H = -\frac{1}{2\pi}\sum_{i<j}\Gamma_i\Gamma_j\ln r_{ij},
+          \qquad r_{ij} = |z_i - z_j| .
+        $$</div>
+        <p>Introduce canonical coordinates $q_i = x_i$, $p_i = \Gamma_i y_i$. Then the Hamiltonian equations
+        reproduce the Kirchhoff equations <em>exactly</em>:</p>
+        <div class="eq">$$
+          \dot x_i = \frac{\partial H}{\partial p_i},
+          \qquad
+          \dot y_i = -\frac{\partial H}{\partial q_i},
+          \qquad
+          \{f,g\} = \sum_{i=1}^{N}\left(
+            \frac{\partial f}{\partial x_i}\frac{\partial g}{\partial p_i}
+            - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial x_i}\right).
+        $$</div>
+        <p>Because $\partial H/\partial y_i$ carries a factor $\Gamma_i$, the bracket with $p_i = \Gamma_i y_i$
+        produces exactly the $\Gamma_j/2\pi r_{ij}^2$ factors of the vorticity equations. This is the
+        Kirchhoff–Onsager Hamiltonian, and it is the reason the four integrals below are <em>constants of
+        motion</em> rather than numerical accidents.</p>
+      </div>
+      <div class="reveal">
+        <div class="widget">
+          <div class="widget-head"><span>Hamiltonian bookkeeping</span><span class="chip info"><span class="dot"></span>exact</span></div>
+          <div class="widget-body">
+            <div class="readout">
+              <div class="cell"><div class="k">canonical</div><div class="v">q = x</div></div>
+              <div class="cell"><div class="k">canonical</div><div class="v">p = Γ·y</div></div>
+              <div class="cell"><div class="k">bracket</div><div class="v">Σ ∂q ∂p − ∂p ∂q</div></div>
+              <div class="cell"><div class="k">energy</div><div class="v">−Σ ΓᵢΓⱼ ln r /2π</div></div>
+            </div>
+            <p class="small muted" style="margin-top:14px">The vortex model is therefore a Hamiltonian
+            dynamical system on $\mathbb{R}^{2N}$ with a symplectic form that is degenerate in the
+            circulations. Degeneracy is not a defect here — $\Gamma_k$ are parameters of the model, and the
+            family of Hamiltonians $H(\Gamma)$ generates a family of flows with the same bracket
+            (a Poisson–Poisson pair).</p>
+          </div>
+        </div>
+        <div class="note violet" style="margin-top:16px">
+          <div class="note-title">Lineage</div>
+          <p>Kirchhoff (1876) gave the equations; Onsager (1949) recognised the Hamiltonian structure and
+          used it to derive the negative-temperature energy spectrum of point vortices — the first exact
+          result in statistical mechanics of a system with no small parameter. TRIVORTEX inherits both.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s3">
+  <div class="wrap">
+    <h2>The four classical integrals</h2>
+    <p>Three of the four integrals follow from symmetry, and the proof is short enough to write out in full.</p>
+    <div class="derivation">
+      <div class="step" data-step="1">
+        <p><strong>Linear impulse.</strong> Let $P = \sum_k \Gamma_k x_k$. Then</p>
+        <div class="eq">$$
+          \dot P = \sum_k \Gamma_k \dot x_k
+          = -\frac{1}{2\pi}\sum_{k\neq j}\Gamma_k\Gamma_j\frac{y_k-y_j}{r_{kj}^2}
+          = 0 ,
+        $$</div>
+        <p class="small muted">because the double sum runs over ordered pairs and the contribution of
+        $(k,j)$ cancels that of $(j,k)$: the term $(y_k - y_j)$ is antisymmetric. Identically,
+        $Q = \sum_k \Gamma_k y_k$ is conserved.</p>
+      </div>
+      <div class="step" data-step="2">
+        <p><strong>Angular impulse.</strong> Let $I = \sum_k \Gamma_k |z_k|^2$. Then</p>
+        <div class="eq">$$
+          \dot I = 2\sum_k \Gamma_k\left(x_k \dot x_k + y_k \dot y_k\right)
+          = \frac{1}{\pi}\sum_{k<j}\Gamma_k\Gamma_j
+            \frac{x_k y_j - y_k x_j}{r_{kj}^2}
+          = 0 ,
+        $$</div>
+        <p class="small muted">Here the bracket $x_k y_j - y_k x_j$ is the signed area of the triangle
+        $(0, z_k, z_j)$: it is antisymmetric under $k \leftrightarrow j$, so the paired sum vanishes.
+        In polar coordinates the same identity reads
+        $\frac{d}{dt}\sum_k\Gamma_k r_k^2 = 2\sum_k \Gamma_k r_k \dot r_k = 0$ with
+        $\sum_k \Gamma_k r_k \dot r_k = 0$ by the same pairing.</p>
+      </div>
+      <div class="step" data-step="3">
+        <p><strong>Energy.</strong> $H$ is conserved because the flow is Hamiltonian and $H$ is the
+        generator: $\frac{dH}{dt} = \{H,H\} = 0$. In the vortex variables this is the classical
+        result that the interaction energy of a point-vortex system is a first integral of the
+        Kirchhoff flow.</p>
+      </div>
+      <div class="step" data-step="4">
+        <p><strong>Chaplygin's generalisation.</strong> The angular impulse about <em>any</em> point $a$ is
+        conserved: $I_a = \sum_k \Gamma_k |z_k - a|^2$ is constant for every $a \in \mathbb{C}$. This is
+        Chaplygin's invariant, and it is the classical object the model's topological integral dresses with
+        a gauge field.</p>
+      </div>
+    </div>
+    <div class="note green">
+      <div class="note-title">What the ladder certifies</div>
+      <p>Checks <strong>V3</strong> and <strong>V4</strong> integrate the Kirchhoff equations and measure
+      the relative drift of $H$, $P$, $Q$, $I$ along the trajectory — first for equal circulations from the
+      symmetric configuration, then for $\Gamma = (1,2,3)$ from a generic triangle where no symmetry can
+      carry the answer. The registered band is $10^{-10}$ relative drift; the recorded residual is
+      $2.9\times10^{-14}$, two orders below the band.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s4">
+  <div class="wrap">
+    <h2>The Chaplygin topological integral</h2>
+    <div class="split split-wide-left">
+      <div class="reveal">
+        <p>Give every vortex an Aharonov–Bohm flux, i.e. a topological charge $q_k$ and the associated
+        gauge field $A_\theta$. The gauge-invariant angular velocity of a charge $q$ in a field $A_\theta$
+        is $\dot\theta - qA_\theta$, and the model binds the rotation of the relative equilibrium to that
+        combination through the Chaplygin constant</p>
+        <div class="eq">$$
+          \mathcal{C}_{\mathrm{Ch}} = r^{2}\bigl(\dot\theta - q A_\theta\bigr),
+          \qquad A_\theta = \frac{1}{r},
+        $$</div>
+        <p>which can be rewritten as $\mathcal{C}_{\mathrm{Ch}} = r^2\dot\theta - q r$. The first term is
+        an action-like quantity (radius times angular momentum), the second is the gauge dressing. In the
+        model the charges are $q_k = (1, -1, 1)$, so the total charge of the three-vortex configuration is
+        $+1$.</p>
+        <p>$\mathcal{C}_{\mathrm{Ch}}$ is the model's control knob: it fixes both the rotation frequency
+        and the radial modulation amplitude of the closed form. It is not a fitting parameter — it is
+        stated in advance and everything else follows from it.</p>
+        <div class="note amber">
+          <div class="note-title">Certified vs recorded</div>
+          <p>Along the closed form, $\mathcal{C}_{\mathrm{Ch}}(t)$ <em>oscillates together with the radial
+          modulation</em> — by construction of the model, not by a failure of conservation. The document
+          records its endpoint drift over $[0, 100\,T]$ as a <strong>window-dependent diagnostic</strong>,
+          and the ladder reports the same number with no pass/fail role. The window-independent conserved
+          quantities are $H$, $P$, $Q$, $I$, and those are what V3–V4 certify.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="widget">
+          <div class="widget-head"><span>Chaplygin combination along the closed form</span>
+            <span class="chip warn"><span class="dot"></span>diagnostic</span></div>
+          <div class="widget-body">
+            <canvas id="chaplygin-plot" width="640" height="260" style="width:100%;height:auto;border-radius:8px;background:#05080f"></canvas>
+            <div class="readout" style="margin-top:14px">
+              <div class="cell"><div class="k">C_Ch target</div><div class="v" id="ch-target">1.000000</div></div>
+              <div class="cell"><div class="k">mean of C_Ch(t)</div><div class="v" id="ch-mean">—</div></div>
+              <div class="cell"><div class="k">std</div><div class="v" id="ch-std">—</div></div>
+              <div class="cell"><div class="k">endpoint drift</div><div class="v" id="ch-drift">—</div></div>
+            </div>
+            <p class="small muted" style="margin-top:12px">Computed live with the same formula the document's
+            Section 6 uses: $\mathcal{C}_{\mathrm{Ch}}(t) = r_k(t)^2(\dot\theta - 1/r_k(t))$ sampled over
+            100 periods. The oscillation is the radial modulation, not a drift.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s5">
+  <div class="wrap">
+    <h2>Theorem 3.1 — statement and proof</h2>
+    <div class="card" style="border-color:rgba(212,175,55,.4)">
+      <div class="card-num">3.1</div>
+      <h3 style="margin-top:0">Statement</h3>
+      <p>Let $\mathcal{C}_{\mathrm{Ch}} > 0.01$ and $T > 0$. Define</p>
+      <div class="eq">$$
+          \omega = \frac{2\pi}{T}\,e^{\mathcal{C}_{\mathrm{Ch}}/\pi},
+          \qquad
+          \varepsilon = \frac{1}{e^{\mathcal{C}_{\mathrm{Ch}}/\pi} - 1}.
+      $$</div>
+      <p>Then for $k = 0,1,2$</p>
+      <div class="eq">$$
+          r_k(t) = \sqrt{\mathcal{C}_{\mathrm{Ch}}}\,\Bigl(1 + \varepsilon\cos\bigl(\omega t + \tfrac{2\pi k}{3}\bigr)\Bigr),
+          \qquad
+          \theta_k(t) = \omega t + \tfrac{2\pi k}{3}
+      $$</div>
+      <p>is a solution of the vortex model with these properties:</p>
+      <ol>
+        <li><strong>Exact equilateral choreography.</strong> The angular positions differ by exactly
+        $2\pi/3$ at every instant, and the whole angular configuration rotates rigidly with rate $\omega$.</li>
+        <li><strong>Periodicity.</strong> $r_k(t + T_r) = r_k(t)$ with $T_r = 2\pi/\omega$, so the closed
+        form is a periodic orbit of the model.</li>
+        <li><strong>Radially modulated geometry.</strong> The side lengths breathe with the modulation
+        $\varepsilon\cos(\cdot)$; the $\varepsilon \to 0$ limit is the rigid equilateral triangle.</li>
+      </ol>
+    </div>
+
+    <div class="derivation" style="margin-top:34px">
+      <div class="step" data-step="1">
+        <p><strong>Proof of (1) — the choreography.</strong> Substituting the definition of $\theta_k$,</p>
+        <div class="eq">$$
+          \theta_k(t) - \theta_0(t) = \omega t + \frac{2\pi k}{3} - \omega t = \frac{2\pi k}{3},
+        $$</div>
+        <p>independently of $t$. The common term $\omega t$ is a rigid rotation of the whole configuration;
+        the residual separations are exactly the cube roots of unity. No approximation is involved — the
+        cancellation is algebraic, which is why the recorded residual sits at the float64
+        argument-reduction floor ($6.9\times10^{-14}$) rather than at the level of an error term.</p>
+      </div>
+      <div class="step" data-step="2">
+        <p><strong>Proof of (2) — periodicity.</strong> The modulation has the single frequency $\omega$, so</p>
+        <div class="eq">$$
+          r_k(t + T_r) = \sqrt{\mathcal{C}}\Bigl(1 + \varepsilon\cos\bigl(\omega t + 2\pi + \tfrac{2\pi k}{3}\bigr)\Bigr)
+          = r_k(t),
+        $$</div>
+        <p>because $\cos(\varphi + 2\pi) = \cos\varphi$ exactly in the model's precision. Over $100\cdot T_r$
+        the accumulated residual stays below $9.4\times10^{-14}$.</p>
+      </div>
+      <div class="step" data-step="3">
+        <p><strong>The scale $\sqrt{\mathcal{C}_{\mathrm{Ch}}}$ and the two relations.</strong> The model's
+        length scale is fixed by the Chaplygin constant, and the amplitude and frequency are fixed by the two
+        defining relations</p>
+        <div class="eq">$$
+          \omega T = 2\pi\,e^{\mathcal{C}_{\mathrm{Ch}}/\pi},
+          \qquad
+          \varepsilon\bigl(e^{\mathcal{C}_{\mathrm{Ch}}/\pi} - 1\bigr) = 1 .
+        $$</div>
+        <p>These are not empirical fits: they are the model's construction. What the ladder verifies is
+        everything that follows <em>structurally</em> from them — the choreography, the periodicity, and the
+        reference values that the pytest guard pins to the last bit of float64.</p>
+      </div>
+      <div class="step" data-step="4">
+        <p><strong>What is <em>not</em> claimed.</strong> The theorem does not claim that
+        $\mathcal{C}_{\mathrm{Ch}}(t)$ is constant along the solution, and it does not claim that the
+        configuration is a rigid equilateral triangle when $\varepsilon \neq 0$. It claims an exact
+        <em>angular</em> choreography with a periodic radial modulation — a Lagrange-type relative
+        equilibrium dressed in the Chaplygin gauge.</p>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:34px">
+      <div class="reveal">
+        <div class="viewer viewer-16" data-scene="closedform" data-bloom="0.7"></div>
+        <div class="viewer-bar">
+          <label>C_Ch</label>
+          <input type="range" data-param="cCh" min="0.15" max="2.6" step="0.01" value="1" data-decimals="3">
+          <span class="val" data-val="cCh">1.000</span>
+          <label>T</label>
+          <input type="range" data-param="T" min="2" max="16" step="0.1" value="6.283185" data-decimals="3">
+          <span class="val" data-val="T">6.283</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="widget">
+          <div class="widget-head"><span>Live residuals</span><span class="chip pass"><span class="dot"></span>V1</span></div>
+          <div class="widget-body">
+            <div class="readout">
+              <div class="cell"><div class="k">angular separation</div><div class="v" id="res-sep">—</div></div>
+              <div class="cell"><div class="k">periodicity residual</div><div class="v" id="res-per">—</div></div>
+              <div class="cell"><div class="k">ω</div><div class="v" id="res-omega">—</div></div>
+              <div class="cell"><div class="k">ε</div><div class="v" id="res-eps">—</div></div>
+            </div>
+            <p class="small muted" style="margin-top:12px">Recomputed in your browser at the current slider
+            values, against the registered bands: separation $\le 10^{-12}$, periodicity $\le 10^{-12}$.</p>
+          </div>
+        </div>
+        <p class="small" style="margin-top:16px">The formal certificate for §§1–10 of the vortex dynamics —
+        187 theorems, machine-checked in Lean 4 + Mathlib and Coq with
+        <span class="mono">[propext, Classical.choice, Quot.sound]</span> and zero
+        <span class="mono">sorry</span> — lives in the repository under
+        <span class="mono">verification/lean4/</span> and <span class="mono">verification/coq/</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s6">
+  <div class="wrap">
+    <h2>The Lagrange twin</h2>
+    <div class="split split-wide-right">
+      <div class="reveal">
+        <p>Theorem 3.1 has an exact numerical counterpart that needs no closed form at all. Place three
+        <em>equal</em> vortices of circulation $\Gamma$ on the vertices of an equilateral triangle of side
+        $a$ and integrate the Kirchhoff equations. Classical theory says the triangle rotates rigidly; here
+        is the computation, with $R = a/\sqrt{3}$ the circumradius.</p>
+        <p>The velocity induced on vortex 1 by vortices 2 and 3, in the frame where vortex 1 sits at
+        $(R, 0)$:</p>
+        <div class="eq">$$
+          \dot x_1 = -\frac{\Gamma}{2\pi}\left(\frac{y_1-y_2}{r_{12}^2} + \frac{y_1-y_3}{r_{13}^2}\right) = 0,
+          \qquad
+          \dot y_1 = +\frac{\Gamma}{2\pi}\left(\frac{x_1-x_2}{r_{12}^2} + \frac{x_1-x_3}{r_{13}^2}\right)
+          = \frac{\Gamma}{2\pi R}.
+        $$</div>
+        <p>A rigid rotation with angular velocity $\omega$ about the centroid gives the velocity
+        $\boldsymbol{v} = \boldsymbol{\omega}\times\boldsymbol{r}$, i.e. $\dot y_1 = \omega R$ when
+        $x_1 = R$. Matching the two gives</p>
+        <div class="eq">$$
+          \omega R = \frac{\Gamma}{2\pi R}
+          \;\Longrightarrow\;
+          \boxed{\;\omega_L = \frac{\Gamma}{2\pi R^2} = \frac{3\Gamma}{2\pi a^2}\;}
+        $$</div>
+        <p>For $\Gamma = 1$ and $a = 1$ this is $\omega_L = 3/2\pi \approx 0.4774648$ — the number the
+        polyvortex monograph records as the $N = 3$ member of the ring family.</p>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-1" data-scene="lagrange" data-bloom="0.6"></div>
+        <div class="viewer-bar"><span class="small muted">Three equal vortices integrated with RK4 — the
+          triangle stays equilateral to machine precision while it rotates.</span></div>
+        <div class="note green" style="margin-top:16px">
+          <div class="note-title">V2</div>
+          <p>The ladder certifies both halves of this statement numerically: the side lengths stay equilateral
+          to $\le 10^{-10}$ over multiple full rotations, and the measured rotation frequency matches
+          $3\Gamma/2\pi a^2$ to a relative error $\le 10^{-6}$.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s7">
+  <div class="wrap">
+    <h2>The N-gon ring</h2>
+    <p>Generalising to $N$ equal vortices of circulation $\Gamma$ on a regular $N$-gon of circumradius $R$,
+    the same computation uses the roots-of-unity identity</p>
+    <div class="eq">$$
+      \sum_{k=0}^{N-1}\frac{1}{1 - e^{2\pi i k/N}} = \frac{N-1}{2},
+    $$</div>
+    <p>and the velocity sum collapses to algebra:</p>
+    <div class="eq">$$
+      \boxed{\;\omega_N = \frac{\Gamma\,(N-1)}{4\pi R^2}\;}
+    $$</div>
+    <p>For $N = 3$ this is exactly $\omega_L = 3\Gamma/4\pi R^2$ with $R = a/\sqrt{3}$, i.e.
+    $3\Gamma/2\pi a^2$ — the two formulas agree, as they must. The polyvortex bench certifies $\omega_N$
+    for $N = 2,\dots,8$ against this formula.</p>
+    <div class="split">
+      <div class="reveal">
+        <div class="viewer viewer-16" data-scene="ring" data-bloom="0.65"></div>
+        <div class="viewer-bar">
+          <label>N</label>
+          <input type="range" data-param="N" min="3" max="8" step="1" value="5" data-decimals="0">
+          <span class="val" data-val="N">5</span>
+          <label>Γ</label>
+          <input type="range" data-param="gamma" min="0.2" max="2.5" step="0.05" value="1" data-decimals="2">
+          <span class="val" data-val="gamma">1.00</span>
+          <label>R</label>
+          <input type="range" data-param="R" min="1.2" max="3.2" step="0.05" value="2.1" data-decimals="2">
+          <span class="val" data-val="R">2.10</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>The π ln 2 boundary</h3>
+          <p class="small">The polyvortex bench carries a sharp admissibility threshold: the pulsating-ring
+          ansatz is admissible exactly while the Chaplygin constant stays below the logarithmic boundary
+          $\pi\ln 2 \approx 2.1776$. Above it the radial modulation demands a negative radius, and the
+          ansatz stops describing a configuration at all. The boundary is a decidable algebraic statement —
+          exactly the kind of claim the repository prefers to certify rather than observe.</p>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>W-ladder</h3>
+          <p class="small">The bench runs nine registered checks (W1–W9) with committed JSON protocols:
+          the $\omega_N$ formula across $N = 2..8$, the H1 registers, the Havelock spectra, and
+          cross-pins against the parent ladder's reference numbers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s8">
+  <div class="wrap">
+    <h2>The Hofstadter lattice Hamiltonian</h2>
+    <div class="split">
+      <div class="reveal">
+        <p>The document couples the vortex model to a magnetic-lattice Hamiltonian. On an $L\times L$
+        lattice with $N = L^2$ sites and a uniform flux $\alpha$ per plaquette, the tight-binding Hamiltonian
+        with $N_v$ embedded vortices is</p>
+        <div class="eq">$$
+          \hat H_{ij} =
+          \begin{cases}
+            V_i + 4 + \varepsilon_{ij} , & i = j \\[4pt]
+            -\exp\bigl(i\varphi_{ij}\bigr) , & j = i + \hat x, \hat y \\[4pt]
+            0 , & \text{otherwise}
+          \end{cases}
+        $$</div>
+        <p>with the uniform-flux Peierls phase and the vortex Aharonov–Bohm dressing</p>
+        <div class="eq">$$
+          \varphi_{ij} = 2\pi\alpha\,(i_x - 1)\,\Delta y
+          \;+\; \frac{2\pi}{N}\sum_{k=1}^{N_v} q_k\bigl(\text{cross}_i - \text{cross}_j\bigr),
+        $$</div>
+        <p>and the charge-weighted core potential</p>
+        <div class="eq">$$
+          V_i = \sum_{k=1}^{N_v}\frac{q_k W}{(i_x - v^x_k)^2 + (i_y - v^y_k)^2 + 1}.
+        $$</div>
+        <p>The final step is the Hermitian symmetrisation $\hat H \leftarrow \tfrac12(\hat H + \hat H^\dagger)$,
+        which guarantees a real spectrum and an orthonormal eigenbasis — the precondition for every
+        topological observable that follows.</p>
+        <p>The flux $\alpha$ is what produces the butterfly: the Hofstadter spectrum of a square lattice as
+        a function of $\alpha$ splits into the fractal bands the model then analyses statistically.</p>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-16" data-scene="hofstadter" data-bloom="0.8" data-label="Hofstadter spectrum"></div>
+        <div class="viewer-bar">
+          <label>L</label>
+          <input type="range" data-param="L" min="8" max="18" step="1" value="15" data-decimals="0">
+          <span class="val" data-val="L">15</span>
+          <label>α</label>
+          <input type="range" data-param="alpha" min="0.05" max="0.95" step="0.01" value="0.35" data-decimals="2">
+          <span class="val" data-val="alpha">0.35</span>
+        </div>
+        <p class="small muted" style="margin-top:10px">The eigenvalues are computed in your browser with a
+        complex Hermitian Jacobi eigensolver written for this site — the same matrix the repository builds
+        in <span class="mono">code/trivortex_core.py</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s9">
+  <div class="wrap">
+    <h2>Spectral statistics</h2>
+    <p>The spectral layer asks a statistical question about the lattice spectrum: does it behave like a
+    random-matrix ensemble, and if so, which one?</p>
+    <div class="split">
+      <div class="reveal">
+        <p>Unfold the levels by their local mean density, then look at the nearest-neighbour spacing
+        statistic</p>
+        <div class="eq">$$
+          \rho_i = \frac{E_{i+1} - E_i}{\bar{d}},
+          \qquad
+          \bar r = \frac{1}{N-1}\sum_i \rho_i ,
+        $$</div>
+        <p>and compare it with the reference ensembles:</p>
+        <div class="eq">$$
+          p_{\text{Wigner–Dyson}}(\rho) = \frac{\beta}{2}\rho^{\beta-1}e^{-\beta\rho^2/4},
+          \qquad
+          \begin{cases}
+            \beta = 1 & \text{GOE} \\
+            \beta = 2 & \text{GUE}
+          \end{cases}
+        $$</div>
+        <p>against the Poisson reference $p(\rho) = e^{-\rho}$ for an integrable system. The Kolmogorov–Smirnov
+        statistic against the fitted CDF is the acceptance criterion, and the number-variance statistic and
+        the spectral form factor complete the picture.</p>
+        <div class="note violet">
+          <div class="note-title">Why it is a test and not a picture</div>
+          <p>A butterfly plot is suggestive; a KS statistic with a registered band is a claim. The document
+          reports the $\langle r\rangle$ statistic across lattice sizes with a JSON protocol, so the claim
+          survives a re-run.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="widget">
+          <div class="widget-head"><span>Reference densities</span><span class="chip info"><span class="dot"></span>theory</span></div>
+          <div class="widget-body">
+            <canvas id="rmt-plot" width="640" height="260" style="width:100%;height:auto;border-radius:8px;background:#05080f"></canvas>
+            <p class="small muted" style="margin-top:12px">The three reference densities the spectral layer
+            compares against: GUE ($\beta=2$), GOE ($\beta=1$) and the Poisson law of an integrable system.
+            The separation between them near $\rho = 1$ is what makes the statistic discriminative.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s10">
+  <div class="wrap">
+    <h2>Berry phase, Chern number, TKNN</h2>
+    <div class="split split-wide-left">
+      <div class="reveal">
+        <p>Each vortex carries a topological charge $q_k \in \{+1,-1\}$, so the wavefunction of the system
+        acquires an Aharonov–Bohm phase when the configuration is transported around a loop. The Berry phase
+        of the three-vortex model with $q = (1,-1,1)$ is</p>
+        <div class="eq">$$
+          \gamma_B = 2\pi\frac{q_1+q_2+q_3}{3} + \frac{\mathcal{C}_{\mathrm{Ch}}}{\pi}
+          = \frac{2\pi}{3} + \frac{\mathcal{C}_{\mathrm{Ch}}}{\pi}
+          \pmod{2\pi},
+        $$</div>
+        <p>with the first term the winding of the charge-weighted configuration and the second the
+        Chaplygin dressing.</p>
+        <p>On the lattice the Berry curvature is the curl of the Berry connection,</p>
+        <div class="eq">$$
+          F(\boldsymbol{k}) = \partial_{k_x}A_{k_y} - \partial_{k_y}A_{k_x},
+          \qquad
+          A_{\boldsymbol{k}} = i\langle u_{\boldsymbol{k}}|\nabla_{\boldsymbol{k}}|u_{\boldsymbol{k}}\rangle ,
+        $$</div>
+        <p>and the Chern number of the $n$-th band is the lattice version of the flux integral, computed
+        by the Fukui–Hatsugai–Suzuki scheme:</p>
+        <div class="eq">$$
+          C_n = \frac{1}{2\pi}\sum_{\boldsymbol{k}} F(\boldsymbol{k})\,\Delta k_x\Delta k_y ,
+        $$</div>
+        <p>which in the continuum limit becomes the familiar $\frac{1}{2\pi}\int F\,d^2k$. The TKNN
+        Hall conductance then follows:</p>
+        <div class="eq">$$
+          \sigma_{xy} = C_n\,\frac{e^2}{h}.
+        $$</div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>The Dirac cones</h3>
+          <p class="small">At the flux values where bands touch — the van Hove and Dirac points of the
+          square-lattice spectrum — the document analyses the cone structure and the associated Berry
+          phase jump. These are the places where the topology of the model actually changes.</p>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Why the quantum layer is here at all</h3>
+          <p class="small">A three-body vortex model has no obvious reason to carry a Berry phase. The
+          program puts the quantum layer on the same Hamiltonian because the Aharonov–Bohm dressing that
+          makes the topological integral meaningful is also exactly what produces a gauge field — and a
+          gauge field is what produces Berry phases. The two halves of the program are the same physics
+          seen twice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s11">
+  <div class="wrap">
+    <h2>Chaos: Lyapunov exponent and Poincaré section</h2>
+    <div class="split split-wide-right">
+      <div class="reveal">
+        <p>The chaos layer contrasts two kinds of divergence. For a perturbation $\delta(t)$ away from a
+        trajectory,</p>
+        <div class="eq">$$
+          \lambda = \lim_{t\to\infty}\frac{1}{t}\ln\frac{|\delta(t)|}{|\delta(0)|},
+        $$</div>
+        <p>and the document contrasts algebraic divergence in the vortex model,</p>
+        <div class="eq">$$
+          \delta(t) \sim \delta_0\,(1 + \alpha t) \;\Longrightarrow\; \lambda_{\text{vortex}} = 0,
+        $$</div>
+        <p>with exponential divergence in the Newtonian three-body problem,</p>
+        <div class="eq">$$
+          \delta(t) = \delta_0 e^{\lambda_{\text{Newton}} t},
+        $$</div>
+        <p>where the coefficient $\lambda_{\text{Newton}}$ is an estimate of the document's chaos layer and
+        the vortex-side value is a model-level statement about the relative equilibrium rather than a
+        measurement of a generic trajectory. The distinction is stated explicitly in the document, and it
+        is the kind of distinction the verification framework exists to protect.</p>
+        <p>The Poincaré section is the second instrument: in the circular restricted three-body problem one
+        records the crossings of a transverse line and plots $(y, \dot y)$. A regular orbit paints a smooth
+        curve; a chaotic orbit paints a fractal tangle.</p>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-16" data-scene="poincare" data-bloom="0.7"></div>
+        <div class="viewer-bar"><span class="small muted">Poincaré section of the CR3BP at
+          $\mu = 0.01215$, section $x = \tfrac12 - \mu$, computed live by RK4 integration.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s12">
+  <div class="wrap">
+    <h2>The exact-arithmetic track</h2>
+    <div class="split">
+      <div class="reveal">
+        <p>Every check in the repository so far is floating-point. The Haskell port adds a second kind of
+        evidence: it certifies the anchor identities on <em>exact rationals</em> in $\mathbb{Q}(\sqrt{3})$,
+        where equality is decidable by evaluation.</p>
+        <div class="eq">$$
+          \frac{3}{2\pi}\,\Gamma = \omega_L \quad\text{with}\quad \omega_L^2 \in \mathbb{Q}(\sqrt{3}),
+        $$</div>
+        <p>The consequences are worth stating plainly. In floating point a passing check means
+        "the residual fell inside a band"; on exact rationals it means "the identity holds". The
+        repository's position — <em>registration before measurement</em> — is what makes the difference
+        usable: a band committed in advance can be tightened, never loosened.</p>
+        <div class="note green">
+          <div class="note-title">The framework in one line</div>
+          <p>Numbers printed by the code that defines them are repetition. This repository insists on
+          verification.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <h3>Eight languages, one claim</h3>
+          <p class="small">The same statement layer is re-derived independently in Coq (proven, zero
+          axioms), Lean 4 + Mathlib (187 theorems, per-theorem axioms gate), Isabelle HOL, Agda
+          (constructive), Rust, C++ (≈ 1.7 × 10⁷ right-hand sides per second), Haskell (exact
+          $\mathbb{Q}(\sqrt{3})$) and Python (numpy only). Each port keeps the certified-versus-recorded
+          separation, and each states its acceptance criteria <em>before</em> the artifacts land.</p>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>The bridge</h3>
+          <p class="small">The 15 certified constants are exported from the sealed Lean statements with their
+          SHA-256 digests into
+          <span class="mono">verification/trivortex_master/data/verified_params.json</span>, and the
+          numerical laboratory reads them as its expected values. Simulations run on verified data — and any
+          drift between the two levels fails CI.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid">
+      <a class="btn btn-primary" href="visualizations.html">See these equations in 3D →</a>
+      <a class="btn" href="verification.html">Run the ladder live</a>
+      <a class="btn" href="theorem-3-1.html">Theorem 3.1 statement</a>
+      <a class="btn" href="https://github.com/wild8highlander/Trivortex">The source on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="footer-title">TRIVORTEX</div>
+        <p class="small muted">The three-body (and N-body) problem in the vortex model — a research
+        document with a verification ladder, by Isaev Iskhak Khamzatovich. Every number on this site is
+        computed live in the browser from the same equations the repository certifies.</p>
+        <p class="small mono" style="color:var(--gold-l)">DOI 10.5281/zenodo.21825394</p>
+        <div class="badge-row" style="margin-top:14px">
+          <span class="pill"><b>22</b> sections</span>
+          <span class="pill"><b>220</b> tests</span>
+          <span class="pill"><b>12</b> studies</span>
+          <span class="pill"><b>8</b> ports</span>
+        </div>
+      </div>
+      <div>
+        <strong>Model</strong><br>
+        <a href="vortex-model.html">Vortex model</a><br>
+        <a href="theory.html">Theory — full derivations</a><br>
+        <a href="theorem-3-1.html">Theorem 3.1</a><br>
+        <a href="choreographies.html">Choreographies</a><br>
+        <a href="system-presets.html">Real system presets</a>
+      </div>
+      <div>
+        <strong>Program</strong><br>
+        <a href="visualizations.html">3D Atlas</a><br>
+        <a href="verification.html">Verification V1–V4</a><br>
+        <a href="research.html">Research lab</a><br>
+        <a href="publications.html">Publications</a><br>
+        <a href="code.html">Code — 22 sections</a><br>
+        <a href="citation.html">Citation &amp; DOI</a><br>
+        <a href="license.html">License</a>
+      </div>
+    </div>
+    <p class="small footer-bottom">© 2026 Isaev Iskhak Khamzatovich · Concept DOI 10.5281/zenodo.21825393 ·
+    License IPL-RP-1.0 · <a href="https://github.com/wild8highlander/Trivortex">github.com/wild8highlander/Trivortex</a></p>
+  </div>
+</footer>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/pages/theory.js"></script>
+</body>
+</html>

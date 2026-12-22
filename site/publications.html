@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — the reading room — TRIVORTEX</title>
+<meta name="description" content="28 typeset PDFs, 28 editable DOCX renditions and 14 HTML sources — the complete monograph library of the program in Russian and English.">
+<meta name="author" content="Isaev Iskhak Khamzatovich">
+<meta name="theme-color" content="#070b16">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRIVORTEX">
+<meta property="og:title" content="Publications — the reading room — TRIVORTEX">
+<meta property="og:description" content="28 typeset PDFs, 28 editable DOCX renditions and 14 HTML sources — the complete monograph library of the program in Russian and English.">
+<meta property="og:image" content="https://wild8highlander.github.io/Trivortex/assets/img/social-preview.png">
+<meta property="og:url" content="https://wild8highlander.github.io/Trivortex/publications.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-trivortex.svg">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="16" cy="16" r="11" stroke-opacity=".55"/><ellipse cx="16" cy="16" rx="11" ry="4.2"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(60 16 16)"/>
+        <ellipse cx="16" cy="16" rx="11" ry="4.2" transform="rotate(120 16 16)"/>
+      </g></svg>TRIVORTEX</a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    <nav class="main"><a href="index.html">Overview</a>
+    <a href="vortex-model.html">Model</a>
+    <a href="theory.html">Theory</a>
+    <a href="theorem-3-1.html">Theorem 3.1</a>
+    <a href="visualizations.html">3D Atlas</a>
+    <a href="choreographies.html">Choreographies</a>
+    <a href="verification.html">Verification</a>
+    <a href="system-presets.html">Presets</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html" class="active">Publications</a>
+    <a href="code.html">Code</a></nav>
+  </div>
+</header>
+<main>
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Publications</div>
+    <h1 style="margin-top:0">The reading room</h1>
+    <p class="lead measure">Every research artifact of the program exists as a typeset, language-separated
+    document. Russian and English are separate files, and each exists in two renditions: a vector PDF and an
+    editable DOCX.</p>
+    <div class="stats reveal" style="margin-top:30px">
+      <div class="stat"><div class="stat-num" data-count="28" data-decimals="0">28</div><div class="stat-label">Vector PDFs</div><div class="stat-note">A4, navy-gold cover</div></div>
+      <div class="stat"><div class="stat-num" data-count="28" data-decimals="0">28</div><div class="stat-label">Editable DOCX</div><div class="stat-note">Word-native fields</div></div>
+      <div class="stat"><div class="stat-num" data-count="14" data-decimals="0">14</div><div class="stat-label">HTML sources</div><div class="stat-note">1:1 with the PDFs</div></div>
+      <div class="stat"><div class="stat-num" data-count="1" data-decimals="0">1</div><div class="stat-label">Build command</div><div class="stat-note">make pdf-library</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid-3">
+      <div class="card reveal"><h3>PDF</h3><p class="small">Vector A4 PDFs with MathML equations rendered
+        offline by pandoc, 300-dpi figures embedded with captions, striped tables with repeating headers, page
+        numbers stamped by the renderer (cover unnumbered, body from 1) and full PDF metadata.</p></div>
+      <div class="card reveal"><h3>DOCX</h3><p class="small">The same documents restyled into the same design
+        system, with native Word equations, document properties and Word-native page-number fields — editable
+        by anyone, in the same visual system.</p></div>
+      <div class="card reveal"><h3>Deterministic</h3><p class="small">The library is generated from the
+        committed markdown sources that live next to the code. Nothing is recomputed: the documents typeset
+        committed results. <span class="mono">make pdf-library</span> rebuilds all of it offline.</p></div>
+    </div>
+
+    <h2 style="margin-top:44px">The study monographs</h2>
+    <p class="lead measure">Each study ships its complete bilingual monograph in four renditions. The reading-room
+    copies live next to the sources in <span class="mono">research/TRX-*/monograph/</span>.</p>
+    <div class="table-wrap" style="margin-top:22px">
+      <table>
+        <thead><tr><th>Study</th><th>PDF</th><th>DOCX</th></tr></thead>
+        <tbody>
+          <tr><td>TRX-01 — Laser-dressed CR3BP</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-01-laser-radiation-pressure_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-01-laser-radiation-pressure_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-01-laser-radiation-pressure_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-01-laser-radiation-pressure_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-02 — Three-wave mixing</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-02-three-wave-mixing_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-02-three-wave-mixing_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-02-three-wave-mixing_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-02-three-wave-mixing_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-03 — Soliton molecule</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-03-soliton-molecule_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-03-soliton-molecule_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-03-soliton-molecule_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-03-soliton-molecule_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-04 — Photon fluid</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-04-photon-fluid_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-04-photon-fluid_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-04-photon-fluid_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-04-photon-fluid_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-05 — Optical vortices</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-05-optical-vortices_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-05-optical-vortices_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-05-optical-vortices_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-05-optical-vortices_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-06 — Helium three-body</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-06-helium-three-body_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-06-helium-three-body_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-06-helium-three-body_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-06-helium-three-body_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-07 — Efimov effect</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-07-efimov_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-07-efimov_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-07-efimov_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-07-efimov_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-08 — Ion trap</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-08-ion-trap_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-08-ion-trap_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-08-ion-trap_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-08-ion-trap_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-09 — Vortex trio (anchor)</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-09-vortex-trio_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-09-vortex-trio_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-09-vortex-trio_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-09-vortex-trio_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-10 — Kozai–Lidov</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-10-kozai-lidov_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-10-kozai-lidov_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-10-kozai-lidov_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-10-kozai-lidov_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-11 — Figure-eight GW source</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-11-gw-choreography_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-11-gw-choreography_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-11-gw-choreography_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-11-gw-choreography_RU.docx">RU</a></td></tr>
+          <tr><td>TRX-12 — Laser light sail</td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-12-laser-light-sail_EN.pdf">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRX-12-laser-light-sail_RU.pdf">RU</a></td><td><a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-12-laser-light-sail_EN.docx">EN</a> · <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRX-12-laser-light-sail_RU.docx">RU</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:44px">The program-level volumes</h2>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card reveal">
+        <h3>Core monograph</h3>
+        <p class="small">The executable document as a book: the model, the 22-section architecture, Theorem 3.1
+        with its reference values, the verification ladder, the interactive menu and the report engine.</p>
+        <p class="small" style="margin-top:12px">
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRIVORTEX-Core-Monograph_EN.pdf">PDF EN</a> ·
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRIVORTEX-Core-Monograph_RU.pdf">PDF RU</a> ·
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRIVORTEX-Core-Monograph_EN.docx">DOCX EN</a> ·
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRIVORTEX-Core-Monograph_RU.docx">DOCX RU</a>
+        </p>
+      </div>
+      <div class="card reveal">
+        <h3>Research compendium</h3>
+        <p class="small">The program map: all twelve studies with their machine-readable acceptance protocols
+        quoted from the committed JSON runs.</p>
+        <p class="small" style="margin-top:12px">
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRIVORTEX-Research-Compendium_EN.pdf">PDF EN</a> ·
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/pdf/TRIVORTEX-Research-Compendium_RU.pdf">PDF RU</a> ·
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRIVORTEX-Research-Compendium_EN.docx">DOCX EN</a> ·
+          <a href="https://github.com/wild8highlander/Trivortex/blob/main/publications/docx/TRIVORTEX-Research-Compendium_RU.docx">DOCX RU</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="note gold" style="margin-top:32px">
+      <div class="note-title">Naming scheme</div>
+      <p>Every rendition is addressable without opening it:
+      <span class="mono">TRX--_.</span> for a study monograph,
+      <span class="mono">TRIVORTEX-Core-Monograph_.</span> and
+      <span class="mono">TRIVORTEX-Research-Compendium_.</span> for the program volumes, and
+      <span class="mono">monograph_.</span> for the copy that lives next to a study's sources.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="footer-title">TRIVORTEX</div>
+        <p class="small muted">The three-body (and N-body) problem in the vortex model — a research
+        document with a verification ladder, by Isaev Iskhak Khamzatovich. Every number on this site is
+        computed live in the browser from the same equations the repository certifies.</p>
+        <p class="small mono" style="color:var(--gold-l)">DOI 10.5281/zenodo.21825394</p>
+        <div class="badge-row" style="margin-top:14px">
+          <span class="pill"><b>22</b> sections</span>
+          <span class="pill"><b>220</b> tests</span>
+          <span class="pill"><b>12</b> studies</span>
+          <span class="pill"><b>8</b> ports</span>
+        </div>
+      </div>
+      <div>
+        <strong>Model</strong><br>
+        <a href="vortex-model.html">Vortex model</a><br>
+        <a href="theory.html">Theory — full derivations</a><br>
+        <a href="theorem-3-1.html">Theorem 3.1</a><br>
+        <a href="choreographies.html">Choreographies</a><br>
+        <a href="system-presets.html">Real system presets</a>
+      </div>
+      <div>
+        <strong>Program</strong><br>
+        <a href="visualizations.html">3D Atlas</a><br>
+        <a href="verification.html">Verification V1–V4</a><br>
+        <a href="research.html">Research lab</a><br>
+        <a href="publications.html">Publications</a><br>
+        <a href="code.html">Code — 22 sections</a><br>
+        <a href="citation.html">Citation &amp; DOI</a><br>
+        <a href="license.html">License</a>
+      </div>
+    </div>
+    <p class="small footer-bottom">© 2026 Isaev Iskhak Khamzatovich · Concept DOI 10.5281/zenodo.21825393 ·
+    License IPL-RP-1.0 · <a href="https://github.com/wild8highlander/Trivortex">github.com/wild8highlander/Trivortex</a></p>
+  </div>
+</footer>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+<script type="module" src="assets/js/site.js"></script>
+
+</body>
+</html>

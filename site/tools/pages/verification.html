@@ -1,0 +1,152 @@
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Verification</div>
+    <h1 style="margin-top:0">The ladder, re-run in your browser</h1>
+    <p class="lead measure">The repository verifies every core claim twice — once in the numerical laboratory and
+    once in the formal laboratory — and keeps the two levels linked by a bridge of exported constants. The
+    checks below are the numerical level, recomputed live from the model.</p>
+    <div class="note amber" style="margin-top:26px">
+      <div class="note-title">Registration before measurement</div>
+      <p>Every acceptance check carries a target and a tolerance committed <em>before</em> the recorded run.
+      A passing check is a claim held to a published band; a failing check is a broken claim, not a noisy
+      measurement. Bands may be tightened later — never loosened.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split-wide-left">
+      <div class="reveal">
+        <h2 style="margin-top:0">Run the ladder</h2>
+        <p>The button re-integrates the Kirchhoff equations from scratch and reports the residuals against the
+        registered criteria.</p>
+        <button class="btn btn-primary" id="run-ladder">Run V1–V4 now</button>
+        <div id="ladder-results" style="margin-top:20px"></div>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-1" data-scene="ladder" data-bloom="0.6"></div>
+        <div class="viewer-bar"><span class="small muted">Three equal vortices on an equilateral triangle,
+          integrated with RK4 — the shape residual is measured live.</span></div>
+        <div class="table-wrap" style="margin-top:18px">
+          <table>
+            <thead><tr><th>Check</th><th>Statement</th><th>Registered criterion</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">V1</td><td>2π/3 choreography and periodicity of the closed form</td><td class="mono">≤ 1e-12</td></tr>
+              <tr><td class="mono">V2</td><td>Lagrange triangle rotates rigidly at ω = 3Γ/2πa²</td><td class="mono">shape ≤ 1e-10 · ω ≤ 1e-6</td></tr>
+              <tr><td class="mono">V3</td><td>H, P, Q, I conserved for equal circulations</td><td class="mono">drift ≤ 1e-10</td></tr>
+              <tr><td class="mono">V4</td><td>the same for Γ = (1, 2, 3) from a generic triangle</td><td class="mono">drift ≤ 1e-10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">The two levels</div>
+    <h2 style="margin-top:0">Numerical laboratory and formal certificate</h2>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="card-icon">∑</div>
+        <h3>Numerical laboratory</h3>
+        <p class="small">The ladder re-implements, from scratch and with numpy only, everything it checks: the
+        closed form, the Chaplygin combination, the Kirchhoff right-hand side and its own RK4 stepper. It
+        shares <strong>no code</strong> with the document it certifies, runs in three presets and writes a JSON
+        protocol with a full parameter snapshot on every run.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">⊢</div>
+        <h3>Formal certificate</h3>
+        <p class="small">The same statement layer, machine-checked in Lean 4 + Mathlib: 187 theorems on exactly
+        <span class="mono">[propext, Classical.choice, Quot.sound]</span>, zero <span class="mono">sorry</span>.
+        Coq proves the same layer with zero axioms; Isabelle and Agda add a machine-checked band record and a
+        constructive variant.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">⇄</div>
+        <h3>The bridge</h3>
+        <p class="small">Fifteen certified constants — ω = 3Γ/2πa², T = 4π²a²/3Γ, γ<sub>c</sub> = −5/4,
+        γ<sub>stat</sub> = −1/2, the coercivity Γ²/12πa⁴ — are exported from the sealed Lean statements with
+        their SHA-256 digests. The numerical laboratory reads them as its expected values: simulations run on
+        verified data, and any drift between the two levels fails CI.</p>
+      </div>
+    </div>
+    <div class="table-wrap" style="margin-top:24px">
+      <table>
+        <thead><tr><th>Preset</th><th>Rotations</th><th>Steps/period</th><th>C_Ch points</th><th>Wall time</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">quick</td><td>2</td><td>2 000</td><td>200</td><td class="mono">≈ 0.5 s</td><td>CI, every push</td></tr>
+          <tr><td class="mono">default</td><td>5</td><td>4 000</td><td>1 000</td><td class="mono">≈ 2 s</td><td>local checks</td></tr>
+          <tr><td class="mono">full</td><td>20</td><td>8 000</td><td>2 000</td><td class="mono">≈ 35 s</td><td>release validation</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="honesty">
+  <div class="wrap">
+    <h2 style="margin-top:0">Honesty notes — certified versus recorded</h2>
+    <div class="split">
+      <div class="reveal">
+        <div class="card" style="border-color:rgba(70,209,127,.35)">
+          <h3 class="pass">Certified (pass/fail)</h3>
+          <p class="small">The 2π/3 choreography and the periodicity of the closed form are
+          <em>properties of the formulas themselves</em>: substituting the closed form, the angular separation
+          is 2π/3 up to float64 argument reduction, and r<sub>k</sub>(t + T<sub>r</sub>) = r<sub>k</sub>(t) up
+          to the same round-off. These hold for every C<sub>Ch</sub> &gt; 0.01, on every probed time window
+          (V1), and the same quantities are pinned by independent pytest reference values.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="card" style="border-color:rgba(255,180,84,.35)">
+          <h3 class="warn">Recorded (diagnostic)</h3>
+          <p class="small">The combination C<sub>Ch</sub>(t) = r²(θ̇ − q·A<sub>θ</sub>) with
+          A<sub>θ</sub> = 1/r <em>oscillates together with the radial modulation</em> — by construction of the
+          model, not by a failure of conservation. Section 6 of the document records its endpoint drift over
+          [0, 100·T] as a diagnostic; the ladder reports the same number and gives it no pass/fail role. The
+          window-independent conserved quantities are the vortex integrals H, P, Q, I.</p>
+        </div>
+      </div>
+    </div>
+    <div class="note blue" style="margin-top:24px">
+      <div class="note-title">Why the tolerances are so small</div>
+      <p>Because the checks are algebraic identities of the model evaluated in float64. Machine-precision
+      residuals (~1e-14) are two orders below the registered bands, so a genuine physics or integration bug
+      cannot hide inside a tolerance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Roadmap</div>
+    <h2 style="margin-top:0">Milestones</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Milestone</th><th>Meaning</th><th>Artifacts</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="mono">M0</td><td>independent numerical ladder in one language</td><td>verify.py V1–V4, the pytest guard, the interactive laboratory</td><td class="pass">landed</td></tr>
+          <tr><td class="mono">M1</td><td>independent re-derivation: two proof assistants + a second floating-point language</td><td>coq/Trivortex.v, lean4/Trivortex.lean, rust/ — 14/14 tests</td><td class="pass">landed</td></tr>
+          <tr><td class="mono">M2</td><td>two provers prove the same statement layer with disjoint axioms</td><td>isabelle/Trivortex.thy, agda/Trivortex.agda</td><td class="pass">landed</td></tr>
+          <tr><td class="mono">M3</td><td>compiled benchmark ladder + exact-arithmetic residual split</td><td>cpp/ — 21 guards, ≈ 1.7e7 rhs/s; haskell/ — Double + exact ℚ(√3)</td><td class="pass">landed</td></tr>
+          <tr><td class="mono">M4</td><td>hardening (v1.2)</td><td>blocking port jobs, Isabelle SMT session, pre-warmed Lean cache</td><td class="warn">planned</td></tr>
+          <tr><td class="mono">M5</td><td>depth (v1.3)</td><td>the theorem queue opens: T1 with the V5 rung, T2 double-formalized</td><td class="warn">planned</td></tr>
+          <tr><td class="mono">M6</td><td>widening (v2.0)</td><td>T3–T6 formalized, the atlas, the stability map, the WASM playground</td><td class="warn">planned</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note violet" style="margin-top:24px">
+      <div class="note-title">The theorem queue</div>
+      <p><strong>T1</strong> regular N-gon ring rotation · <strong>T2</strong> the Chaplygin identity
+      field-theoretic · <strong>T3</strong> spectral stability of the choreography · <strong>T4</strong> an
+      a-posteriori drift bound for RK4 · <strong>T5</strong> the admissible region of the closed form ·
+      <strong>T6</strong> the full D<sub>3</sub> symmetry lattice. Each candidate must pass the same five
+      registered gates as everything before it: observation, pre-registration, double formalization, exact
+      certification, blocking CI plus monograph.</p>
+    </div>
+  </div>
+</section>

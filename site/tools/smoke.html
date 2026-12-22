@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRIVORTEX — scene smoke test</title>
+<style>
+  body { margin: 0; background: #04060d; color: #e9eef8; font: 13px ui-monospace, monospace; }
+  #host div { width: 280px; height: 280px; display: inline-block; }
+</style>
+</head>
+<body>
+<div id="host"></div>
+<script type="module">
+import { SCENE_NAMES, mount } from '../site/assets/js/viz3d.js';
+
+const errs = [];
+const original = console.error.bind(console);
+console.error = (...args) => { errs.push(args.map(String).join(' ')); original(...args); };
+
+window.__result = { scenes: {} };
+
+for (const name of SCENE_NAMES) {
+  const div = document.createElement('div');
+  document.getElementById('host').appendChild(div);
+  errs.length = 0;
+  let threw = null;
+  try { mount(div, name); } catch (err) { threw = String((err && err.message) || err); }
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  window.__result.scenes[name] = { threw, count: errs.length, sample: errs.slice(0, 2) };
+}
+
+window.__result.done = true;
+</script>
+</body>
+</html>

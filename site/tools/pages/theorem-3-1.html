@@ -1,0 +1,121 @@
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Theorem 3.1</div>
+    <h1 style="margin-top:0">The closed-form rotating solution</h1>
+    <p class="lead measure">The document's central result: a Lagrange-type relative equilibrium with radial
+    modulation, and exactly what the verification ladder certifies about it.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split split-wide-right">
+      <div class="reveal">
+        <h2 style="margin-top:0">Statement</h2>
+        <p>For the vortex model with the Chaplygin constant C<sub>Ch</sub> &gt; 0.01 and a period T, the
+        document constructs (Section 5) the following solution:</p>
+        <div class="eq">$$
+          r_k(t) = \sqrt{\mathcal{C}_{\mathrm{Ch}}}\,\bigl(1 + \varepsilon\cos(\omega t + 2\pi k/3)\bigr),\quad
+          \theta_k(t) = \omega t + 2\pi k/3, \quad k = 0,1,2
+        $$</div>
+        <p>with the frequency and the amplitude fixed by the Chaplygin constant:</p>
+        <div class="eq">$$
+          \omega = \frac{2\pi}{T}\,e^{\mathcal{C}_{\mathrm{Ch}}/\pi},
+          \qquad
+          \varepsilon = \frac{1}{e^{\mathcal{C}_{\mathrm{Ch}}/\pi} - 1}
+        $$</div>
+        <p>Two structural facts follow immediately from the form itself, and they are the subject of ladder
+        check <strong>V1</strong>:</p>
+        <ul>
+          <li><strong>Equilateral choreography.</strong> The angular positions differ by exactly 2π/3 at every
+          instant — the whole angular configuration rotates rigidly, the vortex analogue of the classical
+          Lagrange solution of the three-body problem.</li>
+          <li><strong>Periodicity.</strong> The radial modulation repeats with period T<sub>r</sub> = 2π/ω; the
+          closed form is a periodic orbit of the model.</li>
+        </ul>
+        <p style="margin-top:22px"><strong>A precise remark.</strong> The <em>angular</em> configuration is
+        exactly equilateral at every instant; the side lengths breathe with the modulation ε·cos(·). The
+        ε → 0 limit is the rigid equilateral triangle — the numerical twin certified by check V2.</p>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-16" data-scene="closedform" data-bloom="0.72"></div>
+        <div class="viewer-bar">
+          <label>C_Ch</label>
+          <input type="range" data-param="cCh" min="0.15" max="2.6" step="0.01" value="1" data-decimals="3">
+          <span class="val" data-val="cCh">1.000</span>
+          <label>T</label>
+          <input type="range" data-param="T" min="2" max="16" step="0.1" value="6.283185" data-decimals="3">
+          <span class="val" data-val="T">6.283</span>
+        </div>
+        <h2 style="margin-top:30px">Reference values</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Quantity</th><th>Value</th><th>Verified by</th></tr></thead>
+            <tbody>
+              <tr><td>frequency ω = (2π/T)·e^(1/π)</td><td class="mono">1.3748022274393588</td><td class="pass">pytest pin, exact to float64</td></tr>
+              <tr><td>amplitude ε = 1/(e^(1/π)−1)</td><td class="mono">2.6680737914285615</td><td class="pass">pytest pin, exact to float64</td></tr>
+              <tr><td>angular separation (all probed times)</td><td class="mono">2π/3 ± 6.9×10⁻¹⁴</td><td class="pass">V1, residual table</td></tr>
+              <tr><td>periodicity residual over 100·T</td><td class="mono">≤ 9.4×10⁻¹⁴</td><td class="pass">V1, residual table</td></tr>
+              <tr><td>Chaplygin endpoint drift</td><td class="mono">recorded, no verdict</td><td class="warn">diagnostic</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <h2 style="margin-top:0">The numerical twin</h2>
+        <p>Theorem 3.1 has an exact numerical counterpart that needs no closed form at all. Take three
+        <em>equal</em> point vortices on an equilateral triangle of side a and integrate the Kirchhoff equations
+        with RK4. Classical theory says the triangle rotates rigidly with angular velocity</p>
+        <div class="eq">$$\omega_L = \frac{3\Gamma}{2\pi a^2}$$</div>
+        <p>— for Γ = 1, a = 1 that is ω<sub>L</sub> = 3/2π ≈ 0.4774648. Check <strong>V2</strong> confirms both
+        halves of this statement numerically: the side lengths stay equilateral to ≤ 10<sup>−10</sup> over
+        multiple full rotations, and the measured rotation frequency matches 3Γ/2πa² to a relative error
+        ≤ 10<sup>−6</sup>. Checks <strong>V3–V4</strong> then verify the conservation of the four classical
+        integrals along the same trajectory — first for the symmetric configuration, then for unequal
+        circulations Γ = (1, 2, 3) from a generic triangle, where no symmetry can carry the answer.</p>
+      </div>
+      <div class="reveal">
+        <div class="viewer viewer-1" data-scene="lagrange" data-bloom="0.6"></div>
+        <div class="viewer-bar"><span class="small muted">The Lagrange twin — the ε → 0 limit, integrated live.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 style="margin-top:0">Why «Lagrange»</h2>
+    <div class="split">
+      <div class="reveal">
+        <p>In the gravitational three-body problem, the equilateral configuration rotating rigidly is one of
+        Euler–Lagrange's central configurations (1772, the <em>essai sur le problème des trois corps</em>); in
+        the vortex world the same triangle is an exact relative equilibrium known since Kirchhoff. Theorem 3.1
+        is the TRIVORTEX document's version of this classical object, dressed in the Chaplygin gauge: the radial
+        modulation ε·cos(·) is the model-specific addition that the topological integral controls.</p>
+        <p>The resonance between the gravitational and vortex stories is the quiet engine of the whole document
+        — the reason a "three-body problem" programme is allowed to compute Berry phases and Chern numbers on
+        the side.</p>
+      </div>
+      <div class="reveal">
+        <div class="note gold">
+          <div class="note-title">The honest boundary</div>
+          <p>The 2π/3 choreography and the periodicity are <em>properties of the formulas themselves</em> and
+          are certified. The Chaplygin combination's endpoint drift is recorded as a window-dependent
+          diagnostic and gets no pass/fail role. The separation is repeated in the ladder output, the pytest
+          guard, this site and the monographs.</p>
+        </div>
+        <div class="grid" style="margin-top:18px">
+          <a class="btn btn-primary" href="verification.html">Run the ladder live</a>
+          <a class="btn" href="theory.html#s5">The proof, step by step</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
