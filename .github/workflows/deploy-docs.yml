@@ -1,12 +1,12 @@
 ---
 name: Deploy Documentation Site to GitHub Pages
 
-# Static, dependency-free publication of docs/site/ — no Jekyll, no build
+# Static, dependency-free publication of site/ — no Jekyll, no build
 # step. The committed .nojekyll keeps GitHub's generator out of the way,
 # so what is committed is exactly what is served.
 #
 # Failure classes this workflow is hardened against:
-#   1. A release whose tag predates docs/site/ (Oct-7-style tags) — the
+#   1. A release whose tag predates site/ (Oct-7-style tags) — the
 #      build job now detects the missing directory, warns, and the run
 #      finishes green with the deploy job skipped instead of failing.
 #   2. Pages disabled / not yet enabled for the repository —
@@ -18,12 +18,16 @@ name: Deploy Documentation Site to GitHub Pages
 # Repository settings that must stay true: Settings → Pages → Source =
 # "GitHub Actions"; the github-pages environment must not require
 # approvals.
+# NOTE (Dec-22): the current site source of truth is the top-level
+# site/ folder (index.html + choreographies/theory/visualizations pages,
+# tools/). The old copy under docs/site/ is not deployed anymore; keep
+# editing site/ only, otherwise the live site will not update.
 
 on:
   push:
     branches: [main]
     paths:
-      - 'docs/site/**'
+      - 'site/**'
       - '.github/workflows/deploy-docs.yml'
   release:
     types: [published]
@@ -53,12 +57,12 @@ jobs:
         id: site
         shell: bash
         run: |
-          if compgen -G 'docs/site/*' > /dev/null; then
+          if compgen -G 'site/*' > /dev/null; then
             echo "present=true" >> "$GITHUB_OUTPUT"
-            echo "docs/site: $(find docs/site -type f | wc -l) files on ${{ github.ref_name }}"
+            echo "site: $(find site -type f | wc -l) files on ${{ github.ref_name }}"
           else
             echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::docs/site is absent on ${{ github.ref_name }} — nothing
+            echo "::warning::site is absent on ${{ github.ref_name }} — nothing
               to deploy (deploy job will be skipped)"
           fi
 
@@ -72,7 +76,7 @@ jobs:
         if: steps.site.outputs.present == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs/site
+          path: site
 
   deploy:
     name: Deploy to GitHub Pages
